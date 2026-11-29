@@ -3,29 +3,29 @@ An Anticipatory Shopping Agent That Commits Early and Never Wrongly
 Harsh Kawatra (Team Leader, Team IdeaForge)
 Delhi Technological University, New Delhi, India
 
-Abstract: Shopping requests arrive one word at a time, and the scorer charges 1.0 for a wrong commit while paying at most 0.6 for the earliest right one. I built an agent that commits only once the catalogue rules out every other product and a correction is no longer likely. On the public dev set it scores 44.0 against the baseline's 20.0, with 100% accuracy and zero wrong commits in 300 requests.
+Abstract: A shopper asking for "black running shoes, size nine, under four thousand" has usually decided by the word "nine". My agent shows the product at that moment, but only once the catalogue rules out every alternative and a correction is unlikely. On the public dev set it scores 44.0 against the baseline's 20.0, with 100% accuracy and not one wrong commit.
 
 Index Terms: anticipatory commerce, incremental intent prediction, commit certificate, correction risk, Hinglish, voice commerce
 
 1. Problem chosen
-I chose Challenge 1, Anticipatory Commerce [1]. The hard part is knowing when an early answer is safe.
+I chose Challenge 1, Anticipatory Commerce [1]. A wrong commit costs 1.0 and the earliest commit earns at most 0.6, so a guess right nine times in ten still loses. The skill is knowing when to trust an early answer.
 
 2. Innovation
-Certificate: after each word the agent re-reads the request and treats anything unsettled as any value: an unsaid filter, a number that may still grow ("two thousand…"), or a word that may open a correction. It counts products fitting every way the sentence could finish, so an unfamiliar word can delay a commit but never misdirect one.
-Risk: shoppers often correct themselves after the product is pinned ("size 8 UK, sorry, size 7 UK"). Replaying dev showed that after a closing or late-constraint cue ("for my brother", "also,", "chahiye") or a resolved correction, no early commit turned wrong; once every filter was named, 26% did. Confidence is one over the products left times the chance no correction is coming, and the agent commits at full confidence.
-Language: it reads Indian budgets ("forty five hundred", "saadhe teen hazaar"), Hinglish, and corrections marked by "oops", "make that", "nahi" or "matlab".
+Certificate: after every word the agent treats anything unsettled as any value, such as an unsaid filter, a half-spoken price or a word that may open a correction. It counts products fitting every way the sentence could end, so an unfamiliar word can delay a commit and never misdirect it.
+Correction risk: shoppers often correct themselves after the product is pinned ("size 8 UK, sorry, size 7 UK"). On dev, after a closing or late-constraint phrase ("for my brother", "also,", "chahiye") or a resolved correction, none of 65 early commits turned wrong; once every filter had been named, 26% did. The agent commits only when one product is left and this measured risk is zero.
+Indian speech: it reads budgets as people say them ("forty five hundred", "saadhe teen hazaar", "2000 to 3000"), treats "not less than 1000" as a minimum and "not black" as an exclusion, and follows corrections such as "oops", "nahi" and "matlab".
 
 3. Build summary
-The scored agent is one standard-library Python file run unchanged by the organisers' evaluate.py; every product id comes from a counted search and dev data is never read. A FastAPI service and Next.js demo replay requests word by word and accept typing or speech through ElevenLabs Scribe v2 Realtime [4], Gnani Vachana [5] or the browser; a spoken word reaches the agent only after the recogniser stops revising it. An internal error can never stop the scorer's run, and the repository has 496 automated tests.
+The scored agent is one standard-library Python file, run unchanged by the organisers' scorer. Every product shown comes from a counted search, test data is never read, and no internal error can halt the run. A FastAPI service and a Next.js demo replay any request word by word and take speech through ElevenLabs Scribe v2 Realtime [4], Gnani Vachana [5] or the browser. 496 automated tests cover the repository.
 
 4. Results
-Accuracy is 100% (baseline 52.7%) at one search per request (baseline 1.53); corrections score 46.7 and late constraints 46.1. Across 15,000 synthetic requests, including 5,000 adversarial ones (budget ranges, minimum prices, negations, unseen correction words), wrong commits stay at zero and accuracy is 99.9%; deleting half the synonyms lowers accuracy but adds no wrong commit. Live voice tests in English and Hinglish on both recognisers recovered all five filters.
+Accuracy is 100% (baseline 52.7%) at one search per request (baseline 1.53); corrections score 46.7 and late constraints 46.1. On 15,000 synthetic requests, 5,000 of them traps built from ranges, minimum prices, negations and unfamiliar correction words, the agent made no wrong commit at 99.9% accuracy. Of 40 rules that commit sooner, none gained without a wrong commit, so the cautious rule is submitted.
 
 5. Impact
-McKinsey expects AI agents to mediate $3 to $5 trillion of global retail by 2030 [2], yet conversational commerce in India is rarely used end to end [3]. An assistant that shows the right product while the shopper is still speaking, in the English and Hindi they mix, gives shoppers less reason to fall back to search boxes.
+McKinsey expects AI agents to mediate $3 to $5 trillion of global retail by 2030 [2], yet conversational shopping in India is rarely used end to end [3]. Finding the right product while the shopper is still talking, in the English and Hindi they mix, spares them the filters and search boxes.
 
 6. Cost estimate
-The scored path calls no model or network: 0.22 ms per word, under ₹60 per million text requests on Cloud Run prices [6], and a third fewer store searches. Voice costs about ₹0.03 per five-second request at ElevenLabs' listed rate [7].
+The scored path calls no model and no network: 0.22 ms per word, under ₹60 per million text requests at Cloud Run prices [6], and a third fewer store searches. Voice is the only paid part, about ₹0.03 per five-second request at ElevenLabs' listed rate [7].
 
 References
 [1] Techfest IIT Bombay, "AgentX: The Agentic Commerce Challenge," problem statement and starter kit, 2026.

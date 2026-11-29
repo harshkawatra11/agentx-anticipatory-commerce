@@ -6,7 +6,7 @@ Harsh Kawatra, Delhi Technological University (Team IdeaForge, solo).
 **Live demo:** https://agentx-anticipatory-commerce.vercel.app (agent and voice service on Cloud Run,
 Mumbai: https://agentx-api-71548078115.asia-south1.run.app/health). The service scales to zero, so the
 first request after a quiet spell can take a few seconds; replays fall back to stored traces meanwhile.
-**Abstract and architecture page:** [`docs/AgentX_Abstract_TeamIdeaForge.pdf`](docs/AgentX_Abstract_TeamIdeaForge.pdf).
+**Abstract:** [`docs/AgentX_Abstract_TeamIdeaForge.pdf`](docs/AgentX_Abstract_TeamIdeaForge.pdf).
 
 A shopping request arrives one word at a time. After every word this agent predicts the shopper's
 five filters (category, colour, size, budget, brand), works out how many catalogue products still
@@ -243,7 +243,8 @@ listed realtime rate. Details, sources and the scaling argument are in
 | Tunable limit on wasted searches | `AGENTX_MAX_SEARCHES`, `max_searches=` | `test_search_limit_is_respected`; demo slider |
 | Accuracy not below the baseline, wrong commits near zero | | tables above |
 | Code repository and outputs on the public dev set | this repository | `outputs/dev_results.jsonl`, `outputs/dev_summary.txt` |
-| Abstract and architecture page (Round 1 PDF) | [`docs/AgentX_Abstract_TeamIdeaForge.pdf`](docs/AgentX_Abstract_TeamIdeaForge.pdf) | 499 counted words; one-page note also in [`docs/architecture.md`](docs/architecture.md) |
+| Round 1 abstract (max 500 words) | [`docs/AgentX_Abstract_TeamIdeaForge.pdf`](docs/AgentX_Abstract_TeamIdeaForge.pdf) | one page, 497 counted words |
+| One-page architecture note | [`docs/architecture.md`](docs/architecture.md), [`docs/architecture.pdf`](docs/architecture.pdf) | |
 
 ## Limitations
 
