@@ -3,6 +3,11 @@
 **Techfest IIT Bombay 2026-27, AgentX: The Agentic Commerce Challenge. Challenge 1, Anticipatory Commerce.**
 Harsh Kawatra, Delhi Technological University (Team IdeaForge, solo).
 
+**Live demo:** https://agentx-anticipatory-commerce.vercel.app (agent and voice service on Cloud Run,
+Mumbai: https://agentx-api-71548078115.asia-south1.run.app/health). The service scales to zero, so the
+first request after a quiet spell can take a few seconds; replays fall back to stored traces meanwhile.
+**Abstract and architecture page:** [`docs/AgentX_Abstract_TeamIdeaForge.pdf`](docs/AgentX_Abstract_TeamIdeaForge.pdf).
+
 A shopping request arrives one word at a time. After every word this agent predicts the shopper's
 five filters (category, colour, size, budget, brand), works out how many catalogue products still
 fit every way the sentence could finish, and shows the shopper a product as soon as exactly one is
@@ -186,7 +191,8 @@ cd backend && pip install -r requirements.txt && python -m uvicorn app.main:app 
 cd web && npm install && npm run dev        # http://localhost:3000
 ```
 
-or `docker compose up --build`. Keys are optional (`backend/.env`, see `.env.example`); without
+or `docker compose up --build`. The hosted backend is deployed with `PROJECT=<gcp project> bash
+deploy/cloudrun.sh` (Cloud Build from `backend/Dockerfile`, keys from Secret Manager). Keys are optional (`backend/.env`, see `.env.example`); without
 them typing, replay, the benchmark and browser speech all work. Replays fall back to stored traces
 in `web/public/traces/` when the backend is asleep.
 

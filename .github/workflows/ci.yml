@@ -7,8 +7,9 @@ on:
 jobs:
   agent:
     name: agent (Python ${{ matrix.python }})
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04   # still ships Python 3.9, the oldest version the kit supports
     strategy:
+      fail-fast: false
       matrix:
         python: ["3.9", "3.12"]
     steps:

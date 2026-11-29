@@ -1,0 +1,9 @@
+.git
+web/
+node_modules/
+**/__pycache__/
+outputs/synth_*.jsonl
+backend/.env
+.env*
+docs/
+tests/
