@@ -48,7 +48,7 @@ export function Benchmark() {
   }, [r]);
 
   if (!r) return <div className="text-muted">Loading results.</div>;
-  const s = r.dev.safe.summary;
+  const s = r.dev.best.summary;
   const b = r.dev.baseline.summary;
   const tags = ["plain", "correction", "late_constraint", "code_mixed"];
 
@@ -59,7 +59,7 @@ export function Benchmark() {
           {f1(s.score)} on the public dev set against the baseline&apos;s {f1(b.score)}, with zero wrong commits in {s.requests} requests
         </h1>
         <p className="mt-1 max-w-[860px] text-[13px] text-muted">
-          Every number on this page is read from <span className="num">outputs/results.json</span>, built by <span className="num">tools/make_results.py</span> with the organisers&apos; scoring formula. The submitted setting is the safe policy. Generated {r.generated_at}.
+          Every number on this page is read from <span className="num">outputs/results.json</span>, built by <span className="num">tools/make_results.py</span> with the organisers&apos; scoring formula. The submitted setting is the best policy, chosen with zero wrong commits as a hard rule. Generated {r.generated_at}.
         </p>
       </div>
 
@@ -79,11 +79,11 @@ export function Benchmark() {
               <tr><th className="py-1.5">Policy</th><th>Score</th><th>Accuracy</th><th>Wrong commits</th><th>Earliness</th><th>Searches</th></tr>
             </thead>
             <tbody className="num">
-              {[["safe", "Safe (submitted)"], ["eager", "Eager"], ["always", "Commit at one product left"], ["never", "Wait for the end"], ["baseline", "Kit baseline"]].map(([k, label]) => {
+              {[["best", "Submitted"], ["safe", "Zero-risk"], ["eager", "Eager"], ["always", "Commit at one product left"], ["never", "Wait for the end"], ["baseline", "Kit baseline"]].map(([k, label]) => {
                 const x = r.dev[k].summary;
                 return (
-                  <tr key={k} className={`border-t border-border ${k === "safe" ? "text-text" : "text-muted"}`}>
-                    <td className="py-2 font-sans">{label} {k === "safe" && <Chip tone="brand">submitted</Chip>}</td>
+                  <tr key={k} className={`border-t border-border ${k === "best" ? "text-text" : "text-muted"}`}>
+                    <td className="py-2 font-sans">{label} {k === "best" && <Chip tone="brand">submitted</Chip>}</td>
                     <td>{f1(x.score)}</td><td>{pct(x.accuracy)}</td>
                     <td className={x.wrong_commits ? "text-bad" : "text-ok"}>{x.wrong_commits}</td>
                     <td>{pct(x.early_share)}</td><td>{x.searches.toFixed(2)}</td>
@@ -104,7 +104,7 @@ export function Benchmark() {
             </thead>
             <tbody className="num">
               {tags.map((t) => {
-                const x = r.dev.safe.by_tag[t];
+                const x = r.dev.best.by_tag[t];
                 const y = r.dev.baseline.by_tag[t];
                 return (
                   <tr key={t} className="border-t border-border">
@@ -158,24 +158,24 @@ export function Benchmark() {
       </div>
 
       <div className="grid gap-4 xl:grid-cols-2">
-        <Card eyebrow="Stress" title={`Zero wrong commits on ${(r.stress.seen.summary.requests + r.stress.held_out.summary.requests).toLocaleString("en-IN")} synthetic requests`}>
+        <Card eyebrow="Stress" title={`Zero wrong commits on ${(r.stress.seen.summary.requests + r.stress.held_out.summary.requests + r.stress.adversarial.summary.requests).toLocaleString("en-IN")} synthetic requests built like dev`}>
           <div className="overflow-x-auto"><table className="w-full min-w-[520px] text-[13px]">
             <thead className="text-left text-[11px] uppercase tracking-wide text-muted">
               <tr><th className="py-1.5">Wording</th><th>n</th><th>Score</th><th>Accuracy</th><th>Wrong</th><th>Earliness</th><th>Baseline score</th></tr>
             </thead>
             <tbody className="num">
-              {[["seen", "Phrasing from dev"], ["held_out", "Phrasing not in dev"]].map(([k, label]) => {
+              {[["seen", "Phrasing from dev"], ["held_out", "Phrasing not in dev"], ["adversarial", "Adversarial wording"], ["structure", "Structures dev never has"]].map(([k, label]) => {
                 const x = r.stress[k].summary;
                 return (
                   <tr key={k} className="border-t border-border">
                     <td className="py-2 font-sans">{label}</td><td>{x.requests.toLocaleString("en-IN")}</td><td>{f1(x.score)}</td><td>{pct(x.accuracy, 2)}</td>
-                    <td className="text-ok">{x.wrong_commits}</td><td>{pct(x.early_share)}</td><td className="text-muted">{f1(r.stress[k].baseline_first_1000.score)}</td>
+                    <td className={x.wrong_commits ? "text-bad" : "text-ok"}>{x.wrong_commits}</td><td>{pct(x.early_share)}</td><td className="text-muted">{f1(r.stress[k].baseline_first_1000.score)}</td>
                   </tr>
                 );
               })}
             </tbody>
           </table></div>
-          <p className="mt-3 text-[12px] text-muted">Generated by <span className="num">tools/synth.py</span> over the real catalogue, with new openers, closers, synonyms, typos, number styles and correction markers in the second bank.</p>
+          <p className="mt-3 text-[12px] text-muted">Generated by <span className="num">tools/synth.py</span> over the real catalogue. The unseen-wording bank adds new openers, closers, synonyms, typos, number styles and markers; the adversarial bank adds ranges, minimum prices, negations, Devanagari digits, fillers and late corrections. The last row stacks structures dev never has (a second correction, a correction after a closing cue); no early-commit rule can be safe there, so it is reported, not tuned for.</p>
         </Card>
 
         <Card eyebrow="Measured risk" title="Committing is safe only past the point where shoppers correct themselves">

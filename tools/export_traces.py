@@ -33,7 +33,7 @@ def main():
     index = [{"id": r["id"], "text": r["text"], "tags": r["tags"], "target": r["target"],
               "earliest": r["earliest"], "n": len(r["words"]), "filters": r["filters"]} for r in reqs]
     (WEB / "traces" / "index.json").write_text(json.dumps(index, ensure_ascii=False), encoding="utf-8")
-    for policy in ("safe", "eager"):
+    for policy in ("best", "safe", "eager"):
         d = WEB / "traces" / policy
         d.mkdir(parents=True, exist_ok=True)
         for r in reqs:
@@ -41,7 +41,7 @@ def main():
             (d / "{}.json".format(r["id"])).write_text(json.dumps(t, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     shutil.copy(ROOT / "outputs" / "results.json", WEB / "results.json")
     size = sum(p.stat().st_size for p in (WEB / "traces").rglob("*.json"))
-    print("wrote {} traces, {:.1f} MB".format(2 * len(reqs), size / 1e6))
+    print("wrote {} traces, {:.1f} MB".format(3 * len(reqs), size / 1e6))
 
 
 if __name__ == "__main__":

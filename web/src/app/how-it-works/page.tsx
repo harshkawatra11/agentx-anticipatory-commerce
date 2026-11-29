@@ -38,7 +38,7 @@ export default function Page() {
           <div className="space-y-2 text-[13px] leading-relaxed text-muted">
             <p>Per request the scorer gives <span className="num text-text">0.4 + 0.6 × earliness</span> for a right final answer, minus <span className="num text-text">1.0</span> per wrong commit and <span className="num text-text">0.02</span> per extra search.</p>
             <p>Committing now with chance <span className="num text-text">p</span> of being right gains <span className="num text-text">0.6 × e</span> when right and loses <span className="num text-text">1.0</span> when wrong, so it pays only when <span className="num text-text">(1 − p) &lt; 0.6e / (1 + 0.6e)</span>. With a typical <span className="num text-text">e</span> of 0.2 that is a risk below about 11%.</p>
-            <p>Measured on dev, committing the moment one product is left carries a 23% chance of a later correction once every filter has been named, 6% while some are still unnamed, and 0% after a closing or late-constraint cue. The submitted policy commits only in the last case.</p>
+            <p>Measured on dev, committing the moment one product is left carries a 26% chance of a later correction once every filter has been named, 6% while some are still unnamed, and 0% after a closing or late-constraint cue or a resolved correction. The submitted rule commits only in the last case: zero wrong commits was set as a hard requirement.</p>
           </div>
         </Card>
         <Card eyebrow="Voice" title="Speech arrives as words the agent has not seen yet">

@@ -6,7 +6,7 @@ export function wsUrl(path: string): string {
   return API_BASE.replace(/^http/, "ws") + path;
 }
 
-export async function fetchTrace(words: string[], policy: Policy = "safe", maxSearches = 4, signal?: AbortSignal): Promise<Trace> {
+export async function fetchTrace(words: string[], policy: Policy = "best", maxSearches = 4, signal?: AbortSignal): Promise<Trace> {
   const r = await fetch(`${API_BASE}/api/trace`, {
     method: "POST",
     headers: { "content-type": "application/json" },
@@ -19,7 +19,7 @@ export async function fetchTrace(words: string[], policy: Policy = "safe", maxSe
 
 /** A precomputed trace of a dev request (built by tools/export_traces.py), used when the
  *  backend is asleep or offline so replays always work. */
-export async function fetchStaticTrace(id: string, policy: Policy = "safe"): Promise<Trace | null> {
+export async function fetchStaticTrace(id: string, policy: Policy = "best"): Promise<Trace | null> {
   const r = await fetch(`/traces/${policy}/${id}.json`);
   return r.ok ? r.json() : null;
 }

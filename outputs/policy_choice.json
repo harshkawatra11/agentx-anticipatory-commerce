@@ -1,0 +1,277 @@
+{
+ "winner": {
+  "outside_zone": false
+ },
+ "min_gain_over_safe": 0.002,
+ "rule": "Every candidate rule is scored on four banks: dev.jsonl, the dev-wording and unseen-wording stress\nbanks, and the adversarial wording bank (first N of each synthetic bank). A candidate is eligible\nonly with zero wrong commits on all four and accuracy at least the safe rule's on each. The winner\nmaximises the smallest score gain over the safe rule across banks; if nothing gains at least\nMIN_GAIN, the winner is the safe rule. Writes outputs/policy_sweep.csv and outputs/policy_choice.json.",
+ "per_bank": {
+  "dev": {
+   "cfg": "{\"outside_zone\": false}",
+   "bank": "dev",
+   "score": 43.966887469480014,
+   "accuracy": 1.0,
+   "wrong_commits": 0,
+   "early_share": 0.0661147911580002,
+   "searches": 1.0
+  },
+  "seen": {
+   "cfg": "{\"outside_zone\": false}",
+   "bank": "seen",
+   "score": 45.97636481274727,
+   "accuracy": 1.0,
+   "wrong_commits": 0,
+   "early_share": 0.09960608021245443,
+   "searches": 1.0
+  },
+  "held_out": {
+   "cfg": "{\"outside_zone\": false}",
+   "bank": "held_out",
+   "score": 45.16037468737751,
+   "accuracy": 0.9992,
+   "wrong_commits": 0,
+   "early_share": 0.08653957812295839,
+   "searches": 1.0
+  },
+  "adversarial": {
+   "cfg": "{\"outside_zone\": false}",
+   "bank": "adversarial",
+   "score": 46.441842621162806,
+   "accuracy": 1.0,
+   "wrong_commits": 0,
+   "early_share": 0.10736404368604678,
+   "searches": 1.0
+  }
+ },
+ "top10": [
+  {
+   "cfg": "{\"boundary_extra\": 0, \"hold\": 6, \"min_words\": 0, \"outside_zone\": true, \"require_missing\": true}",
+   "eligible": true,
+   "min_gain": 0.002,
+   "per_bank": {
+    "dev": [
+     43.98,
+     0
+    ],
+    "seen": [
+     45.98,
+     0
+    ],
+    "held_out": [
+     45.17,
+     0
+    ],
+    "adversarial": [
+     46.45,
+     0
+    ]
+   }
+  },
+  {
+   "cfg": "{\"boundary_extra\": 0, \"hold\": 6, \"min_words\": 5, \"outside_zone\": true, \"require_missing\": true}",
+   "eligible": true,
+   "min_gain": 0.002,
+   "per_bank": {
+    "dev": [
+     43.98,
+     0
+    ],
+    "seen": [
+     45.98,
+     0
+    ],
+    "held_out": [
+     45.17,
+     0
+    ],
+    "adversarial": [
+     46.45,
+     0
+    ]
+   }
+  },
+  {
+   "cfg": "{\"boundary_extra\": 2, \"hold\": 6, \"min_words\": 0, \"outside_zone\": true, \"require_missing\": true}",
+   "eligible": true,
+   "min_gain": 0.002,
+   "per_bank": {
+    "dev": [
+     43.98,
+     0
+    ],
+    "seen": [
+     45.98,
+     0
+    ],
+    "held_out": [
+     45.17,
+     0
+    ],
+    "adversarial": [
+     46.45,
+     0
+    ]
+   }
+  },
+  {
+   "cfg": "{\"boundary_extra\": 2, \"hold\": 6, \"min_words\": 5, \"outside_zone\": true, \"require_missing\": true}",
+   "eligible": true,
+   "min_gain": 0.002,
+   "per_bank": {
+    "dev": [
+     43.98,
+     0
+    ],
+    "seen": [
+     45.98,
+     0
+    ],
+    "held_out": [
+     45.17,
+     0
+    ],
+    "adversarial": [
+     46.45,
+     0
+    ]
+   }
+  },
+  {
+   "cfg": "{\"outside_zone\": false}",
+   "eligible": true,
+   "min_gain": 0.0,
+   "per_bank": {
+    "dev": [
+     43.97,
+     0
+    ],
+    "seen": [
+     45.98,
+     0
+    ],
+    "held_out": [
+     45.16,
+     0
+    ],
+    "adversarial": [
+     46.44,
+     0
+    ]
+   }
+  },
+  {
+   "cfg": "{\"boundary_extra\": 2, \"hold\": 2, \"min_words\": 5, \"outside_zone\": true, \"require_missing\": false}",
+   "eligible": false,
+   "min_gain": 0.362,
+   "per_bank": {
+    "dev": [
+     45.39,
+     1
+    ],
+    "seen": [
+     47.03,
+     9
+    ],
+    "held_out": [
+     46.35,
+     7
+    ],
+    "adversarial": [
+     46.8,
+     16
+    ]
+   }
+  },
+  {
+   "cfg": "{\"boundary_extra\": 2, \"hold\": 2, \"min_words\": 0, \"outside_zone\": true, \"require_missing\": false}",
+   "eligible": false,
+   "min_gain": 0.362,
+   "per_bank": {
+    "dev": [
+     45.39,
+     1
+    ],
+    "seen": [
+     47.03,
+     9
+    ],
+    "held_out": [
+     46.35,
+     7
+    ],
+    "adversarial": [
+     46.8,
+     16
+    ]
+   }
+  },
+  {
+   "cfg": "{\"boundary_extra\": 2, \"hold\": 3, \"min_words\": 5, \"outside_zone\": true, \"require_missing\": false}",
+   "eligible": false,
+   "min_gain": 0.176,
+   "per_bank": {
+    "dev": [
+     44.62,
+     1
+    ],
+    "seen": [
+     46.37,
+     6
+    ],
+    "held_out": [
+     45.84,
+     3
+    ],
+    "adversarial": [
+     46.62,
+     9
+    ]
+   }
+  },
+  {
+   "cfg": "{\"boundary_extra\": 2, \"hold\": 3, \"min_words\": 0, \"outside_zone\": true, \"require_missing\": false}",
+   "eligible": false,
+   "min_gain": 0.176,
+   "per_bank": {
+    "dev": [
+     44.62,
+     1
+    ],
+    "seen": [
+     46.37,
+     6
+    ],
+    "held_out": [
+     45.84,
+     3
+    ],
+    "adversarial": [
+     46.62,
+     9
+    ]
+   }
+  },
+  {
+   "cfg": "{\"boundary_extra\": 2, \"hold\": 4, \"min_words\": 0, \"outside_zone\": true, \"require_missing\": false}",
+   "eligible": false,
+   "min_gain": 0.11,
+   "per_bank": {
+    "dev": [
+     44.35,
+     0
+    ],
+    "seen": [
+     46.09,
+     4
+    ],
+    "held_out": [
+     45.53,
+     0
+    ],
+    "adversarial": [
+     46.58,
+     3
+    ]
+   }
+  }
+ ]
+}

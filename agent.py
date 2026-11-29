@@ -33,13 +33,15 @@ SIZED_NONE = ""
 # --------------------------------------------------------------------------------------------
 DEFAULT_PARAMS = {
     # commit policy
-    # "safe": commit only when one product is left and no correction risk was measured (default)
+    # "best": the submitted rule (default; see POLICIES and tools/sweep_policy.py)
+    # "safe": commit only when one product is left and no correction risk was measured
     # "eager": also commit while slots are still unnamed (more earliness, a few wrong commits)
     # "always": commit the moment one product is left; "never": wait for the end
-    "policy": os.environ.get("AGENTX_POLICY", "safe"),
+    "policy": os.environ.get("AGENTX_POLICY", "best"),
     "max_searches": int(os.environ.get("AGENTX_MAX_SEARCHES", "4")),
     "fuzzy_cutoff": 0.84,      # Tier B typo matching at finish only
     "trace": False,            # keep a per-word trace for the web demo (off in scored runs)
+    "policy_cfg": None,        # a commit-rule dict that overrides POLICIES[policy] (used by the sweep)
 }
 
 # Cues that a request has moved past the part where shoppers correct themselves. Learned offline on
@@ -95,40 +97,40 @@ def _kit_search_fn():
 # dropped at start-up.
 # --------------------------------------------------------------------------------------------
 CATEGORY_SYNONYMS = {
-    "running shoes": ["running shoes", "running shoe", "runners", "runner", "jogging shoes",
+    "running shoes": ["jogger shoes", "sports running shoes", "running shoes", "running shoe", "runners", "runner", "jogging shoes",
                       "jogging shoe", "running sneakers", "running sneaker", "running trainers",
                       "running trainer", "run shoes", "jogging sneakers", "sports shoes",
                       "sport shoes", "training shoes", "marathon shoes"],
     "sneakers": ["sneakers", "sneaker", "casual shoes", "casual shoe", "casual sneakers",
                  "casual sneaker", "kicks", "everyday shoes", "lifestyle shoes", "canvas shoes"],
-    "sandals": ["sandals", "sandal", "slides", "slide", "floaters", "floater", "flip flops",
+    "sandals": ["slider", "slides sandals", "floater sandals", "sandals", "sandal", "slides", "slide", "floaters", "floater", "flip flops",
                 "flip flop", "flip-flops", "flip-flop", "flipflops", "slippers", "slipper", "sliders",
                 "chappals", "chappal", "chappal", "slip ons", "slip-ons"],
-    "t-shirts": ["t-shirts", "t-shirt", "tshirts", "tshirt", "t shirt", "t shirts", "tee", "tees",
+    "t-shirts": ["tee-shirt", "round neck tshirt", "round neck t-shirt", "t-shirts", "t-shirt", "tshirts", "tshirt", "t shirt", "t shirts", "tee", "tees",
                  "tee shirt", "tee shirts", "t-shirt", "teeshirt", "tshrt"],
     "shirts": ["shirts", "shirt", "casual shirt", "casual shirts", "formal shirt", "formal shirts",
                "button down", "button-down shirt"],
-    "jeans": ["jeans", "jean", "denims", "denim", "pair of jeans", "pair of denims", "denim jeans",
+    "jeans": ["jeans pant", "jeans pants", "jeans", "jean", "denims", "denim", "pair of jeans", "pair of denims", "denim jeans",
               "denim pants"],
     "dresses": ["dresses", "dress", "frock", "frocks", "one piece", "one-piece"],
     "kurtas": ["kurtas", "kurta", "kurti", "kurtis"],
-    "hoodies": ["hoodies", "hoodie", "hoody", "hooded sweatshirt", "hooded sweatshirts", "hoodie",
+    "hoodies": ["zip hoodie", "zip-up hoodie", "pullover hoodie", "hoodies", "hoodie", "hoody", "hooded sweatshirt", "hooded sweatshirts", "hoodie",
                 "sweatshirt", "sweatshirts", "hooded jacket", "hoodi", "hoodys"],
     "jackets": ["jackets", "jacket", "windcheater", "windcheaters", "bomber jacket", "bomber",
                 "puffer jacket", "denim jacket"],
-    "track pants": ["track pants", "trackpants", "track pant", "trackpant", "joggers", "jogger",
+    "track pants": ["jogging pants", "track pants", "trackpants", "track pant", "trackpant", "joggers", "jogger",
                     "sweatpants", "sweat pants", "track bottoms", "track lowers", "lowers", "lower",
                     "jogger pants", "joggers pants", "trackies"],
-    "backpacks": ["backpacks", "backpack", "bag pack", "bag packs", "bagpack", "bagpacks", "rucksack",
+    "backpacks": ["back pack", "back-pack", "travel backpack", "backpacks", "backpack", "bag pack", "bag packs", "bagpack", "bagpacks", "rucksack",
                   "rucksacks", "school bag", "college bag", "laptop bag", "laptop backpack", "bag",
                   "bags", "daypack"],
-    "caps": ["caps", "cap", "baseball cap", "baseball caps", "topi", "snapback", "peak cap"],
-    "headphones": ["headphones", "headphone", "headset", "headsets", "earphones", "earphone",
+    "caps": ["sports cap", "cricket cap", "caps", "cap", "baseball cap", "baseball caps", "topi", "snapback", "peak cap"],
+    "headphones": ["head phones", "head-phones", "over-ear headphones", "on-ear headphones", "headphones", "headphone", "headset", "headsets", "earphones", "earphone",
                    "earbuds", "ear buds", "buds", "over ear headphones", "wireless headphones",
                    "headphones wireless", "cans"],
-    "watches": ["watches", "watch", "wrist watch", "wrist watches", "wristwatch", "wristwatches",
+    "watches": ["analog watch", "analogue watch", "hand watch", "wrist-watch", "watches", "watch", "wrist watch", "wrist watches", "wristwatch", "wristwatches",
                 "ghadi", "ghari", "timepiece"],
-    "wallets": ["wallets", "wallet", "card holder", "cardholder", "billfold", "purse", "batua"],
+    "wallets": ["card wallet", "leather wallet", "wallets", "wallet", "card holder", "cardholder", "billfold", "purse", "batua"],
 }
 # Synonyms that are plausible but not certain in this catalogue: they help the final answer only.
 CATEGORY_TIER_B = {"lower", "lowers", "purse", "cans", "bomber", "buds", "kicks", "frock", "frocks",
@@ -145,7 +147,7 @@ COLOUR_SYNONYMS = {
     "beige": ["beige"],
     "black": ["black", "kaala", "kala", "kaali", "kali", "kaale", "kale", "jet black", "pitch black",
               "काला", "काली"],
-    "blue": ["blue", "neela", "nila", "neeli", "nili", "neele", "royal blue",
+    "blue": ["blue", "neeley", "neela", "nila", "neeli", "nili", "neele", "royal blue",
              "नीला", "नीली"],
     "brown": ["brown", "bhura", "bhoora", "bhuri", "bhoori", "bhure", "chocolate brown",
               "भूरा", "भूरी"],
@@ -159,12 +161,12 @@ COLOUR_SYNONYMS = {
     "red": ["red", "laal", "lal", "लाल"],
     "silver": ["silver", "chandi", "chaandi", "silvery"],
     "tan": ["tan"],
-    "white": ["white", "safed", "safaid", "safaed", "sufaid", "सफेद",
+    "white": ["white", "sufed", "safed", "safaid", "safaed", "sufaid", "सफेद",
               "सफ़ेद"],
     "yellow": ["yellow", "peela", "pila", "peeli", "pili", "पीला",
                "पीली"],
 }
-COLOUR_TIER_B = {"cream": "beige", "off white": "white", "off-white": "white", "khaki": "beige",
+COLOUR_TIER_B = {"grei": "grey", "cream": "beige", "off white": "white", "off-white": "white", "khaki": "beige",
                  "camel": "tan", "charcoal": "grey", "ash": "grey", "wine": "maroon",
                  "burgundy": "maroon", "dark blue": "navy", "midnight blue": "navy",
                  "sky blue": "blue", "light blue": "blue", "baby blue": "blue", "dark green": "green",
@@ -225,7 +227,25 @@ BUDGET_CUES = [
     ("no", "more", "then"), ("less", "then"), ("price", "range"), ("range",), ("between",),
     ("upper", "limit"), ("limit",), ("ceiling",),
 ]
+BUDGET_CUES = [c for c in BUDGET_CUES if c not in (("between",), ("range",), ("price", "range"))]
 BUDGET_CUE_SET = {c for c in BUDGET_CUES}
+# Ranges: the upper end is the budget ("between 1000 and 2000", "2000 to 3000", "1500 se 2000 tak")
+RANGE_JOINERS = {"and", "to", "se", "till", "until", "-"}
+RANGE_LEADS = {"between", "from", "range", "ranging"}
+# Minimum prices are never a maximum ("not less than 1000", "1000 and above", "2000 se zyada")
+MIN_PHRASES = {("more", "than"), ("not", "less", "than"), ("no", "less", "than"), ("at", "least"),
+               ("atleast",), ("minimum",), ("min",), ("above",), ("over",), ("starting", "from"),
+               ("starting", "at"), ("upwards", "of"), ("not", "below"), ("not", "under"),
+               ("greater", "than"), ("higher", "than")}
+MIN_POSTFIX = {("and", "above"), ("or", "more"), ("and", "more"), ("plus",), ("+",), ("se", "zyada"),
+               ("se", "jyada"), ("se", "upar"), ("ke", "upar"), ("se", "adhik"), ("onwards",),
+               ("or", "above"), ("and", "up"), ("se", "zyaada")}
+# Negated values never set their slot ("white, not black", "anything but red", "black nahi chahiye")
+NEG_BEFORE = {("not",), ("no",), ("not", "a"), ("not", "an"), ("no", "more"), ("anything", "but"), ("except",), ("other", "than"), ("but", "not"),
+              ("without",), ("excluding",), ("avoid",), ("dont", "want"), ("don't", "want"),
+              ("not", "in"), ("nothing", "in"), ("anything", "except")}
+NEG_AFTER = {("nahi", "chahiye"), ("nahin", "chahiye"), ("nai", "chahiye"), ("mat", "dikhao"),
+             ("nahi", "dikhao"), ("not", "needed"), ("nahi", "chaiye"), ("nahi", "chahie")}
 BUDGET_CUE_B = {("around",), ("about",), ("approx",), ("approximately",), ("roughly",),
                 ("near",), ("nearly",), ("lagbhag",)}
 MIN_CUES = {"above", "over", "more", "zyada", "jyada", "upar", "plus", "+", "starting", "minimum",
@@ -247,7 +267,14 @@ CORRECTION_MARKERS = [
     ("sorry,",), ("my", "bad"), ("let", "me", "change"), ("on", "second", "thought"),
     ("not", "that"), ("or",), ("err",), ("uh", "no"), ("hmm", "no"), ("i", "think"),
     ("better",), ("prefer",), ("swap",), ("switch", "to"), ("ya", "phir"), ("balki",),
+    ("my", "mistake"), ("no", "sorry"), ("sorry", "no"), ("i", "mean", "to", "say"), ("let", "me", "correct"),
+    ("correct", "that"), ("wait", "wait"), ("hold", "on"), ("not", "that", "one"), ("instead", "of", "that"),
+    ("change", "of", "plan"), ("nahi", "nahi"), ("galat",), ("galti", "se"), ("ek", "minute"),
+    ("rehne", "do"), ("chhodo",), ("oh", "no"), ("whoops",), ("oopsie",), ("pardon",),
 ]
+HINDI_FUNCTION_WORDS = {"mujhe", "mere", "liye", "chahiye", "chaiye", "dikhao", "kya", "hai", "aapke", "paas",
+                        "bhaiya", "milega", "ka", "ki", "ke", "wala", "waala", "nahi", "nahin", "tak",
+                        "aur", "matlab", "haan", "na", "se", "kam", "andar", "hazaar", "sau"}
 # Words that, as the last word heard, might be the start of a marker.
 MARKER_STARTS = {m[0] for m in CORRECTION_MARKERS} | {"oh"}
 # "no" followed by these is a budget cue or filler, never a correction.
@@ -272,6 +299,9 @@ FILLERS = {"um", "uh", "hmm", "er", "erm", "like", "matlab", "basically", "so", 
 _NUM_RE = re.compile(r"^(?:(?:rs\.?|inr|₹)\s*)?(\d{1,3}(?:,\d{2,3})+|\d+(?:\.\d+)?)"
                      r"(k|thousand|rs|/-|rupees)?(?:/-)?$")
 _BOUNDARY_CHARS = ",.!?;:"
+_DEV_DIGITS = str.maketrans("\u0966\u0967\u0968\u0969\u096a\u096b\u096c\u096d\u096e\u096f\u0964",
+                            "0123456789.")
+_RANGE_RE = re.compile(r"^(?:rs\.?|inr|\u20b9)?(\d+(?:\.\d+)?)(k)?[-\u2010\u2011/](\d+(?:\.\d+)?)(k)?$")
 
 
 class Token(object):
@@ -279,7 +309,7 @@ class Token(object):
 
     def __init__(self, raw):
         self.raw = raw
-        s = raw.strip()
+        s = raw.strip().translate(_DEV_DIGITS)  # Devanagari digits and danda
         self.boundary = bool(s) and s[-1] in _BOUNDARY_CHARS
         # strip quotes and trailing punctuation, keep internal hyphen and apostrophe
         s = s.strip("\"'()[]{}")
@@ -302,7 +332,13 @@ class Token(object):
             w = re.sub(r"^(rs\.?|inr)", "", w)
         self.w = w
         self.num = None
-        self.num_kind = None  # "digits", "k", "decimal"
+        self.num_kind = None  # "digits", "k", "decimal", "grouped", "range"
+        rm = _RANGE_RE.match(w)
+        if rm:
+            lo, lk, hi, hk = float(rm.group(1)), rm.group(2), float(rm.group(3)), rm.group(4)
+            self.num = hi * (1000 if (hk or lk) else 1)  # "2-3k" is up to 3000
+            self.num_kind = "range"
+            return
         m = _NUM_RE.match(w)
         if m and m.group(1):
             digits = m.group(1).replace(",", "")
@@ -370,6 +406,9 @@ class Reading(object):
         self.tentative = {}           # slot -> value of a phrase that may still grow (display only)
         self.resolved = None          # slot -> Mention chosen for that slot
         self.ambiguous = {}           # slot -> set of values when it changed without a marker
+        self.excluded = {}            # slot -> values the shopper rejected ("not black")
+        self.min_price = None         # a minimum price ("above 1000"): tie-break only, never a filter
+        self.hinglish = False         # the request uses Hindi function words
 
     def values(self, tiers=("A",)):
         """Latest value per slot among mentions of the given tiers (last mention wins)."""
@@ -455,6 +494,7 @@ class Parser(object):
             if len(key) == 1 and len(key[0]) >= 5 and key[0].isalpha():
                 self.fuzzy_words[key[0]] = (slot, value)
         self.marker_set = {tuple(m) for m in CORRECTION_MARKERS}
+        self.phrase_heads = {p[0] for p in self.phrases}
         self.marker_max = max(len(m) for m in CORRECTION_MARKERS)
 
     # ---- numbers ---------------------------------------------------------------------------
@@ -491,7 +531,11 @@ class Parser(object):
             if t.num is not None:
                 if last_kind in ("num", "unit") and cur is not None:
                     break  # "2000 1500" two numbers
-                if t.num_kind == "k":
+                if last_kind == "mult" and total > 0 and t.num >= 100:
+                    break  # "2 grand 1300", "ek hazaar 600": a finished price, then another number
+                if last_kind == "mult" and total > 0 and j + 1 < n and toks[j + 1].w in SIZE_CUES_AFTER:
+                    break  # "two thousand 32 waist": the 32 is a size
+                if t.num_kind in ("k", "range"):
                     total += t.num
                     cur = None
                     has_digit_terminal = True
@@ -511,6 +555,8 @@ class Parser(object):
                 continue
             if w in HI_MODIFIERS and j + 1 < n and (toks[j + 1].w in HI_UNITS or toks[j + 1].w in EN_UNITS
                                                     or toks[j + 1].num is not None):
+                if j > i:
+                    break  # "UK 7 saadhe paanch hazaar": saadhe starts a new number
                 frac = HI_MODIFIERS[w]
                 j += 1
                 last_kind = "mod"
@@ -670,6 +716,8 @@ class Parser(object):
                 key = tuple(x.w for x in toks[i:i + L])
                 nxt = toks[i + L].w if i + L < n else None
                 is_marker = True
+                if len(key) > 1 and key[-1] == "no" and nxt in NO_FOLLOWERS_NOT_MARKER:
+                    is_marker = False  # "hmm no more than 2000": a budget cue, not "hmm no"
                 if key == ("no",) and (nxt in NO_FOLLOWERS_NOT_MARKER or (nxt is None and not t.boundary)):
                     is_marker = False if nxt in NO_FOLLOWERS_NOT_MARKER else None
                 if key in (("make", "it"), ("make", "that"), ("make", "this")) and nxt in MAKE_FOLLOWERS_NOT_MARKER:
@@ -680,6 +728,8 @@ class Parser(object):
                     is_marker = True
                 if key in (("i", "think"), ("better",), ("prefer",)) and not (i > 0 and toks[i - 1].boundary):
                     is_marker = False
+                if key == ("no",) and not t.boundary and nxt is not None and nxt in self.phrase_heads:
+                    is_marker = False  # "no black": a negation or an unmarked change, never a marker
                 if key in (("wait",),) and nxt is None and not t.boundary:
                     is_marker = None
                 if is_marker:
@@ -694,6 +744,44 @@ class Parser(object):
             num = self.parse_number(toks, i) if self._is_num_word(t) else None
             if num is not None:
                 value, j, used_mult, open_end = num
+                k2 = i - 1
+                while k2 >= 0 and toks[k2].w in CURRENCY_PREFIX:
+                    k2 -= 1
+                lead = toks[k2].w if k2 >= 0 else None
+                joiner = toks[j].w if j < n else None
+                if joiner in RANGE_JOINERS and not toks[j - 1].boundary and j + 1 < n \
+                        and self._is_num_word(toks[j + 1]):
+                    nxt_num = self.parse_number(toks, j + 1)
+                    if nxt_num is not None and nxt_num[0] >= 100 and (
+                            lead in RANGE_LEADS or joiner != "and" or toks[i].currency):
+                        hi, j2, used2, open2 = nxt_num
+                        if open2:
+                            R.pending["max_price"] = None
+                            R.tentative["max_price"] = hi
+                        else:
+                            mentions.append(Mention("max_price", int(hi), "A", i, j2,
+                                                    " ".join(x.raw for x in toks[i:j2])))
+                        for kk in range(i, j2):
+                            consumed[kk] = True
+                        i = j2
+                        continue
+                if not final and value >= 100 and joiner in RANGE_JOINERS and j + 1 == n and \
+                        (joiner != "and" or lead in RANGE_LEADS):
+                    # "2000 to", "between 1000 and": the real budget is the number still to come
+                    # (the joiner is consumed too, so "and" is not taken as a closing cue)
+                    R.pending["max_price"] = None
+                    for kk in range(i, j + 1):
+                        consumed[kk] = True
+                    i = j + 1
+                    continue
+                if lead in RANGE_LEADS and value >= 100:
+                    if j == n and not final:
+                        R.pending["max_price"] = None
+                    # "from 1000" with no upper end is not a maximum
+                    for kk in range(i, j):
+                        consumed[kk] = True
+                    i = j
+                    continue
                 kind, tier = self._classify_number(toks, i, j, value, used_mult)
                 if kind == "size":
                     sv = str(value)
@@ -704,12 +792,23 @@ class Parser(object):
                         i = j
                         continue
                 elif kind == "budget":
+                    if not final and j == n and not toks[-1].boundary and tier == "A":
+                        # the last word heard may still become a range ("budget 600 | to 1600")
+                        open_end = True
                     if open_end:
                         R.pending["max_price"] = None
                         R.tentative["max_price"] = value
                     else:
                         mentions.append(Mention("max_price", value, tier, i, j,
                                                 " ".join(x.raw for x in toks[i:j])))
+                    for k in range(i, j):
+                        consumed[k] = True
+                    i = j
+                    continue
+                elif kind == "min":
+                    if not open_end:
+                        R.min_price = value
+                    j += self._min_postfix_len(toks, j)  # "and above" is part of the phrase
                     for k in range(i, j):
                         consumed[k] = True
                     i = j
@@ -753,6 +852,15 @@ class Parser(object):
                 continue
             # 4) letter sizes
             sz = self._letter_size(toks, i)
+            if sz is not None and isinstance(sz[0], tuple):
+                pair = [v for v in sz[0] if v in self.all_sizes]
+                for v in pair:
+                    mentions.append(Mention("size", v, "B", i, i + 1, toks[i].raw))
+                if len(pair) == 2:
+                    R.ambiguous.setdefault("size", set()).update(pair)
+                consumed[i] = True
+                i += 1
+                continue
             if sz is not None:
                 val, L, tier = sz
                 if val in self.all_sizes:
@@ -765,19 +873,6 @@ class Parser(object):
             if i == n - 1 or all(not toks[k].w for k in range(i + 1, n)):
                 pass
             i += 1
-
-        # safe cues heard so far (see SAFE_WORDS)
-        for k in range(n):
-            if consumed[k]:
-                continue
-            w = toks[k].w
-            nxt = toks[k + 1].w if k + 1 < n else None
-            if w in SAFE_WORDS and any(m.end <= k for m in mentions):
-                if w == "and" and nxt in EN_UNITS:
-                    continue
-                R.safe_at = k if R.safe_at < 0 else R.safe_at
-            if nxt is not None and (w, nxt) in SAFE_PAIRS and any(m.end <= k for m in mentions):
-                R.safe_at = k + 1 if R.safe_at < 0 else min(R.safe_at, k + 1)
 
         # Pending prefixes at the end of the buffer (the last one to three words)
         if n and not toks[-1].boundary and not final:
@@ -801,7 +896,7 @@ class Parser(object):
             if last in SIZE_CUES_BEFORE and last not in ("number", "no.", "no"):
                 R.pending["size"] = None
             if last in ("under", "below", "within", "max", "budget", "upto", "than", "to", "rs", "rs.",
-                        "inr", "around", "about", "tak", "se", "ke", "maximum", "between", "and") or \
+                        "inr", "around", "about", "tak", "se", "ke", "maximum", "between") or \
                     toks[-1].currency and toks[-1].num is None:
                 R.pending.setdefault("max_price", None)
                 R.pending["max_price"] = None
@@ -815,7 +910,52 @@ class Parser(object):
                 R.closing = True
 
         mentions.sort(key=lambda m: (m.start, m.end))
+        # Negated values ("not black", "anything but red", "black nahi chahiye") never set their
+        # slot; they are remembered as excluded. A bare "no" before a value whose slot already has
+        # an earlier value is read as an unmarked change instead ("black no white").
+        negated = set()
+        for idx, m in enumerate(mentions):
+            if m.slot == "max_price":
+                continue
+            L = self._ends_with(toks, m.start, NEG_BEFORE, 3)
+            if L and not any(mk[1] == m.start for mk in R.markers):
+                bare_no = L == 1 and toks[m.start - 1].w == "no"
+                earlier = any(o.slot == m.slot and o.end <= m.start - 1 for o in mentions)
+                if not (bare_no and earlier):
+                    negated.add(idx)
+                    continue
+            for p in NEG_AFTER:
+                if tuple(x.w for x in toks[m.end:m.end + len(p)]) == p:
+                    negated.add(idx)
+                    # "nahi chahiye" here is a negation: neither a correction marker nor a closing cue
+                    for kk in range(m.end, m.end + len(p)):
+                        consumed[kk] = True
+                    R.markers = [mk for mk in R.markers if not (m.end <= mk[0] < m.end + len(p))]
+                    break
+        for idx in sorted(negated):
+            R.excluded.setdefault(mentions[idx].slot, set()).add(mentions[idx].value)
+        if negated:
+            mentions = [m for idx, m in enumerate(mentions) if idx not in negated]
         R.mentions = mentions
+        R.hinglish = any(t.w in HINDI_FUNCTION_WORDS for t in toks)
+        if negated and n and toks[-1].w in MARKER_STARTS:
+            # the last word may only have looked like a marker start because of the negation
+            R.pending_marker = not consumed[n - 1] or R.pending_marker
+
+        # safe cues heard so far (see SAFE_WORDS): after negation, so "nahi chahiye" is not one
+        for k in range(n):
+            if consumed[k]:
+                continue
+            w = toks[k].w
+            nxt = toks[k + 1].w if k + 1 < n else None
+            if w in SAFE_WORDS and any(m.end <= k for m in mentions):
+                if w == "and" and nxt in EN_UNITS:
+                    continue
+                if w == "and" and nxt is None and not final and k > 0 and                         (toks[k - 1].num is not None or self._is_num_word(toks[k - 1])):
+                    continue  # "1700 and": may still become "1700 and above" or a range
+                R.safe_at = k if R.safe_at < 0 else R.safe_at
+            if nxt is not None and (w, nxt) in SAFE_PAIRS and any(m.end <= k for m in mentions):
+                R.safe_at = k + 1 if R.safe_at < 0 else min(R.safe_at, k + 1)
         # corrections and the open window
         last_marker_end = R.markers[-1][1] if R.markers else -1
         R.open_correction = bool(R.markers) and not any(m.start >= last_marker_end for m in mentions)
@@ -866,6 +1006,11 @@ class Parser(object):
     def _letter_size(self, toks, i):
         t = toks[i]
         w = t.w
+        if ("/" in w or "-" in w) and len(w) <= 8:
+            parts = [p for p in re.split(r"[/-]", w) if p]
+            vals = [LETTER_SIZES.get(p) or SINGLE_LETTER_SIZES.get(p) for p in parts]
+            if len(vals) == 2 and all(vals):
+                return tuple(vals), 1, "B"
         if w in LETTER_SIZES and LETTER_SIZES[w]:
             return LETTER_SIZES[w], 1, "A"
         if w in SINGLE_LETTER_SIZES:
@@ -875,6 +1020,14 @@ class Parser(object):
             if raw.isupper() or prev_w == "size" or next_w == "size":
                 return SINGLE_LETTER_SIZES[w], 1, "A"
         return None
+
+    @staticmethod
+    def _min_postfix_len(toks, j):
+        """Length of a minimum phrase right after a number ("and above", "se zyada"), or 0."""
+        for pp in sorted(MIN_POSTFIX, key=len, reverse=True):
+            if tuple(x.w for x in toks[j:j + len(pp)]) == pp:
+                return len(pp)
+        return 0
 
     def _classify_number(self, toks, i, j, value, used_mult):
         """('size'|'budget'|'pending'|None, tier)"""
@@ -888,6 +1041,10 @@ class Parser(object):
             cur_seen = True
         cue_len = self._ends_with(toks, k, BUDGET_CUE_SET, 4)
         cue_b = self._ends_with(toks, k, BUDGET_CUE_B, 2)
+        if toks[i].num_kind == "range" and j == i + 1:
+            if value < 100:
+                return None, None  # "6-7": a size range, not certain
+            return "budget", ("A" if (cue_len or cur_seen) else "B")
         nxt = toks[j].w if j < n else None
         nxt2 = (toks[j].w, toks[j + 1].w) if j + 1 < n else None
         prev1 = toks[i - 1].w if i > 0 else None
@@ -899,11 +1056,16 @@ class Parser(object):
             if size_after and nxt in ("no", "number") and value not in range(1, 50):
                 return None, None
             return "size", "A"
+        # a minimum ("above 3000", "1000 and above") is never a maximum; a size cue wins over it
+        # ("size seven plus"), and the longer phrase wins over a budget cue ("not less than")
+        min_len = self._ends_with(toks, k, MIN_PHRASES, 3)
+        post = self._min_postfix_len(toks, j)
+        if post and toks[j].w in ("plus", "+") and (cue_len or cur_seen):
+            post = 0  # "max 1100 plus Tanaro": after a budget cue, "plus" means "also"
+        if (min_len and min_len >= cue_len) or post:
+            return "min", "B"
         if cue_len or cur_seen:
             # "under 2000", "budget rs 1500", "₹900"
-            prev_is_min = prev1 in MIN_CUES and not (prev2 in ("not", "no"))
-            if prev_is_min:
-                return None, None
             if value < 100 and not used_mult and not cur_seen:
                 # "under 2": too small to be a price; wait (it may become "2 thousand")
                 if j == n:
@@ -919,13 +1081,12 @@ class Parser(object):
             if tuple(x.w for x in toks[j:j + len(pp)]) == pp:
                 if value >= 100:
                     return "budget", "A"
-        if nxt in MIN_CUES or (nxt2 and nxt2[0] == "se" and nxt2[1] in MIN_CUES):
-            return None, None
         if value >= 100:
             if j == n:
                 return "pending", None
-            # a bare price-like number with no cue: most likely the budget
-            return "budget", "A" if used_mult or value >= 300 else "B"
+            # a bare price-like number with no cue: most likely the budget, but never certain
+            # (dev.jsonl has no cue-less budget, so it may inform the answer, never a commit)
+            return "budget", "B"
         if j == n and value < 100 and not used_mult:
             # a bare small number at the end: size or the start of a price
             return "pending", None
@@ -949,6 +1110,7 @@ class Agent(object):
         # offline model: attribute tuples and prices only (no product ids)
         self.items = [(r["category"], r["colour"], r["size"], r["brand"], int(r["price"])) for r in rows]
         self._search_fn = _kit_search_fn()
+        self.errors = 0                # internal errors contained by the shield (kept across requests)
         self.start(None)
 
     # ---- searches (always counted) ---------------------------------------------------------
@@ -977,6 +1139,33 @@ class Agent(object):
         self.last_trace = None
 
     def observe(self, word):
+        """Kit entry point. Never raises: an internal error must not stop the organisers' run."""
+        try:
+            return self._observe_impl(word)
+        except Exception:  # pragma: no cover - exercised by tests/test_crash_shield.py
+            self.errors += 1
+            if not self.words or self.words[-1] is not word:
+                self.words.append(word)
+            if self.committed is not None:
+                return {"commit": self.committed["product_id"]}
+            return None
+
+    def finish(self):
+        """Kit entry point. Never raises; falls back to one plain search on the full text."""
+        try:
+            return self._finish_impl()
+        except Exception:  # pragma: no cover
+            self.errors += 1
+            if self.committed is not None:
+                return self.committed["product_id"]
+            try:
+                text = " ".join(str(w) for w in self.words if w is not None)
+                hits = self._search(text, {}, 1)
+                return hits[0]["product_id"] if hits else None
+            except Exception:
+                return None
+
+    def _observe_impl(self, word):
         self.words.append(word)
         R = self.parser.parse(self.words)
         self.reading = R
@@ -1023,7 +1212,7 @@ class Agent(object):
             self.last_trace = step
         return out
 
-    def finish(self):
+    def _finish_impl(self):
         if not any(str(w).strip() for w in self.words if w is not None):
             return self.committed["product_id"] if self.committed else None
         R = self.parser.parse(self.words, final=True)
@@ -1155,8 +1344,14 @@ class Agent(object):
         # past the correction zone: a marked correction was resolved, or a late-constraint or
         # closing cue was heard. A slot that changes without a marker does not count, since that
         # may be a misreading rather than the shopper correcting themselves.
-        if (bool(R.markers) and not R.open_correction) or R.safe_at >= 0:
+        if R.safe_at >= 0:
             return RISK_PAST_ZONE
+        if bool(R.markers) and not R.open_correction:
+            # past a resolved correction. In Hindi word order a negation follows the value
+            # ("black | nahi chahiye"), so in a Hinglish request wait one word when the word just
+            # heard is itself a filter value.
+            if not (R.hinglish and any(m.end == R.n_tokens for m in R.mentions)):
+                return RISK_PAST_ZONE
         if self._missing_slots(R) >= 1:
             return RISK_SLOTS_LEFT
         return RISK_ALL_SLOTS_SAID
@@ -1168,8 +1363,24 @@ class Agent(object):
             return True
         if pol == "never":
             return False
-        threshold = POLICY_THRESHOLDS.get(pol, POLICY_THRESHOLDS["safe"])
-        return (1.0 - p_corr) >= threshold
+        if R.open_correction or R.pending_marker:
+            return False
+        if p_corr == RISK_PAST_ZONE:
+            return True
+        cfg = self.params.get("policy_cfg") or POLICIES.get(pol, POLICIES["safe"])
+        if cfg.get("threshold") is not None:
+            return (1.0 - p_corr) >= cfg["threshold"]
+        if not cfg.get("outside_zone"):
+            return False
+        # outside the zone: the certificate must have held for `hold` words with no marker,
+        # longer after punctuation, and (optionally) only while a filter is still unnamed
+        if cfg.get("require_missing", True) and self._missing_slots(R) == 0:
+            return False
+        if cfg.get("min_words") and len(self.words) < cfg["min_words"]:
+            return False
+        last = str(self.words[-1]) if self.words else ""
+        hold = cfg.get("hold", 0) + (cfg.get("boundary_extra", 0) if last[-1:] in ",.;:!?" else 0)
+        return self.unique_since is not None and len(self.words) - self.unique_since >= hold
 
     def _missing_slots(self, R):
         """How many filters the shopper has not named yet (size only counts for sized categories)."""
@@ -1213,15 +1424,17 @@ class Agent(object):
             for idx, t in enumerate(toks):
                 if idx in used or len(t.w) < 4 or not t.w.isalpha():
                     continue
+                excluded = getattr(R, "excluded", {})
                 if f["brand"] is None:
                     m = difflib.get_close_matches(t.w, list(self.parser.brand_lower), 1, self.params["fuzzy_cutoff"])
-                    if m:
+                    if m and self.parser.brand_lower[m[0]] not in excluded.get("brand", ()):
                         f["brand"] = self.parser.brand_lower[m[0]]
                         continue
                 m = difflib.get_close_matches(t.w, list(self.parser.fuzzy_words), 1, self.params["fuzzy_cutoff"])
                 if m:
                     slot, value = self.parser.fuzzy_words[m[0]]
-                    if f.get(slot) is None:
+                    # a value the shopper rejected ("anything but black") is never recovered
+                    if f.get(slot) is None and value not in excluded.get(slot, ()):
                         f[slot] = value
         return f
 
@@ -1243,11 +1456,12 @@ class Agent(object):
         if "size" in filters and filters.get("category") and \
                 "" in self.parser.sizes_by_cat.get(filters["category"], set()):
             filters.pop("size")
-        hits = self._search(text, filters, 10)
+        # a stated minimum ("above 3000") is a tie-break, so look past the cheapest few hits
+        hits = self._search(text, filters, 50 if getattr(R, "min_price", None) else 10)
         if hits is None:
             return None
         if hits:
-            return self._pick(hits, filters)
+            return self._pick(self._prefer(hits, R), filters)
         # relaxation ladder: drop the least certain slots first
         latest = R.latest()
         tier_b = [s for s, m in latest.items() if m.tier != "A" and s in filters]
@@ -1261,8 +1475,19 @@ class Agent(object):
             if hits is None:
                 return None
             if hits:
-                return self._pick(hits, relaxed)
+                return self._pick(self._prefer(hits, R), relaxed)
         return None
+
+    @staticmethod
+    def _prefer(hits, R):
+        """Drop hits the shopper rejected ("not black") or below a stated minimum, if others remain."""
+        keep = [h for h in hits if not any(h.get(s) in vals for s, vals in getattr(R, "excluded", {}).items())]
+        hits = keep or hits
+        lo = getattr(R, "min_price", None)
+        if lo:
+            above = [h for h in hits if int(h["price"]) >= lo]
+            hits = above or hits
+        return hits
 
     @staticmethod
     def _pick(hits, filters):
@@ -1270,13 +1495,26 @@ class Agent(object):
 
 
 # Correction risk, measured on dev.jsonl by tools/risk_table.py at the moment the certificate first
-# holds (outputs/risk_table.json): 0 of 59 such commits past the correction zone were later made
-# wrong by a correction, 6 of 97 with at least one slot still unnamed, 15 of 65 with every slot
+# holds (outputs/risk_table.json): 0 of 65 such commits past the correction zone were later made
+# wrong by a correction, 6 of 94 with at least one slot still unnamed, 15 of 58 with every slot
 # already named. Stored as constants: the agent never reads data at run time.
 RISK_PAST_ZONE = 0.0
-RISK_SLOTS_LEFT = 0.062
-RISK_ALL_SLOTS_SAID = 0.231
+RISK_SLOTS_LEFT = 0.064
+RISK_ALL_SLOTS_SAID = 0.259
 # Commit when confidence (1 / candidates x (1 - risk)) reaches the threshold.
 #   safe   1.00  only a single candidate with no measured correction risk (zero wrong commits)
 #   eager  0.93  also commit while slots are still unnamed (more earliness, a few wrong commits)
-POLICY_THRESHOLDS = {"safe": 1.0, "eager": 0.93}
+# Commit rules. Inside the zone (a closing or late-constraint cue, or a resolved correction) every
+# rule commits as soon as one product is left. Outside it:
+#   safe   never (zero wrong commits on dev and on every stress bank built like dev)
+#   eager  when the measured risk is under 7% (filters still unnamed); a few wrong commits
+#   best   the submitted rule, chosen by tools/sweep_policy.py: the highest score with zero wrong
+#          commits on dev, both wording banks and the adversarial bank (outputs/policy_choice.json)
+POLICIES = {
+    "safe": {"outside_zone": False},
+    "eager": {"threshold": 0.93},
+    # 30 Nov 2026 sweep (outputs/policy_choice.json): no rule that commits outside the zone gained
+    # more than 0.002 points with zero wrong commits on all four banks (dev 43.97, dev wording 45.98,
+    # unseen wording 45.16, adversarial 46.44 for this rule), so the submitted rule is the safe one.
+    "best": {"outside_zone": False},
+}

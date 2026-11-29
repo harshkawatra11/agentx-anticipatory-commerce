@@ -52,9 +52,13 @@ def test_trace_empty_request():
     assert t["steps"] == [] and t["final"] is None and t["committed"] is None
 
 
-def test_trace_unknown_policy_falls_back_to_safe():
+def test_trace_unknown_policy_falls_back_to_best():
     t = client.post("/api/trace", json={"text": "black cap", "policy": "yolo"}).json()
-    assert t["policy"] == "safe"
+    assert t["policy"] == "best"
+
+
+def test_status_lists_best_policy_first():
+    assert client.get("/api/status").json()["policies"][0] == "best"
 
 
 @pytest.mark.parametrize("limit", [1, 2, 3])
@@ -78,7 +82,7 @@ def test_requests_filter_by_tag():
 def test_results_endpoint():
     r = client.get("/api/results")
     assert r.status_code == 200
-    assert r.json()["dev"]["safe"]["summary"]["wrong_commits"] == 0
+    assert r.json()["dev"]["best"]["summary"]["wrong_commits"] == 0
 
 
 def test_cors_allows_vercel_preview():

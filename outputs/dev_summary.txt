@@ -1,19 +1,19 @@
-agent               ../../../../../WEB-DEV-PROJECTS/agentx-iitb/agent.py
+agent               ../agent.py
 requests            300   (dev.jsonl)
 accuracy            1.000   (baseline 0.527)
 wrong commits       0 in 0 requests
-earliness           1.01 words before the end (6.8% of the request, best possible 16.3%)
+earliness           0.98 words before the end (6.6% of the request, best possible 16.3%)
 searches/request    1.00   (wasted 0.00)
-latency             0.44 ms/word, p95 1.47 ms
-SCORE               44.1   (baseline 20.0)
+latency             0.22 ms/word, p95 0.66 ms
+SCORE               44.0   (baseline 20.0)
 
 by tag              n    accuracy  wrong  earliness  score
-  code_mixed          25    1.000      0      5.6%    43.4
-  correction          55    1.000      0     11.8%    47.1
-  late_constraint     50    1.000      0     10.7%    46.4
+  code_mixed          25    1.000      0      5.1%    43.1
+  correction          55    1.000      0     11.1%    46.7
+  late_constraint     50    1.000      0     10.1%    46.1
   plain              177    1.000      0      4.7%    42.8
 
 filters you reported at the last word, vs the gold ones (300 requests):
   category 1.00  colour 1.00  size 1.00  brand 1.00  max_price 1.00
 
-per-request results: ../../../../../WEB-DEV-PROJECTS/agentx-iitb/outputs/dev_results.jsonl
+per-request results: ../outputs/dev_results.jsonl

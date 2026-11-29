@@ -46,9 +46,10 @@ class TestStress(unittest.TestCase):
     def setUpClass(cls):
         import synth
         cls.results = {}
-        for bank, seed in (("seen", 101), ("held_out", 202)):
+        for bank, seed in (("seen", 101), ("held_out", 202), ("adversarial", 303)):
             g = synth.Gen(seed, bank)
-            reqs = [g.make(i) for i in range(400)]
+            make = g.make_adversarial if bank == "adversarial" else g.make
+            reqs = [make(i) for i in range(400)]
             tools = Tools()
             cls.results[bank] = summarise(replay(A.Agent(tools), tools, reqs))
 
@@ -64,19 +65,39 @@ class TestStress(unittest.TestCase):
     def test_held_out_bank_accuracy(self):
         self.assertGreaterEqual(self.results["held_out"]["accuracy"], 0.98)
 
+    def test_adversarial_bank_zero_wrong(self):
+        """Ranges, minimums, negations, Devanagari digits, fillers, new markers, late corrections."""
+        self.assertEqual(self.results["adversarial"]["wrong_commits"], 0)
+
+    def test_adversarial_bank_accuracy(self):
+        self.assertGreaterEqual(self.results["adversarial"]["accuracy"], 0.98)
+
 
 class TestPolicies(unittest.TestCase):
     def test_policy_order(self):
         """never < safe on score, safe has zero wrong commits, eager earns more earliness."""
         reqs = load_requests()
         out = {}
-        for pol in ("never", "safe", "eager"):
+        for pol in ("never", "safe", "eager", "best"):
             tools = Tools()
             out[pol] = summarise(replay(A.Agent(tools, policy=pol), tools, reqs))
         self.assertEqual(out["never"]["early_share"], 0.0)
         self.assertGreater(out["safe"]["score"], out["never"]["score"])
         self.assertEqual(out["safe"]["wrong_commits"], 0)
         self.assertGreater(out["eager"]["early_share"], out["safe"]["early_share"])
+        self.assertEqual(out["best"]["wrong_commits"], 0)
+        self.assertGreaterEqual(out["best"]["score"], out["safe"]["score"] - 1e-9)
+
+    def test_policy_cfg_overrides_the_named_rule(self):
+        reqs = load_requests()[:60]
+        tools = Tools()
+        a = replay(A.Agent(tools, policy="best", policy_cfg={"outside_zone": False}), tools, reqs)
+        tools = Tools()
+        b = replay(A.Agent(tools, policy="safe"), tools, reqs)
+        self.assertEqual([r["commits"] for r in a], [r["commits"] for r in b])
+
+    def test_default_policy_is_best(self):
+        self.assertEqual(A.DEFAULT_PARAMS["policy"], "best")
 
 
 if __name__ == "__main__":

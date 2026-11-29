@@ -38,7 +38,7 @@ app.add_middleware(
 class TraceIn(BaseModel):
     words: list[str] = Field(default_factory=list, max_length=80)
     text: str | None = None
-    policy: str = "safe"
+    policy: str = "best"
     max_searches: int = 4
 
 
@@ -50,7 +50,7 @@ def health() -> dict[str, Any]:
 @app.get("/api/status")
 def status() -> dict[str, Any]:
     return {"voice": settings.configured(), "provider_order": settings.provider_order,
-            "policies": ["safe", "eager", "always", "never"]}
+            "policies": ["best", "safe", "eager", "always", "never"]}
 
 
 @app.post("/api/trace")
@@ -90,7 +90,7 @@ def results() -> dict[str, Any]:
 @app.websocket("/ws/voice")
 async def voice(ws: WebSocket) -> None:
     """Client frames: {"type":"hello","provider":"elevenlabs|gnani|auto","language":"en-IN|hi-IN",
-    "policy":"safe"}, {"type":"audio","b64":...}, {"type":"stop"}, {"type":"reset"}.
+    "policy":"best"}, {"type":"audio","b64":...}, {"type":"stop"}, {"type":"reset"}.
     Server frames: ready, transcript (stable words, partial tail), step (agent trace), error."""
     if not settings.origin_ok(ws.headers.get("origin")):
         await ws.close(code=4403)
@@ -98,7 +98,7 @@ async def voice(ws: WebSocket) -> None:
     await ws.accept()
     stab = Stabilizer()
     provider = None
-    policy = "safe"
+    policy = "best"
     send_lock = asyncio.Lock()
 
     async def send(msg: dict) -> None:
@@ -142,7 +142,7 @@ async def voice(ws: WebSocket) -> None:
             msg = json.loads(await ws.receive_text())
             kind = msg.get("type")
             if kind == "hello":
-                policy = msg.get("policy", "safe")
+                policy = msg.get("policy", "best")
                 stab.reset()
                 if provider:
                     await provider.close()

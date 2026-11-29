@@ -15,7 +15,7 @@ for p in (ROOT, ROOT / "kit"):
 import search as kit_search  # noqa: E402  the organiser's local search
 from agent import Agent  # noqa: E402
 
-POLICIES = ("safe", "eager", "always", "never")
+POLICIES = ("best", "safe", "eager", "always", "never")
 
 
 class LoggedTools:
@@ -58,9 +58,9 @@ def _agent(policy: str, max_searches: int) -> Agent:
         return _agents[key]
 
 
-def run_trace(words: list[str], policy: str = "safe", max_searches: int = 4) -> dict[str, Any]:
+def run_trace(words: list[str], policy: str = "best", max_searches: int = 4) -> dict[str, Any]:
     if policy not in POLICIES:
-        policy = "safe"
+        policy = "best"
     max_searches = max(1, min(10, int(max_searches)))
     words = [w for w in (str(x) for x in words) if w.strip()][:80]
     tools = LoggedTools()

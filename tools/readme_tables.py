@@ -17,7 +17,7 @@ def pct(x, d=1):
 def main():
     r = json.loads((ROOT / "outputs" / "results.json").read_text(encoding="utf-8"))
     d = r["dev"]
-    s, b = d["safe"]["summary"], d["baseline"]["summary"]
+    s, b = d["best"]["summary"], d["baseline"]["summary"]
     lat = r["latency_ms_per_word"]
     # prefer the organisers' scorer's own latency line (outputs/dev_summary.txt) when present
     summ = ROOT / "outputs" / "dev_summary.txt"
@@ -41,20 +41,22 @@ def main():
     out.append("| By tag | n | Accuracy | Wrong commits | Earliness | Score | Baseline score |")
     out.append("|---|---|---|---|---|---|---|")
     for t in ("plain", "correction", "late_constraint", "code_mixed"):
-        x, y = d["safe"]["by_tag"][t], d["baseline"]["by_tag"][t]
+        x, y = d["best"]["by_tag"][t], d["baseline"]["by_tag"][t]
         out.append("| {} | {} | {} | {} | {} | {:.1f} | {:.1f} |".format(
             t.replace("_", " "), x["requests"], pct(x["accuracy"]), x["wrong_commits"], pct(x["early_share"]), x["score"], y["score"]))
     out.append("")
     out.append("| Commit policy | Score | Accuracy | Wrong commits | Earliness |")
     out.append("|---|---|---|---|---|")
-    for k, label in (("safe", "safe (submitted)"), ("eager", "eager (option)"), ("always", "commit at one product left"),
-                     ("never", "wait for the end")):
+    for k, label in (("best", "best (submitted)"), ("safe", "safe"), ("eager", "eager (option)"),
+                     ("always", "commit at one product left"), ("never", "wait for the end")):
         x = d[k]["summary"]
         out.append("| {} | {:.1f} | {} | {} | {} |".format(label, x["score"], pct(x["accuracy"]), x["wrong_commits"], pct(x["early_share"])))
     out.append("")
     out.append("| Synthetic stress (tools/synth.py) | n | Score | Accuracy | Wrong commits | Eager policy wrong commits |")
     out.append("|---|---|---|---|---|---|")
-    for k, label in (("seen", "phrasing from dev"), ("held_out", "phrasing not in dev")):
+    for k, label in (("seen", "phrasing from dev"), ("held_out", "phrasing not in dev"),
+                     ("adversarial", "adversarial wording (ranges, minimums, negation, new markers)"),
+                     ("structure", "structures dev never has (second correction, correction after a closing cue)")):
         x = r["stress"][k]["summary"]
         out.append("| {} | {:,} | {:.1f} | {} | {} | {} |".format(label, x["requests"], x["score"], pct(x["accuracy"], 2),
                                                                x["wrong_commits"], r["stress"][k]["eager"]["wrong_commits"]))

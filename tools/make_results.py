@@ -72,7 +72,7 @@ def main():
 
     # policies and the organiser's baseline on dev
     results = {}
-    for pol in ("safe", "eager", "always", "never"):
+    for pol in ("best", "safe", "eager", "always", "never"):
         results[pol] = run(A.Agent, dev, policy=pol)
     results["baseline"] = run(kit_evaluate.BaselineAgent, dev)
     for k, res in results.items():
@@ -82,7 +82,7 @@ def main():
 
     # per-request view for charts (safe policy)
     rows = []
-    for r, req in zip(results["safe"], dev):
+    for r, req in zip(results["best"], dev):
         first = r["commits"][0][0] if r["commits"] else None
         rows.append({"id": r["id"], "tags": r["tags"], "n": r["words"], "earliest": req["earliest"],
                      "commit_at": first, "early_words": r["early_words"], "correct": r["correct"],
@@ -122,11 +122,23 @@ def main():
 
     # synthetic stress, both wording banks
     out["stress"] = {}
-    for bank, seed in (("seen", 7), ("held_out", 1007)):
+    for bank, seed, size in (("seen", 7, 5000), ("held_out", 1007, 5000), ("adversarial", 2007, 5000),
+                             ("structure", 3007, 1000)):
         g = synth.Gen(seed, bank)
-        reqs = [g.make(i) for i in range(5000)]
+        make = {"adversarial": g.make_adversarial, "structure": g.make_structure}.get(bank, g.make)
+        reqs = [make(i) for i in range(size)]
         res = run(A.Agent, reqs)
         base = run(kit_evaluate.BaselineAgent, reqs[:1000])
+        if bank == "adversarial":
+            tags = {}
+            for r in res:
+                for tg in r["tags"]:
+                    if tg.startswith("trap_"):
+                        row = tags.setdefault(tg, {"requests": 0, "wrong_commits": 0, "correct": 0})
+                        row["requests"] += 1
+                        row["wrong_commits"] += r["wrong_commits"]
+                        row["correct"] += int(r["correct"])
+            out.setdefault("adversarial_traps", tags)
         out["stress"][bank] = {"summary": summarise(res), "by_tag": by_tag(res),
                                "baseline_first_1000": summarise(base)}
         eager = run(A.Agent, reqs, policy="eager")
@@ -138,11 +150,11 @@ def main():
     OUT.mkdir(exist_ok=True)
     with open(OUT / "results.json", "w", encoding="utf-8") as fh:
         json.dump(rnd(out), fh, indent=1)
-    s = out["dev"]["safe"]["summary"]
+    s = out["dev"]["best"]["summary"]
     print("dev safe score {:.1f} acc {:.3f} wrong {} | baseline {:.1f} | max {:.1f}".format(
         s["score"], s["accuracy"], s["wrong_commits"], out["dev"]["baseline"]["summary"]["score"],
         out["dev"]["theoretical_max_score"]))
-    for b in ("seen", "held_out"):
+    for b in ("seen", "held_out", "adversarial", "structure"):
         ss = out["stress"][b]["summary"]
         print("stress", b, "score {:.1f} acc {:.4f} wrong {}".format(ss["score"], ss["accuracy"], ss["wrong_commits"]))
     for row in out["lexicon_ablation"]:

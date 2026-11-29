@@ -102,4 +102,4 @@ export interface DevRequest {
   filters: Filters;
 }
 
-export type Policy = "safe" | "eager" | "always" | "never";
+export type Policy = "best" | "safe" | "eager" | "always" | "never";

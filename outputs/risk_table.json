@@ -1,23 +1,23 @@
 {
   "all_slots_said": {
-    "commits": 65,
+    "commits": 58,
     "wrong": 15,
-    "risk": 0.231,
-    "mean_earliness_if_right": 0.169,
-    "net_value": -9.93
+    "risk": 0.259,
+    "mean_earliness_if_right": 0.168,
+    "net_value": -10.66
   },
   "slots_left": {
-    "commits": 97,
+    "commits": 94,
     "wrong": 6,
-    "risk": 0.062,
-    "mean_earliness_if_right": 0.338,
-    "net_value": 12.45
+    "risk": 0.064,
+    "mean_earliness_if_right": 0.341,
+    "net_value": 11.99
   },
   "past_zone": {
-    "commits": 59,
+    "commits": 65,
     "wrong": 0,
     "risk": 0.0,
-    "mean_earliness_if_right": 0.171,
-    "net_value": 6.04
+    "mean_earliness_if_right": 0.158,
+    "net_value": 6.18
   }
 }

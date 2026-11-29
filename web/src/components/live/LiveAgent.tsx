@@ -24,7 +24,7 @@ const FEATURED = ["dev-0002", "dev-0003", "dev-0006", "dev-0068", "dev-0040", "d
 
 export function LiveAgent() {
   const [source, setSource] = useState<Source>("replay");
-  const [policy, setPolicy] = useState<Policy>("safe");
+  const [policy, setPolicy] = useState<Policy>("best");
   const [maxSearches, setMaxSearches] = useState(4);
   const [status, setStatus] = useState<Status | null>(null);
   const [backendUp, setBackendUp] = useState<boolean | null>(null);
@@ -93,7 +93,7 @@ export function LiveAgent() {
       }
     }
     if (!t) {
-      t = await fetchStaticTrace(id, policy === "eager" ? "eager" : "safe");
+      t = await fetchStaticTrace(id, policy);
       setUsedStatic(true);
     }
     setTrace(t);
@@ -190,8 +190,9 @@ export function LiveAgent() {
           options={[{ value: "replay", label: "Replay dev request" }, { value: "type", label: "Type a request" }, { value: "voice", label: "Speak" }]} />
         <Seg label="Commit policy" value={policy} onChange={setPolicy}
           options={[
-            { value: "safe", label: "Safe", title: "Commit only when one product is left and no correction is likely (the submitted setting)" },
-            { value: "eager", label: "Eager", title: "Also commit while slots are still unnamed: earlier, with a small measured risk" },
+            { value: "best", label: "Submitted", title: "The submitted rule: zero wrong commits on dev and on every stress bank built like dev" },
+            { value: "safe", label: "Zero-risk", title: "Commit only past a closing or late-constraint cue, or a resolved correction" },
+            { value: "eager", label: "Eager", title: "Also commit while filters are still unnamed: earlier, with a small measured risk" },
           ]} />
         <label className="flex items-center gap-2 rounded-[10px] border border-border bg-surface-2 px-2.5 py-1 text-[12px] text-muted">
           Search limit
