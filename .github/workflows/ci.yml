@@ -1,0 +1,57 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  agent:
+    name: agent (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: unit, contract, dev and stress tests (standard library only)
+        run: python -m unittest discover -s tests
+      - name: official scorer on the public dev set
+        working-directory: kit
+        run: |
+          python evaluate.py --agent ../agent.py --log /tmp/dev_results.jsonl | tee /tmp/dev_summary.txt
+          grep -q "wrong commits       0 in 0 requests" /tmp/dev_summary.txt
+          ! grep -q "BELOW BASELINE" /tmp/dev_summary.txt
+
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r backend/requirements-dev.txt
+      - working-directory: backend
+        run: |
+          python -m ruff check app tests scripts
+          python -m pytest -q --cov=app
+
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build

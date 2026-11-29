@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0a0b10;
+  --bg-elevated: #0e1017;
+  --surface-1: #12141c;
+  --surface-2: #171a24;
+  --surface-3: #1e222e;
+  --border: #242836;
+  --border-strong: #323849;
+  --text: #e7e9f0;
+  --text-muted: #9aa1b4;
+  --text-faint: #697085;
+
+  --brand: #818cf8;
+  --brand-strong: #6366f1;
+  --brand-soft: rgb(129 140 248 / 0.14);
+  --focus-ring: rgb(129 140 248 / 0.55);
+  --commit: #f5b544;
+  --commit-soft: rgb(245 181 68 / 0.14);
+
+  --ok: #34d399;
+  --warn: #f2b84b;
+  --bad: #f05260;
+  --info: #5b8def;
+
+  /* one colour per filter slot, used on the word tape, chips and charts */
+  --slot-category: #818cf8;
+  --slot-colour: #f472b6;
+  --slot-size: #22d3ee;
+  --slot-brand: #fb923c;
+  --slot-max_price: #34d399;
+  --slot-marker: #f05260;
+
+  --series-1: #818cf8;
+  --series-2: #34d399;
+  --series-3: #f5b544;
+  --series-4: #f472b6;
+  --series-5: #22d3ee;
+  --series-6: #697085;
+
+  --shadow-overlay: 0 16px 48px rgb(0 0 0 / 0.5);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f6f7fb;
+  --bg-elevated: #ffffff;
+  --surface-1: #ffffff;
+  --surface-2: #f2f4f9;
+  --surface-3: #e8ebf3;
+  --border: #e1e5ee;
+  --border-strong: #c9cfdc;
+  --text: #0f1424;
+  --text-muted: #4a5368;
+  --text-faint: #8590a6;
+  --brand: #4f46e5;
+  --brand-strong: #4338ca;
+  --brand-soft: rgb(79 70 229 / 0.1);
+  --focus-ring: rgb(79 70 229 / 0.45);
+  --commit: #b7791f;
+  --commit-soft: rgb(183 121 31 / 0.12);
+  --ok: #16a34a;
+  --warn: #c98a12;
+  --bad: #d63447;
+  --info: #2f6fdb;
+  --slot-category: #4f46e5;
+  --slot-colour: #db2777;
+  --slot-size: #0891b2;
+  --slot-brand: #ea580c;
+  --slot-max_price: #16a34a;
+  --slot-marker: #d63447;
+  --series-1: #4f46e5;
+  --series-2: #16a34a;
+  --series-3: #b7791f;
+  --series-4: #db2777;
+  --series-5: #0891b2;
+  --series-6: #8590a6;
+  --shadow-overlay: 0 16px 40px rgb(15 23 42 / 0.14);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-text: var(--text);
+  --color-muted: var(--text-muted);
+  --color-faint: var(--text-faint);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+  --color-commit: var(--commit);
+  --color-commit-soft: var(--commit-soft);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --color-info: var(--info);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+}
+
+@layer base {
+  html { background: var(--bg); }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+  }
+  * { border-color: var(--border); }
+  :focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: 4px; }
+}
+
+@layer utilities {
+  .num { font-family: var(--font-geist-mono), ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+  .eyebrow { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

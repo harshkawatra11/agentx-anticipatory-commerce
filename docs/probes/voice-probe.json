@@ -1,0 +1,291 @@
+{
+ "run_at": "2026-11-29 22:32",
+ "results": [
+  {
+   "provider": "elevenlabs",
+   "language": "en-IN",
+   "audio_seconds": 4.6,
+   "transcript_words": [
+    "I",
+    "need",
+    "black",
+    "Pacevo",
+    "running",
+    "shoes,",
+    "size",
+    "nine,",
+    "under",
+    "4,000,",
+    "please."
+   ],
+   "first_word_latency_s": 3.01,
+   "words_after_audio_end": 0.52,
+   "agent": {
+    "committed": "Pacevo Drift Running Shoes, Black",
+    "committed_at_word": 11,
+    "final": "Pacevo Drift Running Shoes, Black",
+    "filters": {
+     "category": "running shoes",
+     "colour": "black",
+     "size": "9",
+     "brand": "Pacevo",
+     "max_price": 4000
+    },
+    "searches": 1
+   },
+   "events": [
+    {
+     "t": 3.01,
+     "final": false,
+     "text": "I need black-",
+     "released": []
+    },
+    {
+     "t": 3.014,
+     "final": false,
+     "text": "I need black Pachevo running shoes.",
+     "released": [
+      "I",
+      "need"
+     ]
+    },
+    {
+     "t": 3.994,
+     "final": false,
+     "text": "I need black Pachevo running shoes, size nine.",
+     "released": [
+      "black",
+      "Pacevo",
+      "running"
+     ]
+    },
+    {
+     "t": 4.997,
+     "final": false,
+     "text": "I need black Pachevo running shoes, size nine, under 4,000.",
+     "released": [
+      "shoes,",
+      "size"
+     ]
+    },
+    {
+     "t": 5.996,
+     "final": false,
+     "text": "I need black Pachevo running shoes, size nine, under 4,000, please.",
+     "released": [
+      "nine,",
+      "under"
+     ]
+    },
+    {
+     "t": 6.01,
+     "final": true,
+     "text": "I need black Pachevo running shoes, size nine, under 4,000, please.",
+     "released": [
+      "4,000,",
+      "please."
+     ]
+    }
+   ],
+   "spoken_text": "I need black Pacevo running shoes, size nine, under four thousand please.",
+   "audio_source": "ElevenLabs text to speech"
+  },
+  {
+   "provider": "elevenlabs",
+   "language": "hi-IN",
+   "audio_seconds": 4.5,
+   "transcript_words": [
+    "mujhe",
+    "kaala",
+    "Urbanyx",
+    "Jacket",
+    "chahiye,",
+    "M",
+    "size,",
+    "saadhe",
+    "3,000",
+    "tak."
+   ],
+   "first_word_latency_s": 2.9,
+   "words_after_audio_end": 0.38,
+   "agent": {
+    "committed": "Urbanyx Puffer Jacket, Black",
+    "committed_at_word": 10,
+    "final": "Urbanyx Puffer Jacket, Black",
+    "filters": {
+     "category": "jackets",
+     "colour": "black",
+     "size": "M",
+     "brand": "Urbanyx",
+     "max_price": 3500
+    },
+    "searches": 1
+   },
+   "events": [
+    {
+     "t": 2.878,
+     "final": false,
+     "text": "मुझे काला अरबी चाहिए।",
+     "released": []
+    },
+    {
+     "t": 2.896,
+     "final": false,
+     "text": "मुझे काला Urbanex Jacket चाहिए।",
+     "released": [
+      "mujhe",
+      "kaala"
+     ]
+    },
+    {
+     "t": 3.874,
+     "final": false,
+     "text": "मुझे काला Urbanex Jacket चाहिए, M साइज़।",
+     "released": [
+      "Urbanyx",
+      "Jacket"
+     ]
+    },
+    {
+     "t": 4.869,
+     "final": false,
+     "text": "मुझे काला Urbanex jacket चाहिए। M size, साढ़े तीन",
+     "released": []
+    },
+    {
+     "t": 5.684,
+     "final": false,
+     "text": "मुझे काला Urbanex Jacket चाहिए। M size, साढ़े 3,000 तक।",
+     "released": []
+    },
+    {
+     "t": 5.706,
+     "final": true,
+     "text": "मुझे काला Urbanex Jacket चाहिए, M size, साढ़े 3,000 तक।",
+     "released": [
+      "chahiye,",
+      "M",
+      "size,",
+      "saadhe",
+      "3,000",
+      "tak."
+     ]
+    }
+   ],
+   "spoken_text": "mujhe kaala Urbanyx jacket chahiye, M size, saadhe teen hazaar tak.",
+   "audio_source": "ElevenLabs text to speech"
+  },
+  {
+   "provider": "gnani",
+   "language": "en-IN",
+   "audio_seconds": 4.6,
+   "transcript_words": [
+    "I",
+    "need",
+    "black",
+    "Pacevo",
+    "running",
+    "shoes,",
+    "size",
+    "nine,",
+    "under",
+    "four",
+    "thousand",
+    "please."
+   ],
+   "first_word_latency_s": 8.74,
+   "words_after_audio_end": 1.29,
+   "agent": {
+    "committed": "Pacevo Drift Running Shoes, Black",
+    "committed_at_word": 12,
+    "final": "Pacevo Drift Running Shoes, Black",
+    "filters": {
+     "category": "running shoes",
+     "colour": "black",
+     "size": "9",
+     "brand": "Pacevo",
+     "max_price": 4000
+    },
+    "searches": 1
+   },
+   "events": [
+    {
+     "t": 8.736,
+     "final": true,
+     "text": "I need black Pacherov running shoes, size nine, under four thousand please.",
+     "released": [
+      "I",
+      "need",
+      "black",
+      "Pacevo",
+      "running",
+      "shoes,",
+      "size",
+      "nine,",
+      "under",
+      "four",
+      "thousand",
+      "please."
+     ]
+    }
+   ],
+   "spoken_text": "I need black Pacevo running shoes, size nine, under four thousand please.",
+   "audio_source": "ElevenLabs text to speech"
+  },
+  {
+   "provider": "gnani",
+   "language": "hi-IN",
+   "audio_seconds": 4.5,
+   "transcript_words": [
+    "mujhe",
+    "kaala",
+    "Urbanyx",
+    "jacket",
+    "chahiye",
+    "M",
+    "size,",
+    "saadhe",
+    "teen",
+    "hazaar",
+    "tak."
+   ],
+   "first_word_latency_s": 7.5,
+   "words_after_audio_end": 0.85,
+   "agent": {
+    "committed": "Urbanyx Puffer Jacket, Black",
+    "committed_at_word": 11,
+    "final": "Urbanyx Puffer Jacket, Black",
+    "filters": {
+     "category": "jackets",
+     "colour": "black",
+     "size": "M",
+     "brand": "Urbanyx",
+     "max_price": 3500
+    },
+    "searches": 1
+   },
+   "events": [
+    {
+     "t": 7.499,
+     "final": true,
+     "text": "मुझे काला अर्बनिक्स जैकेट चाहिए एम साइज़, साढ़े तीन हज़ार तक।",
+     "released": [
+      "mujhe",
+      "kaala",
+      "Urbanyx",
+      "jacket",
+      "chahiye",
+      "M",
+      "size,",
+      "saadhe",
+      "teen",
+      "hazaar",
+      "tak."
+     ]
+    }
+   ],
+   "spoken_text": "mujhe kaala Urbanyx jacket chahiye, M size, saadhe teen hazaar tak.",
+   "audio_source": "ElevenLabs text to speech"
+  }
+ ]
+}

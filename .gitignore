@@ -1,0 +1,25 @@
+# secrets
+.env
+.env.*
+!.env.example
+backend/.env
+web/.env*.local
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.coverage
+htmlcov/
+.ruff_cache/
+# node
+node_modules/
+web/.next/
+web/out/
+web/test-results/
+web/playwright-report/
+.vercel/
+# large generated stress sets (regenerate with tools/synth.py)
+outputs/synth_*.jsonl
+outputs/tmp/
+*.log

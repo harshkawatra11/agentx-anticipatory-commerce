@@ -1,0 +1,23 @@
+{
+  "all_slots_said": {
+    "commits": 65,
+    "wrong": 15,
+    "risk": 0.231,
+    "mean_earliness_if_right": 0.169,
+    "net_value": -9.93
+  },
+  "slots_left": {
+    "commits": 97,
+    "wrong": 6,
+    "risk": 0.062,
+    "mean_earliness_if_right": 0.338,
+    "net_value": 12.45
+  },
+  "past_zone": {
+    "commits": 59,
+    "wrong": 0,
+    "risk": 0.0,
+    "mean_earliness_if_right": 0.171,
+    "net_value": 6.04
+  }
+}

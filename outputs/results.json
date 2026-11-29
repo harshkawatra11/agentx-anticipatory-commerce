@@ -1,0 +1,3882 @@
+{
+ "generated_at": "2026-11-29 22:01",
+ "dev": {
+  "safe": {
+   "summary": {
+    "requests": 300,
+    "accuracy": 1.0,
+    "wrong_commits": 0,
+    "requests_with_wrong_commit": 0,
+    "early_share": 0.0682,
+    "oracle_share": 0.1629,
+    "searches": 1.0,
+    "score": 44.0921
+   },
+   "by_tag": {
+    "code_mixed": {
+     "requests": 25,
+     "accuracy": 1.0,
+     "wrong_commits": 0,
+     "requests_with_wrong_commit": 0,
+     "early_share": 0.0563,
+     "oracle_share": 0.2,
+     "searches": 1.0,
+     "score": 43.3784
+    },
+    "correction": {
+     "requests": 55,
+     "accuracy": 1.0,
+     "wrong_commits": 0,
+     "requests_with_wrong_commit": 0,
+     "early_share": 0.1178,
+     "oracle_share": 0.1216,
+     "searches": 1.0,
+     "score": 47.0667
+    },
+    "late_constraint": {
+     "requests": 50,
+     "accuracy": 1.0,
+     "wrong_commits": 0,
+     "requests_with_wrong_commit": 0,
+     "early_share": 0.1067,
+     "oracle_share": 0.0929,
+     "searches": 1.0,
+     "score": 46.3999
+    },
+    "plain": {
+     "requests": 177,
+     "accuracy": 1.0,
+     "wrong_commits": 0,
+     "requests_with_wrong_commit": 0,
+     "early_share": 0.0473,
+     "oracle_share": 0.1897,
+     "searches": 1.0,
+     "score": 42.8379
+    }
+   }
+  },
+  "eager": {
+   "summary": {
+    "requests": 300,
+    "accuracy": 1.0,
+    "wrong_commits": 6,
+    "requests_with_wrong_commit": 6,
+    "early_share": 0.15,
+    "oracle_share": 0.1629,
+    "searches": 1.02,
+    "score": 46.9576
+   },
+   "by_tag": {
+    "code_mixed": {
+     "requests": 25,
+     "accuracy": 1.0,
+     "wrong_commits": 0,
+     "requests_with_wrong_commit": 0,
+     "early_share": 0.1788,
+     "oracle_share": 0.2,
+     "searches": 1.0,
+     "score": 50.7296
+    },
+    "correction": {
+     "requests": 55,
+     "accuracy": 1.0,
+     "wrong_commits": 6,
+     "requests_with_wrong_commit": 6,
+     "early_share": 0.1115,
+     "oracle_share": 0.1216,
+     "searches": 1.1091,
+     "score": 35.5626
+    },
+    "late_constraint": {
+     "requests": 50,
+     "accuracy": 1.0,
+     "wrong_commits": 0,
+     "requests_with_wrong_commit": 0,
+     "early_share": 0.1067,
+     "oracle_share": 0.0929,
+     "searches": 1.0,
+     "score": 46.3999
+    },
+    "plain": {
+     "requests": 177,
+     "accuracy": 1.0,
+     "wrong_commits": 0,
+     "requests_with_wrong_commit": 0,
+     "early_share": 0.1705,
+     "oracle_share": 0.1897,
+     "searches": 1.0,
+     "score": 50.2311
+    }
+   }
+  },
+  "always": {
+   "summary": {
+    "requests": 300,
+    "accuracy": 1.0,
+    "wrong_commits": 21,
+    "requests_with_wrong_commit": 21,
+    "early_share": 0.1642,
+    "oracle_share": 0.1629,
+    "searches": 1.07,
+    "score": 42.7108
+   },
+   "by_tag": {
+    "code_mixed": {
+     "requests": 25,
+     "accuracy": 1.0,
+     "wrong_commits": 1,
+     "requests_with_wrong_commit": 1,
+     "early_share": 0.2067,
+     "oracle_share": 0.2,
+     "searches": 1.04,
+     "score": 48.3216
+    },
+    "correction": {
+     "requests": 55,
+     "accuracy": 1.0,
+     "wrong_commits": 21,
+     "requests_with_wrong_commit": 21,
+     "early_share": 0.0796,
+     "oracle_share": 0.1216,
+     "searches": 1.3818,
+     "score": 5.8317
+    },
+    "late_constraint": {
+     "requests": 50,
+     "accuracy": 1.0,
+     "wrong_commits": 0,
+     "requests_with_wrong_commit": 0,
+     "early_share": 0.1067,
+     "oracle_share": 0.0929,
+     "searches": 1.0,
+     "score": 46.3999
+    },
+    "plain": {
+     "requests": 177,
+     "accuracy": 1.0,
+     "wrong_commits": 0,
+     "requests_with_wrong_commit": 0,
+     "early_share": 0.1999,
+     "oracle_share": 0.1897,
+     "searches": 1.0,
+     "score": 51.993
+    }
+   }
+  },
+  "never": {
+   "summary": {
+    "requests": 300,
+    "accuracy": 1.0,
+    "wrong_commits": 0,
+    "requests_with_wrong_commit": 0,
+    "early_share": 0.0,
+    "oracle_share": 0.1629,
+    "searches": 1.0,
+    "score": 40.0
+   },
+   "by_tag": {
+    "code_mixed": {
+     "requests": 25,
+     "accuracy": 1.0,
+     "wrong_commits": 0,
+     "requests_with_wrong_commit": 0,
+     "early_share": 0.0,
+     "oracle_share": 0.2,
+     "searches": 1.0,
+     "score": 40.0
+    },
+    "correction": {
+     "requests": 55,
+     "accuracy": 1.0,
+     "wrong_commits": 0,
+     "requests_with_wrong_commit": 0,
+     "early_share": 0.0,
+     "oracle_share": 0.1216,
+     "searches": 1.0,
+     "score": 40.0
+    },
+    "late_constraint": {
+     "requests": 50,
+     "accuracy": 1.0,
+     "wrong_commits": 0,
+     "requests_with_wrong_commit": 0,
+     "early_share": 0.0,
+     "oracle_share": 0.0929,
+     "searches": 1.0,
+     "score": 40.0
+    },
+    "plain": {
+     "requests": 177,
+     "accuracy": 1.0,
+     "wrong_commits": 0,
+     "requests_with_wrong_commit": 0,
+     "early_share": 0.0,
+     "oracle_share": 0.1897,
+     "searches": 1.0,
+     "score": 40.0
+    }
+   }
+  },
+  "baseline": {
+   "summary": {
+    "requests": 300,
+    "accuracy": 0.5267,
+    "wrong_commits": 0,
+    "requests_with_wrong_commit": 0,
+    "early_share": 0.0,
+    "oracle_share": 0.1629,
+    "searches": 1.5333,
+    "score": 20.0
+   },
+   "by_tag": {
+    "code_mixed": {
+     "requests": 25,
+     "accuracy": 0.48,
+     "wrong_commits": 0,
+     "requests_with_wrong_commit": 0,
+     "early_share": 0.0,
+     "oracle_share": 0.2,
+     "searches": 1.32,
+     "score": 18.56
+    },
+    "correction": {
+     "requests": 55,
+     "accuracy": 0.4727,
+     "wrong_commits": 0,
+     "requests_with_wrong_commit": 0,
+     "early_share": 0.0,
+     "oracle_share": 0.1216,
+     "searches": 1.5455,
+     "score": 17.8182
+    },
+    "late_constraint": {
+     "requests": 50,
+     "accuracy": 0.44,
+     "wrong_commits": 0,
+     "requests_with_wrong_commit": 0,
+     "early_share": 0.0,
+     "oracle_share": 0.0929,
+     "searches": 1.46,
+     "score": 16.68
+    },
+    "plain": {
+     "requests": 177,
+     "accuracy": 0.5593,
+     "wrong_commits": 0,
+     "requests_with_wrong_commit": 0,
+     "early_share": 0.0,
+     "oracle_share": 0.1897,
+     "searches": 1.5819,
+     "score": 21.209
+    }
+   }
+  },
+  "theoretical_max_score": 49.775,
+  "requests": [
+   {
+    "id": "dev-0001",
+    "tags": [],
+    "n": 18,
+    "earliest": 14,
+    "commit_at": 15,
+    "early_words": 3,
+    "correct": true,
+    "oracle_words": 4
+   },
+   {
+    "id": "dev-0002",
+    "tags": [],
+    "n": 16,
+    "earliest": 7,
+    "commit_at": 14,
+    "early_words": 2,
+    "correct": true,
+    "oracle_words": 9
+   },
+   {
+    "id": "dev-0003",
+    "tags": [
+     "correction"
+    ],
+    "n": 14,
+    "earliest": 9,
+    "commit_at": 9,
+    "early_words": 5,
+    "correct": true,
+    "oracle_words": 5
+   },
+   {
+    "id": "dev-0004",
+    "tags": [],
+    "n": 15,
+    "earliest": 9,
+    "commit_at": 14,
+    "early_words": 1,
+    "correct": true,
+    "oracle_words": 6
+   },
+   {
+    "id": "dev-0005",
+    "tags": [],
+    "n": 16,
+    "earliest": 16,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0006",
+    "tags": [
+     "late_constraint"
+    ],
+    "n": 12,
+    "earliest": 9,
+    "commit_at": 9,
+    "early_words": 3,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0007",
+    "tags": [],
+    "n": 11,
+    "earliest": 6,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 5
+   },
+   {
+    "id": "dev-0008",
+    "tags": [],
+    "n": 14,
+    "earliest": 10,
+    "commit_at": 11,
+    "early_words": 3,
+    "correct": true,
+    "oracle_words": 4
+   },
+   {
+    "id": "dev-0009",
+    "tags": [],
+    "n": 9,
+    "earliest": 9,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0010",
+    "tags": [
+     "late_constraint"
+    ],
+    "n": 13,
+    "earliest": 13,
+    "commit_at": 13,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0011",
+    "tags": [],
+    "n": 13,
+    "earliest": 9,
+    "commit_at": 10,
+    "early_words": 3,
+    "correct": true,
+    "oracle_words": 4
+   },
+   {
+    "id": "dev-0012",
+    "tags": [
+     "late_constraint"
+    ],
+    "n": 8,
+    "earliest": 8,
+    "commit_at": 8,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0013",
+    "tags": [],
+    "n": 12,
+    "earliest": 9,
+    "commit_at": 10,
+    "early_words": 2,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0014",
+    "tags": [
+     "late_constraint"
+    ],
+    "n": 15,
+    "earliest": 14,
+    "commit_at": 14,
+    "early_words": 1,
+    "correct": true,
+    "oracle_words": 1
+   },
+   {
+    "id": "dev-0015",
+    "tags": [],
+    "n": 13,
+    "earliest": 10,
+    "commit_at": 11,
+    "early_words": 2,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0016",
+    "tags": [],
+    "n": 11,
+    "earliest": 11,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0017",
+    "tags": [
+     "correction"
+    ],
+    "n": 20,
+    "earliest": 17,
+    "commit_at": 17,
+    "early_words": 3,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0018",
+    "tags": [
+     "late_constraint"
+    ],
+    "n": 9,
+    "earliest": 8,
+    "commit_at": 8,
+    "early_words": 1,
+    "correct": true,
+    "oracle_words": 1
+   },
+   {
+    "id": "dev-0019",
+    "tags": [],
+    "n": 8,
+    "earliest": 8,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0020",
+    "tags": [
+     "late_constraint"
+    ],
+    "n": 17,
+    "earliest": 17,
+    "commit_at": 16,
+    "early_words": 1,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0021",
+    "tags": [
+     "late_constraint"
+    ],
+    "n": 16,
+    "earliest": 14,
+    "commit_at": 14,
+    "early_words": 2,
+    "correct": true,
+    "oracle_words": 2
+   },
+   {
+    "id": "dev-0022",
+    "tags": [
+     "late_constraint"
+    ],
+    "n": 19,
+    "earliest": 19,
+    "commit_at": 19,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0023",
+    "tags": [],
+    "n": 9,
+    "earliest": 9,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0024",
+    "tags": [
+     "code_mixed"
+    ],
+    "n": 9,
+    "earliest": 7,
+    "commit_at": 8,
+    "early_words": 1,
+    "correct": true,
+    "oracle_words": 2
+   },
+   {
+    "id": "dev-0025",
+    "tags": [],
+    "n": 10,
+    "earliest": 7,
+    "commit_at": 10,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0026",
+    "tags": [],
+    "n": 11,
+    "earliest": 10,
+    "commit_at": 11,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 1
+   },
+   {
+    "id": "dev-0027",
+    "tags": [],
+    "n": 14,
+    "earliest": 12,
+    "commit_at": 13,
+    "early_words": 1,
+    "correct": true,
+    "oracle_words": 2
+   },
+   {
+    "id": "dev-0028",
+    "tags": [],
+    "n": 14,
+    "earliest": 9,
+    "commit_at": 12,
+    "early_words": 2,
+    "correct": true,
+    "oracle_words": 5
+   },
+   {
+    "id": "dev-0029",
+    "tags": [
+     "late_constraint"
+    ],
+    "n": 15,
+    "earliest": 13,
+    "commit_at": 13,
+    "early_words": 2,
+    "correct": true,
+    "oracle_words": 2
+   },
+   {
+    "id": "dev-0030",
+    "tags": [],
+    "n": 14,
+    "earliest": 11,
+    "commit_at": 14,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0031",
+    "tags": [
+     "correction"
+    ],
+    "n": 17,
+    "earliest": 17,
+    "commit_at": 17,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0032",
+    "tags": [],
+    "n": 11,
+    "earliest": 8,
+    "commit_at": 11,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0033",
+    "tags": [],
+    "n": 17,
+    "earliest": 14,
+    "commit_at": 16,
+    "early_words": 1,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0034",
+    "tags": [
+     "correction"
+    ],
+    "n": 21,
+    "earliest": 17,
+    "commit_at": 17,
+    "early_words": 4,
+    "correct": true,
+    "oracle_words": 4
+   },
+   {
+    "id": "dev-0035",
+    "tags": [],
+    "n": 15,
+    "earliest": 11,
+    "commit_at": 13,
+    "early_words": 2,
+    "correct": true,
+    "oracle_words": 4
+   },
+   {
+    "id": "dev-0036",
+    "tags": [],
+    "n": 15,
+    "earliest": 15,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0037",
+    "tags": [
+     "correction"
+    ],
+    "n": 13,
+    "earliest": 12,
+    "commit_at": 12,
+    "early_words": 1,
+    "correct": true,
+    "oracle_words": 1
+   },
+   {
+    "id": "dev-0038",
+    "tags": [],
+    "n": 13,
+    "earliest": 13,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0039",
+    "tags": [],
+    "n": 12,
+    "earliest": 9,
+    "commit_at": 12,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0040",
+    "tags": [
+     "correction"
+    ],
+    "n": 14,
+    "earliest": 14,
+    "commit_at": 14,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0041",
+    "tags": [
+     "correction"
+    ],
+    "n": 15,
+    "earliest": 10,
+    "commit_at": 10,
+    "early_words": 5,
+    "correct": true,
+    "oracle_words": 5
+   },
+   {
+    "id": "dev-0042",
+    "tags": [],
+    "n": 14,
+    "earliest": 14,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0043",
+    "tags": [
+     "late_constraint"
+    ],
+    "n": 15,
+    "earliest": 12,
+    "commit_at": 11,
+    "early_words": 4,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0044",
+    "tags": [
+     "correction"
+    ],
+    "n": 12,
+    "earliest": 12,
+    "commit_at": 12,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0045",
+    "tags": [
+     "late_constraint"
+    ],
+    "n": 15,
+    "earliest": 15,
+    "commit_at": 15,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0046",
+    "tags": [],
+    "n": 17,
+    "earliest": 14,
+    "commit_at": 17,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0047",
+    "tags": [],
+    "n": 12,
+    "earliest": 8,
+    "commit_at": 9,
+    "early_words": 3,
+    "correct": true,
+    "oracle_words": 4
+   },
+   {
+    "id": "dev-0048",
+    "tags": [
+     "code_mixed"
+    ],
+    "n": 12,
+    "earliest": 11,
+    "commit_at": 12,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 1
+   },
+   {
+    "id": "dev-0049",
+    "tags": [],
+    "n": 12,
+    "earliest": 9,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0050",
+    "tags": [
+     "correction"
+    ],
+    "n": 12,
+    "earliest": 12,
+    "commit_at": 11,
+    "early_words": 1,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0051",
+    "tags": [
+     "late_constraint"
+    ],
+    "n": 17,
+    "earliest": 14,
+    "commit_at": 14,
+    "early_words": 3,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0052",
+    "tags": [],
+    "n": 17,
+    "earliest": 14,
+    "commit_at": 17,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0053",
+    "tags": [],
+    "n": 9,
+    "earliest": 6,
+    "commit_at": 8,
+    "early_words": 1,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0054",
+    "tags": [],
+    "n": 13,
+    "earliest": 11,
+    "commit_at": 13,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 2
+   },
+   {
+    "id": "dev-0055",
+    "tags": [
+     "late_constraint"
+    ],
+    "n": 18,
+    "earliest": 15,
+    "commit_at": 15,
+    "early_words": 3,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0056",
+    "tags": [
+     "late_constraint"
+    ],
+    "n": 15,
+    "earliest": 15,
+    "commit_at": 14,
+    "early_words": 1,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0057",
+    "tags": [],
+    "n": 18,
+    "earliest": 17,
+    "commit_at": 18,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 1
+   },
+   {
+    "id": "dev-0058",
+    "tags": [],
+    "n": 11,
+    "earliest": 9,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 2
+   },
+   {
+    "id": "dev-0059",
+    "tags": [],
+    "n": 6,
+    "earliest": 6,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0060",
+    "tags": [
+     "correction"
+    ],
+    "n": 15,
+    "earliest": 12,
+    "commit_at": 12,
+    "early_words": 3,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0061",
+    "tags": [],
+    "n": 11,
+    "earliest": 11,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0062",
+    "tags": [],
+    "n": 14,
+    "earliest": 14,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0063",
+    "tags": [
+     "correction"
+    ],
+    "n": 17,
+    "earliest": 14,
+    "commit_at": 14,
+    "early_words": 3,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0064",
+    "tags": [
+     "correction"
+    ],
+    "n": 17,
+    "earliest": 14,
+    "commit_at": 14,
+    "early_words": 3,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0065",
+    "tags": [],
+    "n": 10,
+    "earliest": 7,
+    "commit_at": 10,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0066",
+    "tags": [
+     "correction"
+    ],
+    "n": 19,
+    "earliest": 16,
+    "commit_at": 16,
+    "early_words": 3,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0067",
+    "tags": [
+     "late_constraint"
+    ],
+    "n": 14,
+    "earliest": 12,
+    "commit_at": 11,
+    "early_words": 3,
+    "correct": true,
+    "oracle_words": 2
+   },
+   {
+    "id": "dev-0068",
+    "tags": [
+     "code_mixed"
+    ],
+    "n": 12,
+    "earliest": 11,
+    "commit_at": 12,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 1
+   },
+   {
+    "id": "dev-0069",
+    "tags": [],
+    "n": 12,
+    "earliest": 11,
+    "commit_at": 12,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 1
+   },
+   {
+    "id": "dev-0070",
+    "tags": [
+     "late_constraint"
+    ],
+    "n": 14,
+    "earliest": 12,
+    "commit_at": 12,
+    "early_words": 2,
+    "correct": true,
+    "oracle_words": 2
+   },
+   {
+    "id": "dev-0071",
+    "tags": [],
+    "n": 10,
+    "earliest": 10,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0072",
+    "tags": [],
+    "n": 14,
+    "earliest": 13,
+    "commit_at": 14,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 1
+   },
+   {
+    "id": "dev-0073",
+    "tags": [],
+    "n": 13,
+    "earliest": 7,
+    "commit_at": 11,
+    "early_words": 2,
+    "correct": true,
+    "oracle_words": 6
+   },
+   {
+    "id": "dev-0074",
+    "tags": [],
+    "n": 11,
+    "earliest": 6,
+    "commit_at": 11,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 5
+   },
+   {
+    "id": "dev-0075",
+    "tags": [],
+    "n": 12,
+    "earliest": 12,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0076",
+    "tags": [],
+    "n": 6,
+    "earliest": 4,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 2
+   },
+   {
+    "id": "dev-0077",
+    "tags": [],
+    "n": 13,
+    "earliest": 13,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0078",
+    "tags": [],
+    "n": 16,
+    "earliest": 12,
+    "commit_at": 14,
+    "early_words": 2,
+    "correct": true,
+    "oracle_words": 4
+   },
+   {
+    "id": "dev-0079",
+    "tags": [
+     "correction"
+    ],
+    "n": 10,
+    "earliest": 10,
+    "commit_at": 10,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0080",
+    "tags": [
+     "late_constraint"
+    ],
+    "n": 13,
+    "earliest": 13,
+    "commit_at": 12,
+    "early_words": 1,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0081",
+    "tags": [],
+    "n": 8,
+    "earliest": 8,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0082",
+    "tags": [],
+    "n": 14,
+    "earliest": 6,
+    "commit_at": 13,
+    "early_words": 1,
+    "correct": true,
+    "oracle_words": 8
+   },
+   {
+    "id": "dev-0083",
+    "tags": [
+     "late_constraint"
+    ],
+    "n": 12,
+    "earliest": 9,
+    "commit_at": 9,
+    "early_words": 3,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0084",
+    "tags": [],
+    "n": 14,
+    "earliest": 8,
+    "commit_at": 13,
+    "early_words": 1,
+    "correct": true,
+    "oracle_words": 6
+   },
+   {
+    "id": "dev-0085",
+    "tags": [
+     "correction"
+    ],
+    "n": 16,
+    "earliest": 16,
+    "commit_at": 16,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0086",
+    "tags": [],
+    "n": 10,
+    "earliest": 7,
+    "commit_at": 10,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0087",
+    "tags": [],
+    "n": 9,
+    "earliest": 6,
+    "commit_at": 7,
+    "early_words": 2,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0088",
+    "tags": [],
+    "n": 6,
+    "earliest": 6,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0089",
+    "tags": [
+     "late_constraint"
+    ],
+    "n": 14,
+    "earliest": 14,
+    "commit_at": 14,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0090",
+    "tags": [
+     "correction"
+    ],
+    "n": 16,
+    "earliest": 16,
+    "commit_at": 16,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0091",
+    "tags": [],
+    "n": 6,
+    "earliest": 4,
+    "commit_at": 6,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 2
+   },
+   {
+    "id": "dev-0092",
+    "tags": [
+     "late_constraint"
+    ],
+    "n": 16,
+    "earliest": 15,
+    "commit_at": 15,
+    "early_words": 1,
+    "correct": true,
+    "oracle_words": 1
+   },
+   {
+    "id": "dev-0093",
+    "tags": [],
+    "n": 15,
+    "earliest": 15,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0094",
+    "tags": [
+     "correction"
+    ],
+    "n": 20,
+    "earliest": 20,
+    "commit_at": 20,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0095",
+    "tags": [
+     "late_constraint"
+    ],
+    "n": 12,
+    "earliest": 12,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0096",
+    "tags": [],
+    "n": 13,
+    "earliest": 13,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0097",
+    "tags": [
+     "code_mixed",
+     "late_constraint"
+    ],
+    "n": 14,
+    "earliest": 13,
+    "commit_at": 13,
+    "early_words": 1,
+    "correct": true,
+    "oracle_words": 1
+   },
+   {
+    "id": "dev-0098",
+    "tags": [
+     "late_constraint"
+    ],
+    "n": 10,
+    "earliest": 10,
+    "commit_at": 10,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0099",
+    "tags": [],
+    "n": 10,
+    "earliest": 10,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0100",
+    "tags": [
+     "late_constraint"
+    ],
+    "n": 19,
+    "earliest": 19,
+    "commit_at": 18,
+    "early_words": 1,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0101",
+    "tags": [],
+    "n": 10,
+    "earliest": 8,
+    "commit_at": 9,
+    "early_words": 1,
+    "correct": true,
+    "oracle_words": 2
+   },
+   {
+    "id": "dev-0102",
+    "tags": [
+     "late_constraint"
+    ],
+    "n": 12,
+    "earliest": 9,
+    "commit_at": 9,
+    "early_words": 3,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0103",
+    "tags": [
+     "code_mixed"
+    ],
+    "n": 10,
+    "earliest": 5,
+    "commit_at": 10,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 5
+   },
+   {
+    "id": "dev-0104",
+    "tags": [],
+    "n": 14,
+    "earliest": 8,
+    "commit_at": 12,
+    "early_words": 2,
+    "correct": true,
+    "oracle_words": 6
+   },
+   {
+    "id": "dev-0105",
+    "tags": [],
+    "n": 12,
+    "earliest": 12,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0106",
+    "tags": [
+     "code_mixed"
+    ],
+    "n": 10,
+    "earliest": 8,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 2
+   },
+   {
+    "id": "dev-0107",
+    "tags": [],
+    "n": 10,
+    "earliest": 8,
+    "commit_at": 9,
+    "early_words": 1,
+    "correct": true,
+    "oracle_words": 2
+   },
+   {
+    "id": "dev-0108",
+    "tags": [
+     "late_constraint"
+    ],
+    "n": 17,
+    "earliest": 14,
+    "commit_at": 14,
+    "early_words": 3,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0109",
+    "tags": [],
+    "n": 10,
+    "earliest": 8,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 2
+   },
+   {
+    "id": "dev-0110",
+    "tags": [
+     "correction"
+    ],
+    "n": 13,
+    "earliest": 13,
+    "commit_at": 13,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0111",
+    "tags": [],
+    "n": 8,
+    "earliest": 8,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0112",
+    "tags": [],
+    "n": 12,
+    "earliest": 12,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0113",
+    "tags": [
+     "correction"
+    ],
+    "n": 24,
+    "earliest": 21,
+    "commit_at": 20,
+    "early_words": 4,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0114",
+    "tags": [],
+    "n": 17,
+    "earliest": 12,
+    "commit_at": 17,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 5
+   },
+   {
+    "id": "dev-0115",
+    "tags": [],
+    "n": 13,
+    "earliest": 13,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0116",
+    "tags": [],
+    "n": 10,
+    "earliest": 7,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0117",
+    "tags": [],
+    "n": 11,
+    "earliest": 9,
+    "commit_at": 10,
+    "early_words": 1,
+    "correct": true,
+    "oracle_words": 2
+   },
+   {
+    "id": "dev-0118",
+    "tags": [],
+    "n": 13,
+    "earliest": 10,
+    "commit_at": 12,
+    "early_words": 1,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0119",
+    "tags": [
+     "correction"
+    ],
+    "n": 14,
+    "earliest": 14,
+    "commit_at": 14,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0120",
+    "tags": [],
+    "n": 13,
+    "earliest": 10,
+    "commit_at": 12,
+    "early_words": 1,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0121",
+    "tags": [],
+    "n": 16,
+    "earliest": 12,
+    "commit_at": 13,
+    "early_words": 3,
+    "correct": true,
+    "oracle_words": 4
+   },
+   {
+    "id": "dev-0122",
+    "tags": [],
+    "n": 14,
+    "earliest": 14,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0123",
+    "tags": [
+     "late_constraint"
+    ],
+    "n": 19,
+    "earliest": 15,
+    "commit_at": 14,
+    "early_words": 5,
+    "correct": true,
+    "oracle_words": 4
+   },
+   {
+    "id": "dev-0124",
+    "tags": [],
+    "n": 9,
+    "earliest": 9,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0125",
+    "tags": [],
+    "n": 18,
+    "earliest": 12,
+    "commit_at": 15,
+    "early_words": 3,
+    "correct": true,
+    "oracle_words": 6
+   },
+   {
+    "id": "dev-0126",
+    "tags": [],
+    "n": 13,
+    "earliest": 9,
+    "commit_at": 13,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 4
+   },
+   {
+    "id": "dev-0127",
+    "tags": [
+     "code_mixed",
+     "late_constraint"
+    ],
+    "n": 11,
+    "earliest": 9,
+    "commit_at": 8,
+    "early_words": 3,
+    "correct": true,
+    "oracle_words": 2
+   },
+   {
+    "id": "dev-0128",
+    "tags": [],
+    "n": 13,
+    "earliest": 13,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0129",
+    "tags": [],
+    "n": 11,
+    "earliest": 7,
+    "commit_at": 8,
+    "early_words": 3,
+    "correct": true,
+    "oracle_words": 4
+   },
+   {
+    "id": "dev-0130",
+    "tags": [
+     "code_mixed",
+     "correction"
+    ],
+    "n": 16,
+    "earliest": 12,
+    "commit_at": 12,
+    "early_words": 4,
+    "correct": true,
+    "oracle_words": 4
+   },
+   {
+    "id": "dev-0131",
+    "tags": [],
+    "n": 15,
+    "earliest": 8,
+    "commit_at": 12,
+    "early_words": 3,
+    "correct": true,
+    "oracle_words": 7
+   },
+   {
+    "id": "dev-0132",
+    "tags": [
+     "correction"
+    ],
+    "n": 22,
+    "earliest": 19,
+    "commit_at": 20,
+    "early_words": 2,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0133",
+    "tags": [],
+    "n": 15,
+    "earliest": 15,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0134",
+    "tags": [
+     "correction"
+    ],
+    "n": 20,
+    "earliest": 17,
+    "commit_at": 16,
+    "early_words": 4,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0135",
+    "tags": [],
+    "n": 11,
+    "earliest": 11,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0136",
+    "tags": [],
+    "n": 12,
+    "earliest": 6,
+    "commit_at": 12,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 6
+   },
+   {
+    "id": "dev-0137",
+    "tags": [
+     "correction"
+    ],
+    "n": 15,
+    "earliest": 7,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 8
+   },
+   {
+    "id": "dev-0138",
+    "tags": [
+     "late_constraint"
+    ],
+    "n": 17,
+    "earliest": 13,
+    "commit_at": 13,
+    "early_words": 4,
+    "correct": true,
+    "oracle_words": 4
+   },
+   {
+    "id": "dev-0139",
+    "tags": [],
+    "n": 14,
+    "earliest": 11,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0140",
+    "tags": [
+     "correction"
+    ],
+    "n": 23,
+    "earliest": 20,
+    "commit_at": 20,
+    "early_words": 3,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0141",
+    "tags": [
+     "late_constraint"
+    ],
+    "n": 11,
+    "earliest": 11,
+    "commit_at": 11,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0142",
+    "tags": [],
+    "n": 11,
+    "earliest": 11,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0143",
+    "tags": [
+     "code_mixed",
+     "correction"
+    ],
+    "n": 16,
+    "earliest": 14,
+    "commit_at": 14,
+    "early_words": 2,
+    "correct": true,
+    "oracle_words": 2
+   },
+   {
+    "id": "dev-0144",
+    "tags": [
+     "code_mixed"
+    ],
+    "n": 13,
+    "earliest": 8,
+    "commit_at": 13,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 5
+   },
+   {
+    "id": "dev-0145",
+    "tags": [],
+    "n": 12,
+    "earliest": 7,
+    "commit_at": 11,
+    "early_words": 1,
+    "correct": true,
+    "oracle_words": 5
+   },
+   {
+    "id": "dev-0146",
+    "tags": [
+     "late_constraint"
+    ],
+    "n": 16,
+    "earliest": 16,
+    "commit_at": 16,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0147",
+    "tags": [],
+    "n": 12,
+    "earliest": 12,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0148",
+    "tags": [],
+    "n": 8,
+    "earliest": 8,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0149",
+    "tags": [
+     "correction"
+    ],
+    "n": 20,
+    "earliest": 17,
+    "commit_at": 17,
+    "early_words": 3,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0150",
+    "tags": [
+     "late_constraint"
+    ],
+    "n": 12,
+    "earliest": 12,
+    "commit_at": 12,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0151",
+    "tags": [
+     "correction"
+    ],
+    "n": 20,
+    "earliest": 17,
+    "commit_at": 17,
+    "early_words": 3,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0152",
+    "tags": [],
+    "n": 13,
+    "earliest": 9,
+    "commit_at": 11,
+    "early_words": 2,
+    "correct": true,
+    "oracle_words": 4
+   },
+   {
+    "id": "dev-0153",
+    "tags": [],
+    "n": 9,
+    "earliest": 9,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0154",
+    "tags": [],
+    "n": 10,
+    "earliest": 8,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 2
+   },
+   {
+    "id": "dev-0155",
+    "tags": [
+     "correction"
+    ],
+    "n": 16,
+    "earliest": 13,
+    "commit_at": 13,
+    "early_words": 3,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0156",
+    "tags": [
+     "correction"
+    ],
+    "n": 18,
+    "earliest": 15,
+    "commit_at": 15,
+    "early_words": 3,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0157",
+    "tags": [
+     "late_constraint"
+    ],
+    "n": 16,
+    "earliest": 15,
+    "commit_at": 15,
+    "early_words": 1,
+    "correct": true,
+    "oracle_words": 1
+   },
+   {
+    "id": "dev-0158",
+    "tags": [],
+    "n": 8,
+    "earliest": 8,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0159",
+    "tags": [
+     "correction"
+    ],
+    "n": 16,
+    "earliest": 11,
+    "commit_at": 11,
+    "early_words": 5,
+    "correct": true,
+    "oracle_words": 5
+   },
+   {
+    "id": "dev-0160",
+    "tags": [],
+    "n": 14,
+    "earliest": 8,
+    "commit_at": 14,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 6
+   },
+   {
+    "id": "dev-0161",
+    "tags": [
+     "code_mixed"
+    ],
+    "n": 11,
+    "earliest": 10,
+    "commit_at": 11,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 1
+   },
+   {
+    "id": "dev-0162",
+    "tags": [
+     "late_constraint"
+    ],
+    "n": 11,
+    "earliest": 11,
+    "commit_at": 11,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0163",
+    "tags": [],
+    "n": 15,
+    "earliest": 11,
+    "commit_at": 13,
+    "early_words": 2,
+    "correct": true,
+    "oracle_words": 4
+   },
+   {
+    "id": "dev-0164",
+    "tags": [],
+    "n": 14,
+    "earliest": 11,
+    "commit_at": 14,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0165",
+    "tags": [],
+    "n": 7,
+    "earliest": 7,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0166",
+    "tags": [],
+    "n": 7,
+    "earliest": 7,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0167",
+    "tags": [
+     "late_constraint"
+    ],
+    "n": 13,
+    "earliest": 10,
+    "commit_at": 10,
+    "early_words": 3,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0168",
+    "tags": [],
+    "n": 10,
+    "earliest": 10,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0169",
+    "tags": [
+     "code_mixed"
+    ],
+    "n": 9,
+    "earliest": 7,
+    "commit_at": 9,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 2
+   },
+   {
+    "id": "dev-0170",
+    "tags": [],
+    "n": 13,
+    "earliest": 11,
+    "commit_at": 13,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 2
+   },
+   {
+    "id": "dev-0171",
+    "tags": [
+     "late_constraint"
+    ],
+    "n": 19,
+    "earliest": 15,
+    "commit_at": 16,
+    "early_words": 3,
+    "correct": true,
+    "oracle_words": 4
+   },
+   {
+    "id": "dev-0172",
+    "tags": [],
+    "n": 10,
+    "earliest": 10,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0173",
+    "tags": [],
+    "n": 10,
+    "earliest": 8,
+    "commit_at": 10,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 2
+   },
+   {
+    "id": "dev-0174",
+    "tags": [
+     "correction"
+    ],
+    "n": 12,
+    "earliest": 12,
+    "commit_at": 12,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0175",
+    "tags": [
+     "code_mixed"
+    ],
+    "n": 12,
+    "earliest": 10,
+    "commit_at": 11,
+    "early_words": 1,
+    "correct": true,
+    "oracle_words": 2
+   },
+   {
+    "id": "dev-0176",
+    "tags": [],
+    "n": 12,
+    "earliest": 12,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0177",
+    "tags": [],
+    "n": 11,
+    "earliest": 8,
+    "commit_at": 9,
+    "early_words": 2,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0178",
+    "tags": [
+     "late_constraint"
+    ],
+    "n": 23,
+    "earliest": 21,
+    "commit_at": 21,
+    "early_words": 2,
+    "correct": true,
+    "oracle_words": 2
+   },
+   {
+    "id": "dev-0179",
+    "tags": [],
+    "n": 11,
+    "earliest": 11,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0180",
+    "tags": [],
+    "n": 12,
+    "earliest": 12,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0181",
+    "tags": [
+     "late_constraint"
+    ],
+    "n": 18,
+    "earliest": 18,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0182",
+    "tags": [
+     "correction"
+    ],
+    "n": 15,
+    "earliest": 11,
+    "commit_at": 11,
+    "early_words": 4,
+    "correct": true,
+    "oracle_words": 4
+   },
+   {
+    "id": "dev-0183",
+    "tags": [
+     "correction"
+    ],
+    "n": 22,
+    "earliest": 18,
+    "commit_at": 18,
+    "early_words": 4,
+    "correct": true,
+    "oracle_words": 4
+   },
+   {
+    "id": "dev-0184",
+    "tags": [],
+    "n": 15,
+    "earliest": 12,
+    "commit_at": 13,
+    "early_words": 2,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0185",
+    "tags": [],
+    "n": 17,
+    "earliest": 14,
+    "commit_at": 17,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0186",
+    "tags": [],
+    "n": 10,
+    "earliest": 7,
+    "commit_at": 8,
+    "early_words": 2,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0187",
+    "tags": [
+     "code_mixed"
+    ],
+    "n": 8,
+    "earliest": 7,
+    "commit_at": 8,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 1
+   },
+   {
+    "id": "dev-0188",
+    "tags": [],
+    "n": 15,
+    "earliest": 12,
+    "commit_at": 14,
+    "early_words": 1,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0189",
+    "tags": [],
+    "n": 18,
+    "earliest": 11,
+    "commit_at": 17,
+    "early_words": 1,
+    "correct": true,
+    "oracle_words": 7
+   },
+   {
+    "id": "dev-0190",
+    "tags": [
+     "correction"
+    ],
+    "n": 18,
+    "earliest": 14,
+    "commit_at": 14,
+    "early_words": 4,
+    "correct": true,
+    "oracle_words": 4
+   },
+   {
+    "id": "dev-0191",
+    "tags": [
+     "correction"
+    ],
+    "n": 15,
+    "earliest": 15,
+    "commit_at": 15,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0192",
+    "tags": [
+     "late_constraint"
+    ],
+    "n": 19,
+    "earliest": 15,
+    "commit_at": 15,
+    "early_words": 4,
+    "correct": true,
+    "oracle_words": 4
+   },
+   {
+    "id": "dev-0193",
+    "tags": [
+     "code_mixed"
+    ],
+    "n": 8,
+    "earliest": 4,
+    "commit_at": 8,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 4
+   },
+   {
+    "id": "dev-0194",
+    "tags": [],
+    "n": 11,
+    "earliest": 10,
+    "commit_at": 11,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 1
+   },
+   {
+    "id": "dev-0195",
+    "tags": [],
+    "n": 15,
+    "earliest": 12,
+    "commit_at": 13,
+    "early_words": 2,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0196",
+    "tags": [],
+    "n": 13,
+    "earliest": 6,
+    "commit_at": 13,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 7
+   },
+   {
+    "id": "dev-0197",
+    "tags": [
+     "correction"
+    ],
+    "n": 19,
+    "earliest": 16,
+    "commit_at": 16,
+    "early_words": 3,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0198",
+    "tags": [
+     "late_constraint"
+    ],
+    "n": 11,
+    "earliest": 10,
+    "commit_at": 10,
+    "early_words": 1,
+    "correct": true,
+    "oracle_words": 1
+   },
+   {
+    "id": "dev-0199",
+    "tags": [
+     "code_mixed",
+     "correction"
+    ],
+    "n": 14,
+    "earliest": 12,
+    "commit_at": 13,
+    "early_words": 1,
+    "correct": true,
+    "oracle_words": 2
+   },
+   {
+    "id": "dev-0200",
+    "tags": [
+     "code_mixed"
+    ],
+    "n": 16,
+    "earliest": 9,
+    "commit_at": 16,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 7
+   },
+   {
+    "id": "dev-0201",
+    "tags": [],
+    "n": 6,
+    "earliest": 6,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0202",
+    "tags": [],
+    "n": 10,
+    "earliest": 10,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0203",
+    "tags": [],
+    "n": 13,
+    "earliest": 10,
+    "commit_at": 11,
+    "early_words": 2,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0204",
+    "tags": [
+     "correction"
+    ],
+    "n": 15,
+    "earliest": 15,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0205",
+    "tags": [],
+    "n": 8,
+    "earliest": 8,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0206",
+    "tags": [],
+    "n": 12,
+    "earliest": 12,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0207",
+    "tags": [],
+    "n": 11,
+    "earliest": 7,
+    "commit_at": 8,
+    "early_words": 3,
+    "correct": true,
+    "oracle_words": 4
+   },
+   {
+    "id": "dev-0208",
+    "tags": [],
+    "n": 14,
+    "earliest": 9,
+    "commit_at": 14,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 5
+   },
+   {
+    "id": "dev-0209",
+    "tags": [],
+    "n": 10,
+    "earliest": 10,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0210",
+    "tags": [],
+    "n": 15,
+    "earliest": 12,
+    "commit_at": 14,
+    "early_words": 1,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0211",
+    "tags": [],
+    "n": 9,
+    "earliest": 5,
+    "commit_at": 9,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 4
+   },
+   {
+    "id": "dev-0212",
+    "tags": [],
+    "n": 12,
+    "earliest": 12,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0213",
+    "tags": [],
+    "n": 9,
+    "earliest": 8,
+    "commit_at": 9,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 1
+   },
+   {
+    "id": "dev-0214",
+    "tags": [
+     "correction"
+    ],
+    "n": 15,
+    "earliest": 15,
+    "commit_at": 15,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0215",
+    "tags": [
+     "correction"
+    ],
+    "n": 17,
+    "earliest": 15,
+    "commit_at": 15,
+    "early_words": 2,
+    "correct": true,
+    "oracle_words": 2
+   },
+   {
+    "id": "dev-0216",
+    "tags": [],
+    "n": 12,
+    "earliest": 5,
+    "commit_at": 10,
+    "early_words": 2,
+    "correct": true,
+    "oracle_words": 7
+   },
+   {
+    "id": "dev-0217",
+    "tags": [],
+    "n": 15,
+    "earliest": 9,
+    "commit_at": 15,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 6
+   },
+   {
+    "id": "dev-0218",
+    "tags": [],
+    "n": 15,
+    "earliest": 12,
+    "commit_at": 15,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0219",
+    "tags": [],
+    "n": 14,
+    "earliest": 11,
+    "commit_at": 14,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0220",
+    "tags": [
+     "code_mixed"
+    ],
+    "n": 12,
+    "earliest": 10,
+    "commit_at": 12,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 2
+   },
+   {
+    "id": "dev-0221",
+    "tags": [],
+    "n": 7,
+    "earliest": 7,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0222",
+    "tags": [],
+    "n": 13,
+    "earliest": 10,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0223",
+    "tags": [
+     "correction"
+    ],
+    "n": 20,
+    "earliest": 19,
+    "commit_at": 19,
+    "early_words": 1,
+    "correct": true,
+    "oracle_words": 1
+   },
+   {
+    "id": "dev-0224",
+    "tags": [
+     "late_constraint"
+    ],
+    "n": 14,
+    "earliest": 14,
+    "commit_at": 14,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0225",
+    "tags": [],
+    "n": 10,
+    "earliest": 8,
+    "commit_at": 9,
+    "early_words": 1,
+    "correct": true,
+    "oracle_words": 2
+   },
+   {
+    "id": "dev-0226",
+    "tags": [],
+    "n": 12,
+    "earliest": 12,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0227",
+    "tags": [
+     "code_mixed"
+    ],
+    "n": 11,
+    "earliest": 10,
+    "commit_at": 11,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 1
+   },
+   {
+    "id": "dev-0228",
+    "tags": [
+     "late_constraint"
+    ],
+    "n": 14,
+    "earliest": 13,
+    "commit_at": 12,
+    "early_words": 2,
+    "correct": true,
+    "oracle_words": 1
+   },
+   {
+    "id": "dev-0229",
+    "tags": [],
+    "n": 16,
+    "earliest": 13,
+    "commit_at": 16,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0230",
+    "tags": [
+     "late_constraint"
+    ],
+    "n": 8,
+    "earliest": 8,
+    "commit_at": 8,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0231",
+    "tags": [
+     "correction"
+    ],
+    "n": 13,
+    "earliest": 7,
+    "commit_at": 7,
+    "early_words": 6,
+    "correct": true,
+    "oracle_words": 6
+   },
+   {
+    "id": "dev-0232",
+    "tags": [],
+    "n": 12,
+    "earliest": 9,
+    "commit_at": 10,
+    "early_words": 2,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0233",
+    "tags": [],
+    "n": 10,
+    "earliest": 7,
+    "commit_at": 9,
+    "early_words": 1,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0234",
+    "tags": [],
+    "n": 14,
+    "earliest": 6,
+    "commit_at": 13,
+    "early_words": 1,
+    "correct": true,
+    "oracle_words": 8
+   },
+   {
+    "id": "dev-0235",
+    "tags": [],
+    "n": 12,
+    "earliest": 11,
+    "commit_at": 12,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 1
+   },
+   {
+    "id": "dev-0236",
+    "tags": [
+     "correction"
+    ],
+    "n": 17,
+    "earliest": 17,
+    "commit_at": 16,
+    "early_words": 1,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0237",
+    "tags": [
+     "correction"
+    ],
+    "n": 16,
+    "earliest": 14,
+    "commit_at": 13,
+    "early_words": 3,
+    "correct": true,
+    "oracle_words": 2
+   },
+   {
+    "id": "dev-0238",
+    "tags": [],
+    "n": 10,
+    "earliest": 5,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 5
+   },
+   {
+    "id": "dev-0239",
+    "tags": [
+     "late_constraint"
+    ],
+    "n": 15,
+    "earliest": 15,
+    "commit_at": 15,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0240",
+    "tags": [],
+    "n": 15,
+    "earliest": 12,
+    "commit_at": 13,
+    "early_words": 2,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0241",
+    "tags": [],
+    "n": 11,
+    "earliest": 11,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0242",
+    "tags": [],
+    "n": 13,
+    "earliest": 11,
+    "commit_at": 13,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 2
+   },
+   {
+    "id": "dev-0243",
+    "tags": [
+     "correction"
+    ],
+    "n": 19,
+    "earliest": 19,
+    "commit_at": 18,
+    "early_words": 1,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0244",
+    "tags": [],
+    "n": 11,
+    "earliest": 9,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 2
+   },
+   {
+    "id": "dev-0245",
+    "tags": [
+     "code_mixed",
+     "correction"
+    ],
+    "n": 16,
+    "earliest": 14,
+    "commit_at": 14,
+    "early_words": 2,
+    "correct": true,
+    "oracle_words": 2
+   },
+   {
+    "id": "dev-0246",
+    "tags": [
+     "code_mixed"
+    ],
+    "n": 13,
+    "earliest": 11,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 2
+   },
+   {
+    "id": "dev-0247",
+    "tags": [],
+    "n": 14,
+    "earliest": 10,
+    "commit_at": 14,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 4
+   },
+   {
+    "id": "dev-0248",
+    "tags": [],
+    "n": 8,
+    "earliest": 7,
+    "commit_at": 8,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 1
+   },
+   {
+    "id": "dev-0249",
+    "tags": [
+     "late_constraint"
+    ],
+    "n": 14,
+    "earliest": 14,
+    "commit_at": 14,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0250",
+    "tags": [
+     "correction"
+    ],
+    "n": 11,
+    "earliest": 11,
+    "commit_at": 10,
+    "early_words": 1,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0251",
+    "tags": [],
+    "n": 8,
+    "earliest": 8,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0252",
+    "tags": [],
+    "n": 6,
+    "earliest": 6,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0253",
+    "tags": [],
+    "n": 12,
+    "earliest": 6,
+    "commit_at": 10,
+    "early_words": 2,
+    "correct": true,
+    "oracle_words": 6
+   },
+   {
+    "id": "dev-0254",
+    "tags": [],
+    "n": 14,
+    "earliest": 10,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 4
+   },
+   {
+    "id": "dev-0255",
+    "tags": [
+     "correction"
+    ],
+    "n": 16,
+    "earliest": 16,
+    "commit_at": 16,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0256",
+    "tags": [
+     "correction"
+    ],
+    "n": 17,
+    "earliest": 17,
+    "commit_at": 17,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0257",
+    "tags": [
+     "late_constraint"
+    ],
+    "n": 16,
+    "earliest": 12,
+    "commit_at": 11,
+    "early_words": 5,
+    "correct": true,
+    "oracle_words": 4
+   },
+   {
+    "id": "dev-0258",
+    "tags": [],
+    "n": 16,
+    "earliest": 12,
+    "commit_at": 14,
+    "early_words": 2,
+    "correct": true,
+    "oracle_words": 4
+   },
+   {
+    "id": "dev-0259",
+    "tags": [
+     "code_mixed"
+    ],
+    "n": 15,
+    "earliest": 11,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 4
+   },
+   {
+    "id": "dev-0260",
+    "tags": [],
+    "n": 9,
+    "earliest": 6,
+    "commit_at": 8,
+    "early_words": 1,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0261",
+    "tags": [],
+    "n": 14,
+    "earliest": 11,
+    "commit_at": 13,
+    "early_words": 1,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0262",
+    "tags": [],
+    "n": 13,
+    "earliest": 6,
+    "commit_at": 11,
+    "early_words": 2,
+    "correct": true,
+    "oracle_words": 7
+   },
+   {
+    "id": "dev-0263",
+    "tags": [
+     "late_constraint"
+    ],
+    "n": 17,
+    "earliest": 14,
+    "commit_at": 14,
+    "early_words": 3,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0264",
+    "tags": [],
+    "n": 14,
+    "earliest": 14,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0265",
+    "tags": [],
+    "n": 10,
+    "earliest": 10,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0266",
+    "tags": [],
+    "n": 14,
+    "earliest": 10,
+    "commit_at": 11,
+    "early_words": 3,
+    "correct": true,
+    "oracle_words": 4
+   },
+   {
+    "id": "dev-0267",
+    "tags": [],
+    "n": 8,
+    "earliest": 5,
+    "commit_at": 7,
+    "early_words": 1,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0268",
+    "tags": [],
+    "n": 13,
+    "earliest": 10,
+    "commit_at": 11,
+    "early_words": 2,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0269",
+    "tags": [
+     "correction"
+    ],
+    "n": 17,
+    "earliest": 13,
+    "commit_at": 13,
+    "early_words": 4,
+    "correct": true,
+    "oracle_words": 4
+   },
+   {
+    "id": "dev-0270",
+    "tags": [],
+    "n": 16,
+    "earliest": 12,
+    "commit_at": 14,
+    "early_words": 2,
+    "correct": true,
+    "oracle_words": 4
+   },
+   {
+    "id": "dev-0271",
+    "tags": [],
+    "n": 10,
+    "earliest": 9,
+    "commit_at": 10,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 1
+   },
+   {
+    "id": "dev-0272",
+    "tags": [],
+    "n": 16,
+    "earliest": 13,
+    "commit_at": 15,
+    "early_words": 1,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0273",
+    "tags": [
+     "correction"
+    ],
+    "n": 15,
+    "earliest": 12,
+    "commit_at": 12,
+    "early_words": 3,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0274",
+    "tags": [
+     "correction"
+    ],
+    "n": 16,
+    "earliest": 16,
+    "commit_at": 16,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0275",
+    "tags": [],
+    "n": 14,
+    "earliest": 9,
+    "commit_at": 13,
+    "early_words": 1,
+    "correct": true,
+    "oracle_words": 5
+   },
+   {
+    "id": "dev-0276",
+    "tags": [],
+    "n": 7,
+    "earliest": 6,
+    "commit_at": 7,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 1
+   },
+   {
+    "id": "dev-0277",
+    "tags": [
+     "correction"
+    ],
+    "n": 18,
+    "earliest": 15,
+    "commit_at": 15,
+    "early_words": 3,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0278",
+    "tags": [
+     "code_mixed",
+     "late_constraint"
+    ],
+    "n": 14,
+    "earliest": 12,
+    "commit_at": 11,
+    "early_words": 3,
+    "correct": true,
+    "oracle_words": 2
+   },
+   {
+    "id": "dev-0279",
+    "tags": [],
+    "n": 10,
+    "earliest": 5,
+    "commit_at": 9,
+    "early_words": 1,
+    "correct": true,
+    "oracle_words": 5
+   },
+   {
+    "id": "dev-0280",
+    "tags": [],
+    "n": 13,
+    "earliest": 12,
+    "commit_at": 13,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 1
+   },
+   {
+    "id": "dev-0281",
+    "tags": [],
+    "n": 7,
+    "earliest": 7,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0282",
+    "tags": [
+     "late_constraint"
+    ],
+    "n": 16,
+    "earliest": 16,
+    "commit_at": 16,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0283",
+    "tags": [],
+    "n": 10,
+    "earliest": 10,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0284",
+    "tags": [],
+    "n": 17,
+    "earliest": 17,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0285",
+    "tags": [],
+    "n": 17,
+    "earliest": 10,
+    "commit_at": 14,
+    "early_words": 3,
+    "correct": true,
+    "oracle_words": 7
+   },
+   {
+    "id": "dev-0286",
+    "tags": [
+     "late_constraint"
+    ],
+    "n": 19,
+    "earliest": 16,
+    "commit_at": 16,
+    "early_words": 3,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0287",
+    "tags": [],
+    "n": 12,
+    "earliest": 5,
+    "commit_at": 12,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 7
+   },
+   {
+    "id": "dev-0288",
+    "tags": [],
+    "n": 14,
+    "earliest": 11,
+    "commit_at": 12,
+    "early_words": 2,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0289",
+    "tags": [],
+    "n": 15,
+    "earliest": 9,
+    "commit_at": 15,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 6
+   },
+   {
+    "id": "dev-0290",
+    "tags": [
+     "code_mixed"
+    ],
+    "n": 12,
+    "earliest": 10,
+    "commit_at": 11,
+    "early_words": 1,
+    "correct": true,
+    "oracle_words": 2
+   },
+   {
+    "id": "dev-0291",
+    "tags": [],
+    "n": 12,
+    "earliest": 4,
+    "commit_at": 10,
+    "early_words": 2,
+    "correct": true,
+    "oracle_words": 8
+   },
+   {
+    "id": "dev-0292",
+    "tags": [
+     "correction"
+    ],
+    "n": 12,
+    "earliest": 12,
+    "commit_at": 12,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0293",
+    "tags": [
+     "code_mixed"
+    ],
+    "n": 10,
+    "earliest": 9,
+    "commit_at": 10,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 1
+   },
+   {
+    "id": "dev-0294",
+    "tags": [],
+    "n": 11,
+    "earliest": 9,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 2
+   },
+   {
+    "id": "dev-0295",
+    "tags": [],
+    "n": 12,
+    "earliest": 9,
+    "commit_at": 11,
+    "early_words": 1,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0296",
+    "tags": [],
+    "n": 12,
+    "earliest": 12,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0297",
+    "tags": [],
+    "n": 14,
+    "earliest": 14,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0298",
+    "tags": [],
+    "n": 12,
+    "earliest": 12,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   },
+   {
+    "id": "dev-0299",
+    "tags": [],
+    "n": 12,
+    "earliest": 9,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 3
+   },
+   {
+    "id": "dev-0300",
+    "tags": [],
+    "n": 13,
+    "earliest": 13,
+    "commit_at": null,
+    "early_words": 0,
+    "correct": true,
+    "oracle_words": 0
+   }
+  ],
+  "early_words_histogram": [
+   {
+    "early_words": 0,
+    "requests": 165
+   },
+   {
+    "early_words": 1,
+    "requests": 45
+   },
+   {
+    "early_words": 2,
+    "requests": 35
+   },
+   {
+    "early_words": 3,
+    "requests": 38
+   },
+   {
+    "early_words": 4,
+    "requests": 11
+   },
+   {
+    "early_words": 5,
+    "requests": 5
+   },
+   {
+    "early_words": 6,
+    "requests": 1
+   }
+  ],
+  "oracle_words_histogram": [
+   {
+    "early_words": 0,
+    "requests": 102
+   },
+   {
+    "early_words": 1,
+    "requests": 26
+   },
+   {
+    "early_words": 2,
+    "requests": 35
+   },
+   {
+    "early_words": 3,
+    "requests": 68
+   },
+   {
+    "early_words": 4,
+    "requests": 31
+   },
+   {
+    "early_words": 5,
+    "requests": 14
+   },
+   {
+    "early_words": 6,
+    "requests": 11
+   },
+   {
+    "early_words": 7,
+    "requests": 8
+   },
+   {
+    "early_words": 8,
+    "requests": 4
+   },
+   {
+    "early_words": 9,
+    "requests": 1
+   }
+  ]
+ },
+ "notes": {
+  "runtime_s": 393.3
+ },
+ "latency_ms_per_word": {
+  "mean": 0.44,
+  "p95": 1.47,
+  "source": "kit/evaluate.py on dev.jsonl (outputs/dev_summary.txt)"
+ },
+ "stress": {
+  "seen": {
+   "summary": {
+    "requests": 5000,
+    "accuracy": 0.9998,
+    "wrong_commits": 0,
+    "requests_with_wrong_commit": 0,
+    "early_share": 0.0993,
+    "oracle_share": 0.2112,
+    "searches": 1.0,
+    "score": 45.9529
+   },
+   "by_tag": {
+    "code_mixed": {
+     "requests": 617,
+     "accuracy": 1.0,
+     "wrong_commits": 0,
+     "requests_with_wrong_commit": 0,
+     "early_share": 0.0992,
+     "oracle_share": 0.2076,
+     "searches": 1.0,
+     "score": 45.9514
+    },
+    "correction": {
+     "requests": 1049,
+     "accuracy": 0.999,
+     "wrong_commits": 0,
+     "requests_with_wrong_commit": 0,
+     "early_share": 0.1411,
+     "oracle_share": 0.1666,
+     "searches": 1.0,
+     "score": 48.4255
+    },
+    "late_constraint": {
+     "requests": 1045,
+     "accuracy": 1.0,
+     "wrong_commits": 0,
+     "requests_with_wrong_commit": 0,
+     "early_share": 0.19,
+     "oracle_share": 0.2342,
+     "searches": 1.0,
+     "score": 51.3982
+    },
+    "plain": {
+     "requests": 2639,
+     "accuracy": 1.0,
+     "wrong_commits": 0,
+     "requests_with_wrong_commit": 0,
+     "early_share": 0.0561,
+     "oracle_share": 0.2197,
+     "searches": 1.0,
+     "score": 43.3635
+    }
+   },
+   "baseline_first_1000": {
+    "requests": 1000,
+    "accuracy": 0.474,
+    "wrong_commits": 0,
+    "requests_with_wrong_commit": 0,
+    "early_share": 0.0,
+    "oracle_share": 0.2143,
+    "searches": 1.543,
+    "score": 17.874
+   },
+   "eager": {
+    "requests": 5000,
+    "accuracy": 0.9998,
+    "wrong_commits": 87,
+    "requests_with_wrong_commit": 87,
+    "early_share": 0.1717,
+    "oracle_share": 0.2112,
+    "searches": 1.0174,
+    "score": 48.5184
+   }
+  },
+  "held_out": {
+   "summary": {
+    "requests": 5000,
+    "accuracy": 0.9994,
+    "wrong_commits": 0,
+    "requests_with_wrong_commit": 0,
+    "early_share": 0.0926,
+    "oracle_share": 0.2113,
+    "searches": 1.0,
+    "score": 45.5332
+   },
+   "by_tag": {
+    "code_mixed": {
+     "requests": 565,
+     "accuracy": 0.9982,
+     "wrong_commits": 0,
+     "requests_with_wrong_commit": 0,
+     "early_share": 0.081,
+     "oracle_share": 0.1969,
+     "searches": 1.0,
+     "score": 44.7917
+    },
+    "correction": {
+     "requests": 1068,
+     "accuracy": 1.0,
+     "wrong_commits": 0,
+     "requests_with_wrong_commit": 0,
+     "early_share": 0.1408,
+     "oracle_share": 0.1721,
+     "searches": 1.0,
+     "score": 48.4504
+    },
+    "late_constraint": {
+     "requests": 1018,
+     "accuracy": 0.999,
+     "wrong_commits": 0,
+     "requests_with_wrong_commit": 0,
+     "early_share": 0.1777,
+     "oracle_share": 0.2357,
+     "searches": 1.0,
+     "score": 50.6238
+    },
+    "plain": {
+     "requests": 2637,
+     "accuracy": 0.9996,
+     "wrong_commits": 0,
+     "requests_with_wrong_commit": 0,
+     "early_share": 0.0484,
+     "oracle_share": 0.2183,
+     "searches": 1.0,
+     "score": 42.8879
+    }
+   },
+   "baseline_first_1000": {
+    "requests": 1000,
+    "accuracy": 0.428,
+    "wrong_commits": 0,
+    "requests_with_wrong_commit": 0,
+    "early_share": 0.0,
+    "oracle_share": 0.2142,
+    "searches": 1.45,
+    "score": 16.22
+   },
+   "eager": {
+    "requests": 5000,
+    "accuracy": 0.9994,
+    "wrong_commits": 90,
+    "requests_with_wrong_commit": 90,
+    "early_share": 0.1628,
+    "oracle_share": 0.2113,
+    "searches": 1.018,
+    "score": 47.9073
+   }
+  }
+ },
+ "risk_table": {
+  "all_slots_said": {
+   "commits": 65,
+   "wrong": 15,
+   "risk": 0.231,
+   "mean_earliness_if_right": 0.169,
+   "net_value": -9.93
+  },
+  "slots_left": {
+   "commits": 97,
+   "wrong": 6,
+   "risk": 0.062,
+   "mean_earliness_if_right": 0.338,
+   "net_value": 12.45
+  },
+  "past_zone": {
+   "commits": 59,
+   "wrong": 0,
+   "risk": 0.0,
+   "mean_earliness_if_right": 0.171,
+   "net_value": 6.04
+  }
+ },
+ "lexicon_ablation": [
+  {
+   "share_removed": 0.0,
+   "seed": 0,
+   "removed": 0,
+   "score": 44.0921,
+   "accuracy": 1.0,
+   "wrong_commits": 0,
+   "early_share": 0.0682
+  },
+  {
+   "share_removed": 0.1,
+   "seed": 1,
+   "removed": 26,
+   "score": 43.8502,
+   "accuracy": 1.0,
+   "wrong_commits": 0,
+   "early_share": 0.0642
+  },
+  {
+   "share_removed": 0.1,
+   "seed": 2,
+   "removed": 26,
+   "score": 44.0921,
+   "accuracy": 1.0,
+   "wrong_commits": 0,
+   "early_share": 0.0682
+  },
+  {
+   "share_removed": 0.1,
+   "seed": 3,
+   "removed": 26,
+   "score": 43.4948,
+   "accuracy": 0.9933,
+   "wrong_commits": 0,
+   "early_share": 0.0627
+  },
+  {
+   "share_removed": 0.25,
+   "seed": 1,
+   "removed": 65,
+   "score": 41.9893,
+   "accuracy": 0.97,
+   "wrong_commits": 0,
+   "early_share": 0.0556
+  },
+  {
+   "share_removed": 0.25,
+   "seed": 2,
+   "removed": 65,
+   "score": 43.885,
+   "accuracy": 1.0,
+   "wrong_commits": 0,
+   "early_share": 0.0647
+  },
+  {
+   "share_removed": 0.25,
+   "seed": 3,
+   "removed": 65,
+   "score": 43.4415,
+   "accuracy": 0.9933,
+   "wrong_commits": 0,
+   "early_share": 0.0618
+  },
+  {
+   "share_removed": 0.5,
+   "seed": 1,
+   "removed": 130,
+   "score": 40.752,
+   "accuracy": 0.9567,
+   "wrong_commits": 0,
+   "early_share": 0.044
+  },
+  {
+   "share_removed": 0.5,
+   "seed": 2,
+   "removed": 130,
+   "score": 40.8448,
+   "accuracy": 0.95,
+   "wrong_commits": 0,
+   "early_share": 0.0512
+  },
+  {
+   "share_removed": 0.5,
+   "seed": 3,
+   "removed": 130,
+   "score": 41.5514,
+   "accuracy": 0.9633,
+   "wrong_commits": 0,
+   "early_share": 0.0522
+  }
+ ],
+ "latency_ms_per_word_in_process": {
+  "mean": 0.7466,
+  "p95": 2.3975,
+  "max": 96.9954,
+  "words": 3987
+ }
+}

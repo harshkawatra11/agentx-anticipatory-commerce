@@ -1,0 +1,24 @@
+# One command, no keys needed:  docker compose up --build   then open http://localhost:3000
+services:
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports: ["8080:8080"]
+    env_file:
+      - path: backend/.env
+        required: false
+    environment:
+      ALLOWED_ORIGINS: http://localhost:3000
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:8080/health')"]
+      interval: 10s
+  web:
+    image: node:22-alpine
+    working_dir: /app
+    volumes: ["./web:/app"]
+    command: sh -c "npm ci && npm run build && npm start"
+    environment:
+      NEXT_PUBLIC_API_BASE: http://localhost:8080
+    ports: ["3000:3000"]
+    depends_on: [api]
