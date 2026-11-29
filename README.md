@@ -219,7 +219,7 @@ deploy/cloudrun.sh` (Cloud Build from `backend/Dockerfile`, keys from Secret Man
 them typing, replay, the benchmark and browser speech all work. Replays fall back to stored traces
 in `web/public/traces/` when the backend is asleep.
 
-Tests: `cd backend && python -m pytest` (58 tests, 92% coverage), `cd web && npm test` (23 tests),
+Tests: `cd backend && python -m pytest` (60 tests, 92% coverage), `cd web && npm test` (23 tests),
 `cd web && npx playwright test` (5 browser tests against the running app).
 
 ## Cost and scale

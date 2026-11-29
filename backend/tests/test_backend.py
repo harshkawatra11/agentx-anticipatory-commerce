@@ -146,6 +146,7 @@ def test_normalise_drops_fillers_keeps_punctuation():
 @pytest.mark.parametrize("heard,brand", [
     ("Pachevo", "Pacevo"), ("Urbanix", "Urbanyx"), ("Strido", "Strydo"), ("Zentral", "Zentrail"),
     ("Loomsie", "Loomsy"), ("Tanaaro", "Tanaro"), ("अर्बनिक्स", "Urbanyx"),
+    ("अर्बानिग्ज़", "Urbanyx"),  # heard live from Gnani
 ])
 def test_snap_brand(heard, brand):
     assert snap_brand(heard) == brand
@@ -164,6 +165,12 @@ def test_common_words_never_snap(word):
 ])
 def test_devanagari_words(dev, latin):
     assert normalise_token(dev)[0] == latin
+
+
+def test_misheard_saadhe():
+    words = normalise_words("mujhe kaala Urbanyx jacket, M size, साथे 3,000 tak.")
+    f = run_trace(words)["steps"][-1]["filters"]
+    assert f["max_price"] == 3500
 
 
 def test_devanagari_digits():

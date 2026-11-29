@@ -46,5 +46,5 @@ contain any internal error, keep the last commit and fall back to one search.
 **Around the agent.** FastAPI backend: `/api/trace` replays the agent word by word for the demo;
 `/ws/voice` relays 16 kHz audio to ElevenLabs Scribe v2 Realtime or Gnani Vachana, normalises
 Devanagari and misheard brand names, and releases a word to the agent only once it is stable.
-Next.js demo: live replay, typing and voice, benchmark and pipeline pages. Tests: 408 agent, 58
+Next.js demo: live replay, typing and voice, benchmark and pipeline pages. Tests: 408 agent, 60
 backend, 23 frontend, 5 browser end to end; CI on Python 3.9 and 3.12.

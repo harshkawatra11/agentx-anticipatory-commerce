@@ -32,7 +32,7 @@ DEVANAGARI = {
     "एक": "ek", "दो": "do", "तीन": "teen", "चार": "chaar", "पांच": "paanch", "पाँच": "paanch", "छह": "chhe",
     "छः": "chhe", "सात": "saat", "आठ": "aath", "नौ": "nau", "दस": "das", "ग्यारह": "gyarah",
     "बारह": "barah", "पंद्रह": "pandrah", "सोलह": "solah", "सत्रह": "satrah", "बीस": "bees",
-    "सौ": "sau", "हज़ार": "hazaar", "हजार": "hazaar", "साढ़े": "saadhe", "साढे": "saadhe", "डेढ़": "dedh",
+    "सौ": "sau", "साथे": "saadhe", "साठे": "saadhe", "साड़े": "saadhe", "हज़ार": "hazaar", "हजार": "hazaar", "साढ़े": "saadhe", "साढे": "saadhe", "डेढ़": "dedh",
     "ढाई": "dhai", "सवा": "sava", "पौने": "paune", "तक": "tak", "से": "se", "कम": "kam", "के": "ke",
     "अंदर": "andar", "नीचे": "neeche", "रुपये": "rupees", "रुपए": "rupees", "बजट": "budget",
     # function words that carry meaning for the agent
@@ -90,7 +90,7 @@ def _sound_key(w: str) -> str:
     """A rough sounds-alike key: common spelling variants folded, vowels dropped."""
     w = w.lower()
     for a, b in (("ch", "c"), ("sh", "s"), ("ph", "f"), ("ck", "k"), ("x", "ks"), ("q", "k"), ("z", "s"),
-                 ("w", "v"), ("y", "i")):
+                 ("w", "v"), ("y", "i"), ("g", "k")):
         w = w.replace(a, b)
     w = re.sub(r"(.)+", r"", w)
     return re.sub(r"[aeiou]", "", w)

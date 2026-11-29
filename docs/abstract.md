@@ -16,7 +16,7 @@ Risk: shoppers often correct themselves after the product is pinned ("size 8 UK,
 Language: it reads Indian budgets ("forty five hundred", "saadhe teen hazaar"), Hinglish, and corrections marked by "oops", "make that", "nahi" or "matlab".
 
 3. Build summary
-The scored agent is one standard-library Python file run unchanged by the organisers' evaluate.py; every product id comes from a counted search and dev data is never read. A FastAPI service and Next.js demo replay requests word by word and accept typing or speech through ElevenLabs Scribe v2 Realtime [4], Gnani Vachana [5] or the browser; a spoken word reaches the agent only after the recogniser stops revising it. An internal error can never stop the scorer's run, and the repository has 494 automated tests.
+The scored agent is one standard-library Python file run unchanged by the organisers' evaluate.py; every product id comes from a counted search and dev data is never read. A FastAPI service and Next.js demo replay requests word by word and accept typing or speech through ElevenLabs Scribe v2 Realtime [4], Gnani Vachana [5] or the browser; a spoken word reaches the agent only after the recogniser stops revising it. An internal error can never stop the scorer's run, and the repository has 496 automated tests.
 
 4. Results
 Accuracy is 100% (baseline 52.7%) at one search per request (baseline 1.53); corrections score 46.7 and late constraints 46.1. Across 15,000 synthetic requests, including 5,000 adversarial ones (budget ranges, minimum prices, negations, unseen correction words), wrong commits stay at zero and accuracy is 99.9%; deleting half the synonyms lowers accuracy but adds no wrong commit. Live voice tests in English and Hinglish on both recognisers recovered all five filters.
