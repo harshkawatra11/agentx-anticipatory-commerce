@@ -7,7 +7,7 @@ commits only when the catalogue itself rules out every other product. Anything t
 settled counts as any value; the agent commits when one product fits every way the request could
 still finish and the request is past the point where shoppers correct themselves.
 
-**Per word (`observe`), 0.22 ms on average.**
+**Per word (`observe`), 0.17 ms on average.**
 
 1. *Tokenise* with punctuation kept as phrase boundaries; ₹, rs, 2k, 0.8k, 7,500 and 1,500/- become numbers.
 2. *Parse the whole request again*: longest-match lexicon (catalogue values, synonyms, Hindi colours and
@@ -32,9 +32,9 @@ dropping the least certain filters first if nothing matches. `max_searches` caps
 **Rules kept.** Standard library only, Python 3.9+, one file. Never opens dev or test data (tested by
 patching `open`). Every id comes from a counted search (tested).
 
-**Results on the public dev set (organisers' scorer).** Score 44.0 against the baseline's 20.0,
+**Results on the public dev set (organisers' scorer).** Score 43.9 against the baseline's 20.0,
 accuracy 100% (baseline 52.7%), zero wrong commits in 300 requests, 1.00 search per request
-(baseline 1.53), corrections 46.7 and late constraints 46.1. On 15,000 synthetic requests (dev
+(baseline 1.53), corrections 46.5 and late constraints 46.1. On 15,000 synthetic requests (dev
 wording, unseen wording, and adversarial traps: ranges, minimum prices, negations, Devanagari digits,
 unseen correction words) zero wrong commits and 99.9% accuracy. Deleting half the synonyms lowers
 accuracy to about 98% and keeps wrong commits at zero. Zero wrong commits is a hard rule: a sweep of
@@ -46,5 +46,5 @@ contain any internal error, keep the last commit and fall back to one search.
 **Around the agent.** FastAPI backend: `/api/trace` replays the agent word by word for the demo;
 `/ws/voice` relays 16 kHz audio to ElevenLabs Scribe v2 Realtime or Gnani Vachana, normalises
 Devanagari and misheard brand names, and releases a word to the agent only once it is stable.
-Next.js demo: live replay, typing and voice, benchmark and pipeline pages. Tests: 408 agent, 60
+Next.js demo: live replay, typing and voice, benchmark and pipeline pages. Tests: 417 agent, 60
 backend, 23 frontend, 5 browser end to end; CI on Python 3.9 and 3.12.

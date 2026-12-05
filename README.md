@@ -6,9 +6,9 @@
 
 [![Live demo](https://img.shields.io/badge/Live_demo-agentx--anticipatory--commerce.vercel.app-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://agentx-anticipatory-commerce.vercel.app)
 [![Cloud Run](https://img.shields.io/badge/Agent_API-Cloud_Run_Mumbai_(asia--south1)-4285F4?style=for-the-badge&logo=googlecloud&logoColor=white)](https://agentx-api-71548078115.asia-south1.run.app/health)
-[![Score](https://img.shields.io/badge/dev_score-44.0_(baseline_20.0)-f5b544?style=for-the-badge)](#results)
+[![Score](https://img.shields.io/badge/dev_score-43.9_(baseline_20.0)-f5b544?style=for-the-badge)](#results)
 [![Wrong commits](https://img.shields.io/badge/wrong_commits-0_of_300-19b98c?style=for-the-badge)](#results)
-[![Tests](https://img.shields.io/badge/tests-502_passing-19b98c?style=for-the-badge&logo=pytest&logoColor=white)](#testing-and-evaluation)
+[![Tests](https://img.shields.io/badge/tests-505_passing-19b98c?style=for-the-badge&logo=pytest&logoColor=white)](#testing-and-evaluation)
 [![License](https://img.shields.io/badge/license-MIT-93691f?style=for-the-badge)](LICENSE)
 
 [![Python](https://img.shields.io/badge/agent-Python_3.9+_standard_library-3776AB?style=for-the-badge&logo=python&logoColor=white)](agent.py)
@@ -93,26 +93,26 @@ flowchart LR
 <!-- RESULTS START -->
 | On the public dev set (300 requests) | This agent | Kit baseline |
 |---|---|---|
-| **Score** (organisers' formula) | **44.0** | 20.0 |
+| **Score** (organisers' formula) | **43.9** | 20.0 |
 | Accuracy of the final answer | 100.0% | 52.7% |
 | Wrong commits | **0** | 0 |
 | Earliness (share of the request still to come at the commit) | 6.6% | 0.0% |
 | Best possible earliness (oracle) | 16.3% | 16.3% |
 | Searches per request | 1.00 | 1.53 |
-| Agent time per word (evaluate.py) | 0.14 ms mean, 0.45 ms p95 | |
+| Agent time per word (evaluate.py) | 0.17 ms mean, 0.50 ms p95 | |
 
 Score ceiling if every request were committed at its oracle word with one search: 49.8.
 
 | By tag | n | Accuracy | Wrong commits | Earliness | Score | Baseline score |
 |---|---|---|---|---|---|---|
 | plain | 177 | 100.0% | 0 | 4.7% | 42.8 | 21.2 |
-| correction | 55 | 100.0% | 0 | 11.1% | 46.7 | 17.8 |
+| correction | 55 | 100.0% | 0 | 10.8% | 46.5 | 17.8 |
 | late constraint | 50 | 100.0% | 0 | 10.1% | 46.1 | 16.7 |
-| code mixed | 25 | 100.0% | 0 | 5.1% | 43.1 | 18.6 |
+| code mixed | 25 | 100.0% | 0 | 4.9% | 42.9 | 18.6 |
 
 | Commit policy | Score | Accuracy | Wrong commits | Earliness |
 |---|---|---|---|---|
-| best (submitted) | 44.0 | 100.0% | 0 | 6.6% |
+| best (submitted) | 43.9 | 100.0% | 0 | 6.6% |
 | safe | 44.0 | 100.0% | 0 | 6.6% |
 | eager (option) | 46.7 | 100.0% | 6 | 14.6% |
 | commit at one product left | 42.4 | 100.0% | 21 | 15.8% |
@@ -120,17 +120,17 @@ Score ceiling if every request were committed at its oracle word with one search
 
 | Synthetic stress (tools/synth.py) | n | Score | Accuracy | Wrong commits | Eager policy wrong commits |
 |---|---|---|---|---|---|
-| phrasing from dev | 5,000 | 45.8 | 99.98% | 0 | 80 |
-| phrasing not in dev | 5,000 | 45.3 | 99.94% | 0 | 79 |
-| adversarial wording (ranges, minimums, negation, new markers) | 5,000 | 46.3 | 100.00% | 0 | 236 |
-| structures dev never has (second correction, correction after a closing cue) | 1,000 | 27.5 | 99.10% | 164 | 224 |
+| phrasing from dev | 5,000 | 45.4 | 99.98% | 0 | 80 |
+| phrasing not in dev | 5,000 | 44.9 | 99.94% | 0 | 79 |
+| adversarial wording (ranges, minimums, negation, new markers) | 5,000 | 46.0 | 100.00% | 0 | 236 |
+| structures dev never has (second correction, correction after a closing cue) | 1,000 | 35.3 | 99.10% | 89 | 223 |
 
 | Synonyms removed from the lexicon | Mean accuracy | Wrong commits (worst of 3 seeds) | Mean earliness |
 |---|---|---|---|
 | 0% | 100.0% | 0 | 6.6% |
-| 10% | 97.9% | 0 | 6.1% |
-| 25% | 97.7% | 0 | 5.3% |
-| 50% | 96.4% | 0 | 4.4% |
+| 10% | 99.0% | 0 | 6.2% |
+| 25% | 98.6% | 0 | 5.3% |
+| 50% | 94.8% | 0 | 4.5% |
 
 | Correction risk when one product is left (dev, tools/risk_table.py) | Commits | Later made wrong | Risk |
 |---|---|---|---|
@@ -157,7 +157,8 @@ xychart-beta
 | Robust 1,000 | Score | Accuracy | Wrong commits | Outside the 30 trap requests |
 |---|---:|---:|---:|---:|
 | As submitted, 30 Nov | 40.5 | 97.1% | 17 | 3 |
-| **Now** | **42.5** | **100.0%** | **11** | **0** |
+| **Now (6 Dec)** | **42.3** | **100.0%** | **11** | **0** |
+| `strict` option | 41.4 | 100.0% | 0 | 0 |
 
 Every miss was a parser gap: "no higher than", "lower than" read as track lowers, "2500 or below" read as an alternative, "the sale ends at 9 pm" read as size 9, "I already own a bag" read as a backpack, "um" inside a budget. Each is fixed and pinned by a test in `tests/test_robust_eval.py`.
 
@@ -165,18 +166,43 @@ Every miss was a parser gap: "no higher than", "lower than" read as track lowers
 
 | Late-correction bank | Wrong commits | Final answer right |
 |---|---:|---:|
-| previous commit rule | 281 | 100% |
-| **now: also wait on an unknown word or a full stop** | **251** | **100%** |
+| commit rule as of 30 Nov | 281 | 100% |
+| 5 Dec: also wait on an unknown word or a full stop | 251 | 100% |
+| **6 Dec: also wait after a clause-ending comma or a word that announces another filter** | **211** | **100%** |
+| `strict` (6 Dec): and only on the word after the cue, never on "the", "for", "if" | 53 | 100% |
 
 ```mermaid
 xychart-beta
     title "Dev score by commit rule: floor 40.0, ceiling 49.8"
     x-axis ["wait for end", "submitted", "eager (6 wrong)", "oracle"]
     y-axis "score" 35 --> 52
-    bar [40.0, 44.0, 46.7, 49.8]
+    bar [40.0, 43.9, 46.7, 49.8]
 ```
 
-The ceiling of 49.8 commits at the exact word after which nothing changes, which needs knowing that no correction is coming. Every point above 44 comes from committing before the shopper signals they are done. The eager rule gets 46.7 on dev with 6 wrong commits, and 45.7 on the robust 1,000 with 35, 17 of them on ordinary requests. Under the hard rule of no wrong commits, 44.0 is the best rule found.
+The ceiling of 49.8 commits at the exact word after which nothing changes, which needs knowing that no correction is coming. Every point above 44 comes from committing before the shopper signals they are done. The eager rule gets 46.7 on dev with 6 wrong commits, and 45.7 on the robust 1,000 with 35, 17 of them on ordinary requests. Under the hard rule of no wrong commits on dev, 43.9 is the best rule found.
+
+### The external stress suite (6 Dec 2026)
+
+An outside review then ran 10,000 more requests through the organisers' unchanged `evaluate.py`. Every miss it reported was fixed and pinned by a test (full list in [`docs/robust-eval.md`](docs/robust-eval.md)).
+
+```mermaid
+xychart-beta
+    title "External suite accuracy (%): 30 Nov, 5 Dec, 6 Dec"
+    x-axis ["held 4,000", "edge 1,900"]
+    y-axis "accuracy %" 85 --> 100
+    bar [91.8, 89.5]
+    bar [98.8, 89.5]
+    bar [99.9, 100]
+```
+
+| External suite | 5 Dec | **6 Dec (`best`)** | 6 Dec (`strict`) |
+|---|---|---|---|
+| held-out phrasings, 4,000 | 98.8%, 310 wrong-commit requests | **99.9%, 258** | 99.9%, 129 |
+| mixed, 2,450 | 98.2%, 155 | **99.7%, 121** | 99.7%, 88 |
+| dev-like with one new phrase, 1,650 | 100%, 0 | **100%, 0** | 100%, 0 |
+| 19 edge batteries, 1,900 | 89.5%, 80 | **100%, 0** | 100%, 0 |
+
+The remaining wrong commits are all corrections after the request sounded finished, or second corrections; dev has none. `AGENTX_POLICY=strict` halves them at 2.6 points of dev earliness.
 
 ## Architecture
 
@@ -244,7 +270,7 @@ mindmap
         15,000 stress requests
       tools/sweep_policy.py
       tools/risk_table.py
-      414 unittest cases
+      417 unittest cases
       tools/robust_eval.py
         2,000 new requests
     Backend
@@ -276,7 +302,7 @@ mindmap
 |---|---|---|
 | Python standard library | The whole scored agent: tokeniser, parser, certificate, policy, crash shield | [`agent.py`](agent.py) |
 | Organisers' starter kit | Catalogue (1,074 products, 18 brands, 16 categories, 16 colours), 300 dev requests, the scorer and `search.py`, unmodified and checksummed | [`kit/`](kit/) |
-| `unittest` | 414 agent tests that need nothing installed, so they run on the kit's own Python | [`tests/`](tests/) |
+| `unittest` | 417 agent tests that need nothing installed, so they run on the kit's own Python | [`tests/`](tests/) |
 | Synthetic request generator | Stress banks built like dev over the real catalogue: seen wording, unseen wording, adversarial traps, unseen structures | [`tools/synth.py`](tools/synth.py) |
 | Policy sweep and risk table | Measure which commit rules stay at zero wrong commits, and the correction risk constants the agent stores | [`tools/sweep_policy.py`](tools/sweep_policy.py), [`tools/risk_table.py`](tools/risk_table.py) |
 | FastAPI, Pydantic v2, uvicorn | Trace API for the demo, the voice WebSocket, status and results endpoints | [`backend/app/main.py`](backend/app/main.py), [`backend/app/agent_bridge.py`](backend/app/agent_bridge.py) |
@@ -298,7 +324,7 @@ mindmap
 |---|---|---|---|
 | Scored agent | `agent.py` | none | The only file the organisers' run needs |
 | Organisers' kit | `kit/` | none | Catalogue, dev set, scorer, search; unmodified, with `CHECKSUMS.txt` |
-| Agent tests | `tests/` | none | 414 tests, standard library only |
+| Agent tests | `tests/` | none | 417 tests, standard library only |
 | Independent evaluation | `eval/` | none | 1,000 robust requests and 1,000 late corrections, built by `tools/robust_eval.py` |
 | Evidence tools | `tools/` | none | Stress generator, policy sweep, risk table, results and README tables, trace export |
 | Outputs | `outputs/` | none | Official scorer output on dev, `results.json`, policy choice |
@@ -372,12 +398,13 @@ These three rates are stored as constants in `agent.py` (`RISK_PAST_ZONE`, `RISK
 
 | Policy | Rule | Status |
 |---|---|---|
-| `best` | `safe`, and inside the zone also wait while the last word ends a sentence or is a word the parser has no reading for | **Submitted** |
-| `safe` | Commit only in the zone measured at 0% risk | The 30 Nov rule; same dev score as `best` |
+| `best` | `safe`, and inside the zone also wait while the last word ends a sentence or a clause, announces another filter, or is a word the parser has no reading for | **Submitted** |
+| `safe` | Commit only in the zone measured at 0% risk | The 30 Nov rule |
+| `strict` | `best`, plus: commit only on the word after the cue, never on "the", "for", "if" | Option, `AGENTX_POLICY=strict`: about half the late-correction risk, 2.6 points of dev earliness |
 | `eager` | Also commit once the certificate has held for one word while filters are unnamed | Option, `AGENTX_POLICY=eager` |
 | `always`, `never` | Commit at one product left; wait for the end | Reference points |
 
-The sweep tried 40 rules that also commit outside the zero-risk zone (the certificate held for 2 to 6 words, with or without extra words after punctuation, only while filters are unnamed or always) on dev and on three stress banks. A rule was eligible only with zero wrong commits on all four. None gained more than 0.002 points, and every rule that scores more makes wrong commits on unseen wording, so the submitted rule commits only inside the zone (`outputs/policy_choice.json`). On 5 Dec a second sweep over seven variants of the zone itself added the unknown-word wait: same dev score, wrong commits on 1,000 late corrections 281 to 251 ([docs/robust-eval.md](docs/robust-eval.md)).
+The sweep tried 40 rules that also commit outside the zero-risk zone (the certificate held for 2 to 6 words, with or without extra words after punctuation, only while filters are unnamed or always) on dev and on three stress banks. A rule was eligible only with zero wrong commits on all four. None gained more than 0.002 points, and every rule that scores more makes wrong commits on unseen wording, so the submitted rule commits only inside the zone (`outputs/policy_choice.json`). On 5 Dec a second sweep over seven variants of the zone itself added the unknown-word wait: same dev score, wrong commits on 1,000 late corrections 281 to 251. On 6 Dec, after an external 10,000-request suite, the zone also waits after a clause-ending comma and on words that announce another filter: dev 43.97 to 43.93, late corrections 251 to 211, and a `strict` option for 53 ([docs/robust-eval.md](docs/robust-eval.md)).
 
 ### What decides and what does not
 
@@ -487,11 +514,11 @@ Screenshots were taken from the live deployment on 30 Nov 2026.
 
 ## Testing and evaluation
 
-502 automated tests, all passing: 414 agent, 60 backend, 23 web unit and 5 browser tests.
+505 automated tests, all passing: 417 agent, 60 backend, 23 web unit and 5 browser tests.
 
 ```bash
 cd kit && python evaluate.py --agent ../agent.py --log ../outputs/dev_results.jsonl   # official scorer
-python -m unittest discover -s tests                                                   # 414 agent tests
+python -m unittest discover -s tests                                                   # 417 agent tests
 python tools/make_results.py && python tools/readme_tables.py                         # every table above
 cd backend && python -m ruff check app tests scripts && python -m pytest -q --cov=app  # 60 tests
 cd web && npm run lint && npm run typecheck && npm test && npm run build                # 23 tests
@@ -502,13 +529,13 @@ On Windows run `evaluate.py` from inside `kit/` with a relative `--agent` path: 
 
 | Evidence | What it covers |
 |---|---|
-| 414 agent tests (`tests/`) | 71 budget phrasings, 32 sizes, 47 category and 22 colour phrasings, every brand in six forms, 34 correction requests checked twice (final value, and no commit at the marker), 12 late constraints, the interface and type contract, 10,000 random requests that must never crash, search accounting, no reading of test data, Python 3.9 syntax, standard library only, p95 latency under 2 ms per word, the dev set end to end, 1,200 fresh synthetic requests, the crash shield, 74 edge cases found by probing and by hunting wrong commits over 20,000 adversarial requests, and 26 regressions from the independent evaluation |
+| 417 agent tests (`tests/`) | 71 budget phrasings, 32 sizes, 47 category and 22 colour phrasings, every brand in six forms, 34 correction requests checked twice (final value, and no commit at the marker), 12 late constraints, the interface and type contract, 10,000 random requests that must never crash, search accounting, no reading of test data, Python 3.9 syntax, standard library only, p95 latency under 2 ms per word, the dev set end to end, 1,200 fresh synthetic requests, the crash shield, 74 edge cases found by probing and by hunting wrong commits over 20,000 adversarial requests, and 53 regressions from the independent evaluations and the external stress suite |
 | Independent evaluation (`tools/robust_eval.py`) | 2,000 requests written after Round 1 with no shared phrasing; see [the section above](#independent-evaluation-2000-new-requests) |
 | 15,000 synthetic requests (`tools/synth.py`) | 5,000 in dev's phrasing; 5,000 in phrasing dev never uses (new openers and closers, synonyms outside the lexicon, typos such as "snekers", "2 grand", "INR 1500", "scratch that"); 5,000 adversarial traps (ranges, minimum prices, negated values, Devanagari digits, fillers, unseen markers such as "my mistake", "hold on", "galat", and late corrections). Zero wrong commits in all three |
 | 1,000 requests with structures dev never has | A second correction, or a correction after a closing cue. Dev has none of these (0 of 300) and no rule that commits before the end can be safe against them, so this bank is reported and not tuned for |
 | Vocabulary ablation | With up to half the synonyms deleted, accuracy and earliness fall and wrong commits stay at zero |
 | Live voice probe | Two spoken requests through both recognisers into the agent; see [Voice](#voice-deep-dive) |
-| Latency | 0.22 ms mean and 0.66 ms p95 per word inside `evaluate.py` |
+| Latency | 0.17 ms mean and 0.50 ms p95 per word inside `evaluate.py` |
 
 ## System health heatmap
 
@@ -516,8 +543,8 @@ On Windows run `evaluate.py` from inside `kit/` with a relative `--agent` path: 
 
 | Module | Tests | Live in production | Evidence on unseen input |
 |---|---|---|---|
-| Scored agent, dev set | 🟢 414 tests, official scorer in CI | 🟢 Cloud Run | 🟢 0 wrong commits on 15,000 synthetic requests |
-| Scored agent, structures dev never has | 🟢 reported in CI tables | 🟢 | 🔴 164 wrong commits on 1,000 double or late corrections; 251 on the new late-correction bank |
+| Scored agent, dev set | 🟢 417 tests, official scorer in CI | 🟢 Cloud Run | 🟢 0 wrong commits on 15,000 synthetic requests |
+| Scored agent, structures dev never has | 🟢 reported in CI tables | 🟢 | 🟡 89 wrong commits on 1,000 double or late corrections; 211 on the late-correction bank (53 with `strict`) |
 | Voice, ElevenLabs | 🟢 backend tests with fakes | 🟢 live probe passed | 🟡 synthesised speech only |
 | Voice, Gnani | 🟢 backend tests with fakes | 🟢 live probe passed | 🟡 synthesised speech only |
 | Web demo | 🟢 23 unit, 5 browser tests | 🟢 Vercel | 🟢 falls back to stored traces when the API sleeps |
@@ -603,7 +630,7 @@ The submitted video follows these steps on the live site.
 
 | Quantity | Value |
 |---|---|
-| Agent time per word | 0.22 ms mean, 0.66 ms p95 |
+| Agent time per word | 0.17 ms mean, 0.50 ms p95 |
 | Model or network calls in the scored path | none |
 | Store searches per request | 1.00, against the baseline's 1.53 |
 | Text requests on Cloud Run's published prices | under ₹60 per million |
@@ -629,7 +656,7 @@ Counting consistent products is a scan of 1,074 attribute rows today. For a mill
 ## Known limitations
 
 - **The risk constants come from the public dev set.** The closing and late-constraint cues and the three risk rates were measured on dev. The hidden set comes from the same kinds of requests, and 15,000 synthetic requests in unseen and adversarial wording show zero wrong commits, but that is evidence, not proof.
-- **Two structures can still cause a wrong commit.** A shopper who corrects themselves after saying "for my brother", or corrects twice, falls outside what dev measured (164 wrong commits in the 1,000-request structure bank, 251 in the new 1,000-request late-correction bank; final answers stay 100% right). Dev has no such request, and no rule that commits before the end can be safe against them.
+- **Two structures can still cause a wrong commit.** A shopper who corrects themselves after saying "for my brother", or corrects twice, falls outside what dev measured (89 wrong commits in the 1,000-request structure bank, 211 in the 1,000-request late-correction bank, 53 with `AGENTX_POLICY=strict`; final answers stay 100% right). Dev has no such request, and no rule that commits before the end can be safe against them.
 - **About 40% of the oracle's earliness.** The rest sits in requests where every filter is already named and nothing yet signals that the shopper is done, exactly where 26% of early commits on dev turned wrong.
 - **Voice was tested with synthesised speech.** Recognition on real Indian voices in noisy rooms was not measured.
 - **Cold starts.** The API scales to zero. The first request after a quiet spell takes a few seconds; the demo covers this with stored traces, but live typing and voice wait for the instance.
@@ -648,7 +675,7 @@ Counting consistent products is a scan of 1,074 attribute rows today. For a mill
 ```
 agent.py              the scored agent (one file, standard library only)
 kit/                  the organisers' starter kit, unmodified, with checksums
-tests/                414 agent tests
+tests/                417 agent tests
 eval/                 robust1000.jsonl and late_corrections.jsonl (independent evaluation, 2,000 requests)
 tools/                robust_eval.py, synth.py, risk_table.py, sweep_policy.py, safe_cues.py, make_results.py, readme_tables.py, export_traces.py
 outputs/              dev_results.jsonl and dev_summary.txt (official scorer), results.json, policy_choice.json

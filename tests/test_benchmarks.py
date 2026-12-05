@@ -86,7 +86,9 @@ class TestPolicies(unittest.TestCase):
         self.assertEqual(out["safe"]["wrong_commits"], 0)
         self.assertGreater(out["eager"]["early_share"], out["safe"]["early_share"])
         self.assertEqual(out["best"]["wrong_commits"], 0)
-        self.assertGreaterEqual(out["best"]["score"], out["safe"]["score"] - 1e-9)
+        # best waits on a few more words than safe (a comma, "below" before a price); it may give up
+        # at most a tenth of a point of dev earliness for that (docs/robust-eval.md)
+        self.assertGreaterEqual(out["best"]["score"], out["safe"]["score"] - 0.1)
 
     def test_policy_cfg_overrides_the_named_rule(self):
         reqs = load_requests()[:60]

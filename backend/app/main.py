@@ -50,7 +50,7 @@ def health() -> dict[str, Any]:
 @app.get("/api/status")
 def status() -> dict[str, Any]:
     return {"voice": settings.configured(), "provider_order": settings.provider_order,
-            "policies": ["best", "safe", "eager", "always", "never"]}
+            "policies": ["best", "strict", "safe", "eager", "always", "never"]}
 
 
 @app.post("/api/trace")

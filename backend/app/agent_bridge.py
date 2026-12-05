@@ -15,7 +15,7 @@ for p in (ROOT, ROOT / "kit"):
 import search as kit_search  # noqa: E402  the organiser's local search
 from agent import Agent  # noqa: E402
 
-POLICIES = ("best", "safe", "eager", "always", "never")
+POLICIES = ("best", "strict", "safe", "eager", "always", "never")
 
 
 class LoggedTools:

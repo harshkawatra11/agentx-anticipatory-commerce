@@ -87,16 +87,60 @@ resembles. The remaining risk is a correction that follows a closing word the ag
 have it. sorry, ...", "chahiye, nah ..."). No rule that commits before the end can rule that out,
 which is why this bank is reported and not tuned for.
 
-## Why the score stops at 44, not 50
+## Why the score stops near 44, not 50
 
 | Rule | Dev score | Wrong commits on dev | Robust 1,000 | Wrong commits there |
 |---|---:|---:|---:|---:|
 | wait for the end (the floor) | 40.0 | 0 | | |
-| **submitted** | **44.0** | **0** | **42.5** | **11 (all traps)** |
+| **submitted (6 Dec)** | **43.9** | **0** | **42.3** | **11 (all traps)** |
+| strict (`AGENTX_POLICY=strict`) | 41.3 | 0 | 41.4 | 0 |
 | eager | 46.7 | 6 | 45.7 | 35 (17 on ordinary requests) |
 | oracle (the ceiling) | 49.8 | 0 | | |
 
 The ceiling commits at the exact word after which nothing changes, which needs knowing that no
 correction is coming. Every point above 44 comes from committing before the shopper signals they
 are done, and every rule found that does so makes wrong commits on ordinary requests. With a hard
-rule of no wrong commits, 44.0 is the best rule found.
+rule of no wrong commits on dev, 43.9 to 44.0 is the best found; `strict` gives up 2.6 more points
+to remove most of the risk on structures dev does not contain.
+
+## 6 Dec 2026: the external stress suite
+
+An outside review ran 10,000 more requests through the organisers' unchanged `evaluate.py`: 4,000
+held-out phrasings (`held`), 2,450 mixed requests (`bank2`), 1,650 dev-like requests with one new
+phrase each (`abl2`) and 19 edge-case batteries of 100. Its report listed the misses below; each was
+fixed, pinned by a test in `tests/test_robust_eval.py`, and the whole suite rerun.
+
+| Reported | Fix |
+|---|---|
+| The commit fired on a closing word ("for the", "if you") before the correction arrived | inside the zone the agent also waits on a word that ends a clause with a comma, and on a word that announces another filter ("though in", "ideally", "he prefers"); `strict` also waits one word past the cue and never commits on an article, preposition or possessive |
+| "change it [COMMIT] to ...": "it" opened the zone | "it" after change, make, swap or switch is not a closing word; the first words of a longer marker ("change it", "let me") count as a pending marker |
+| 14 regressions: an unfamiliar correction phrase ("forget that", "let me rephrase") let the old value win | a less certain value replaces a clear one when a correction-like word sits between them, or the old value followed "not"; new markers added |
+| "uk11", "size10", "11UK", "XX-large", "XX-L", "x-large", "lrg" | read as sizes |
+| "won't go over 800", "price cap 3500", "with a cap of 7500", "sub 700" | read as budgets; "cap" next to a price is not the caps category |
+| "any brand but X", "X ke alawa" | the brand is excluded |
+| "5500 to 6500", "1500-2500", "starting from 2000": a cheaper item below the floor | the lower end is kept as a floor for the final answer |
+| "1000 se zyada nahi" read as a minimum | read as not more than 1000 |
+| "jean jacket" read as jeans; "34 ki waist", "36 inch waist", "number 9" | jackets; sizes |
+| "trainers" (sneakers in the suite's labels) | sneakers, uncertain tier |
+| typos ("shrt", "oive", "medum", "lrge", "sall") | one-edit correction on the final reading only, so a typo can never cause an early commit |
+
+| External suite | 5 Dec code: accuracy, wrong-commit requests, score | 6 Dec `best` | 6 Dec `strict` |
+|---|---|---|---|
+| held, 4,000 | 98.8%, 310, 34.6 (30 Nov code: 91.8%, 310, 31.4) | **99.9%, 258, 36.4** | 99.9%, 129, 38.0 |
+| bank2, 2,450 | 98.2%, 155, 35.6 | **99.7%, 121, 37.6** | 99.7%, 88, 37.5 |
+| abl2, 1,650 (dev-like) | 100%, 0, 43.5 | **100%, 0, 43.5** | 100%, 0, 41.1 |
+| edge batteries, 1,900 | 89.5%, 80, 32.9 | **100%, 0, 41.0** | 100%, 0, 40.6 |
+
+| Own banks | `best` | `strict` |
+|---|---|---|
+| dev (organisers' scorer) | 43.9, 0 wrong | 41.3, 0 wrong |
+| robust 1,000 | 42.3, 100%, 11 wrong (all traps) | 41.4, 100%, 0 wrong |
+| late corrections 1,000 | 20.7, 211 wrong | 35.3, 53 wrong |
+| synthetic seen / unseen / adversarial, 5,000 each | 45.4 / 44.9 / 46.0, 0 wrong | |
+| synthetic structures dev never has, 1,000 | 35.3, 89 wrong (164 on 5 Dec) | |
+
+**Which rule is submitted.** Both make no wrong commit on dev, on the dev-like `abl2`, on the edge
+batteries or on the three synthetic banks. They differ only on structures dev has none of: a
+correction after the request sounded finished, or a second correction. `strict` removes about half
+of that risk and costs 2.6 points of dev earliness. The hidden set is described as the same kinds of
+requests as dev, so `best` stays the default and `strict` is one environment variable away.

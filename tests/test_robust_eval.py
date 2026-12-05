@@ -28,6 +28,34 @@ CASES = [
     ("Strydo blue shoes for running size 8", "category", "running shoes"),
     # numbers that are not filters
     (BASE + "under 5000, the sale ends at 9 pm", "size", "9"),
+    # from the external stress suite (6 Dec)
+    ("Tanaro jeans waist 30 navy blue Tanaro make, forget that, 34 ki waist", "size", "34"),
+    ("Mehrin ka S size safed jeans, let me rephrase, frock", "category", "dresses"),
+    ("Tanaro navy jeans not size 32 this time, 34 ki waist", "size", "34"),
+    ("Pacevo black running shoes uk11 under 8000", "size", "11"),
+    ("Pacevo black running shoes size10 under 8000", "size", "10"),
+    ("olive Strydo sandals 11UK", "size", "11"),
+    ("Pacevo black running shoes size 9, won't go over 8000", "max_price", 8000),
+    ("Urbanyx olive jacket size S price cap 3500", "max_price", 3500),
+    ("Urbanyx olive jacket size S price cap 3500", "category", "jackets"),
+    ("Urbanyx olive jacket size S with a cap of 7500", "max_price", 7500),
+    ("Pacevo red caps under 900", "category", "caps"),
+    ("black running shoes size 9 any brand but Pacevo under 9000", "brand", None),
+    ("black running shoes size 9 Pacevo ke alawa under 9000", "brand", None),
+    ("Urbanyx olive jacket XX-large", "size", "XXL"),
+    ("Urbanyx olive jacket XX-L", "size", "XXL"),
+    ("Urbanyx olive jacket x-large", "size", "XL"),
+    ("Urbanyx olive jacket lrg", "size", "L"),
+    ("olive Strydo sandals size 7 1000 se zyada nahi", "max_price", 1000),
+    ("Kesar Loom green kurta size L 2700 and above not over 3k", "max_price", 3000),
+    ("navy jean jacket by Northweft size L under 2000", "category", "jackets"),
+    ("Kudova make size 7 sliders 3500 bucks max navy-blue, ugh, I mean number 9", "size", "9"),
+    ("Tanaro navy blue jeans 1500 bucks max 36 inch waist", "size", "36"),
+    ("beige size L kurta max 300, scratch that, sub 700", "max_price", 700),
+    ("help me find price below 2500 sz S neeli office shrt", "category", "shirts"),
+    ("sliders oive green Urbanyx uk8 below 700", "colour", "olive"),
+    ("bhaiya lrge fit navy not more than 500 t shirt Northweft", "size", "L"),
+    ("Kudova green trainers size 8", "category", "sneakers"),
     ("black Pacevo running shoes size 7, I need it in 3 days", "size", "7"),
     ("black Pacevo running shoes size 7, I live on floor 11", "size", "7"),
     # sizes
@@ -56,6 +84,39 @@ class TestRegressions(unittest.TestCase):
         self.assertEqual([c for c in commits if c[1] != final], [])
 
 
+class TestCommitWaits(unittest.TestCase):
+    """Late corrections from the external stress suite: none may produce a wrong commit."""
+    TEXTS = [
+        "Pacevo sneakers size 9 in green, no, beige, actually green is fine",
+        "green Loomsy sneakers size 8 under 4500 for my brother, he prefers navy though",
+        "Pacevo sneakers in yellow, change it to no more than 3500 size 9",
+        "Mehrin beige kurta under 700 if possible, ideally in XS size",
+    ]
+
+    def test_no_wrong_commit(self):
+        for text in self.TEXTS:
+            with self.subTest(text=text):
+                commits, final, outs, s = run_request(text, shared_agent())
+                self.assertEqual([c for c in commits if c[1] != final], [])
+
+    def test_strict_waits_past_an_unfinished_phrase(self):
+        a = agent_mod.Agent(Tools(), policy="strict")
+        for text in ("Loomsy grey hoodie XL under 3500 for the weekend, wait no, sz L",
+                     "send me black Horavo watch under 2400 if you would. sorry, brown"):
+            with self.subTest(text=text):
+                commits, final, outs, s = run_request(text, a)
+                self.assertEqual([c for c in commits if c[1] != final], [])
+
+    def test_ranges_and_floors_never_answer_below_the_floor(self):
+        import search as kit_search
+        prices = {p["product_id"]: p["price"] for p in kit_search.load_catalogue()}
+        for text, floor in (("Strydo running shoes size 9 between 5500 to 6500", 5500),
+                            ("black headphones 1500-2500", 1500), ("brown wallets starting from 2000", 2000)):
+            with self.subTest(text=text):
+                commits, final, outs, s = run_request(text, shared_agent())
+                self.assertGreaterEqual(prices[final], floor)
+
+
 class TestRobustEval(unittest.TestCase):
     def test_thousand_requests(self):
         reqs = load_requests(ROOT / "eval" / "robust1000.jsonl")
@@ -79,7 +140,7 @@ class TestRobustEval(unittest.TestCase):
         tools = Tools()
         s = summarise(replay(agent_mod.Agent(tools), tools, reqs))
         self.assertEqual(s["accuracy"], 1.0)
-        self.assertLessEqual(s["wrong_commits"], 251)  # docs/robust-eval.md; must not get worse
+        self.assertLessEqual(s["wrong_commits"], 215)  # docs/robust-eval.md; must not get worse
 
 
 if __name__ == "__main__":
