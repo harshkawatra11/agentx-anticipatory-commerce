@@ -1,7 +1,7 @@
 """End-to-end check of the running app's voice path: speech audio -> /ws/voice -> provider ->
 normaliser and stabiliser -> agent trace, exactly as the browser uses it.
 
-    python scripts/probe_ws.py [--url ws://127.0.0.1:8080/ws/voice]
+    python scripts/probe_ws.py [--url ws://127.0.0.1:8080/ws/voice] [--origin https://your-site]
 """
 import argparse
 import asyncio
@@ -16,11 +16,13 @@ import websockets
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from scripts.probe_voice import REQUESTS, tts_pcm  # noqa: E402
 
+ORIGIN = "http://localhost:3000"  # a deployed backend only accepts its own site: pass --origin
+
 
 async def one(url, provider, lang, pcm):
     t0 = time.perf_counter()
-    async with websockets.connect(url, additional_headers={"origin": "http://localhost:3000"}, max_size=None) as ws:
-        await ws.send(json.dumps({"type": "hello", "provider": provider, "language": lang, "policy": "safe"}))
+    async with websockets.connect(url, additional_headers={"origin": ORIGIN}, max_size=None) as ws:
+        await ws.send(json.dumps({"type": "hello", "provider": provider, "language": lang, "policy": "best"}))
         ready = json.loads(await asyncio.wait_for(ws.recv(), 15))
         if ready.get("type") != "ready":
             return {"provider": provider, "language": lang, "error": ready}
@@ -67,4 +69,7 @@ async def main(url):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--url", default="ws://127.0.0.1:8080/ws/voice")
-    asyncio.run(main(ap.parse_args().url))
+    ap.add_argument("--origin", default=ORIGIN)
+    args = ap.parse_args()
+    ORIGIN = args.origin
+    asyncio.run(main(args.url))

@@ -15,7 +15,7 @@ test("replaying a correction shows the struck value, the commit and the verified
 
 test("benchmark numbers match outputs/results.json", async ({ page }) => {
   await page.goto("/benchmark");
-  const s = results.dev.safe.summary;
+  const s = results.dev.best.summary; // the page shows the submitted rule
   await expect(page.getByRole("heading", { level: 1 })).toContainText(s.score.toFixed(1));
   await expect(page.getByRole("heading", { level: 1 })).toContainText(`${s.requests} requests`);
   await expect(page.getByText(`baseline ${results.dev.baseline.summary.score.toFixed(1)}`).first()).toBeVisible();
