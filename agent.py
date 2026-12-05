@@ -193,7 +193,7 @@ SIZE_WORD_PHRASES = {
     ("chhota",): "S", ("chota",): "S", ("bada",): "L", ("badaa",): "L",
 }
 SIZE_CUES_BEFORE = {"size", "uk", "waist", "sz", "sizes"}
-SIZE_CUES_AFTER = {"uk", "size", "waist", "number", "no", "no.", "sizes", "wala", "waala", "inch", "inches"}
+SIZE_CUES_AFTER = {"uk", "size", "waist", "number", "no", "no.", "sizes", "wala", "waala", "inch", "inches", "sized"}
 # "34 ki waist", "10 ka size": a Hindi particle between the number and its cue
 HINDI_PARTICLES = {"ki", "ka", "ke", "wali", "wala"}
 
@@ -855,8 +855,30 @@ class Parser(object):
         finally:
             self._final = False
 
+    def _split_hyphens(self, toks):
+        """A hyphenated word the vocabulary does not know is read as its parts: "jet-black",
+        "XL-sized", "extra small-sized". Known words ("t-shirt", "navy-blue", "xx-l"), price ranges
+        ("2000-3000") and size pairs ("L/XL", "S-M") stay whole."""
+        out = None
+        for idx, tk in enumerate(toks):
+            w = tk.w
+            if "-" in w and tk.num is None and (w,) not in self.phrases and w not in self.known_words:
+                parts = [p for p in tk.raw.strip(_BOUNDARY_CHARS).split("-") if p]
+                vals = [LETTER_SIZES.get(p.lower()) or SINGLE_LETTER_SIZES.get(p.lower()) for p in parts]
+                if len(parts) >= 2 and not (len(parts) == 2 and all(vals)):
+                    if out is None:
+                        out = list(toks[:idx])
+                    tail = tk.raw[len(tk.raw.rstrip(_BOUNDARY_CHARS)):]
+                    for n_, p in enumerate(parts):
+                        out.append(Token(p + (tail if n_ == len(parts) - 1 else "")))
+                    continue
+            if out is not None:
+                out.append(tk)
+        return out if out is not None else toks
+
     def _parse(self, words, final):
         toks = tokenize(words) if words and not isinstance(words[0], Token) else list(words)
+        toks = self._split_hyphens(toks)
         R = Reading()
         R.n_tokens = n = len(toks)
         mentions = []
@@ -1181,6 +1203,11 @@ class Parser(object):
                 if mk:
                     R.ambiguous.pop(m.slot, None)
                     latest[m.slot] = m
+                elif adjacent and m.slot == "category" and (prev.tier == "B") != (m.tier == "B"):
+                    # "shoe runners": the clear word names the product, the weak one is generic
+                    if m.tier == "A":
+                        latest[m.slot] = m
+                    continue
                 elif adjacent:
                     R.ambiguous.setdefault(m.slot, set()).update({prev.value, m.value})
                     continue
@@ -1225,7 +1252,7 @@ class Parser(object):
             prev_w = toks[i - 1].w if i > 0 else None
             next_w = toks[i + 1].w if i + 1 < len(toks) else None
             raw = t.raw.strip(_BOUNDARY_CHARS + "\"'")
-            if raw.isupper() or prev_w == "size" or next_w == "size":
+            if raw.isupper() or prev_w == "size" or next_w in ("size", "sized"):
                 return SINGLE_LETTER_SIZES[w], 1, "A"
         return None
 

@@ -168,3 +168,21 @@ were caught by the synthetic and robust banks before release and are pinned by t
 
 Final run of the external suite (second fresh battery seed included): held-out 99.9% with 259
 wrong-commit requests, bank2 99.7% with 120, abl2 and both battery seeds 100% with none.
+
+## 6 Dec 2026: gen4 retest
+
+A fourth phrasing set (about 1,300 requests against 0376e2c) confirmed last round's fixes held on new
+words and seeds (ordinary words near catalogue words 0 wrong answers, gen3 on a new seed 100%, edge
+batteries 100%), and found one new kind of miss: hyphenated words ("jet-black", "large-sized",
+"double XL-sized"), 20 of 30 gen4 misses. Fixed by kind: a hyphenated word the vocabulary does not
+know is read as its parts; known ones ("t-shirt", "navy-blue", "XX-L"), price ranges and size pairs
+stay whole. Also: when a weak category word ("shoe") sits next to a clear one ("runners"), the clear
+one wins in either order. All other banks unchanged: dev 43.9 with 0 wrong commits, synthetic 15,000
+at 100%, held-out 99.9%, batteries on a third fresh seed 100% with 0 wrong commits.
+
+**Where the remaining earliness is.** Dev earliness is 6.5% against a 16.3% ceiling. The gap is the
+152 dev requests whose product is pinned before any closing cue: committing there at the first
+moment ("commit at one product left") scores 42.4 with 21 wrong commits, and committing only while
+a filter is still unnamed (`eager`) scores 46.7 with 6. Both are measured in `tools/risk_table.py`
+(6.4% and 25.9% later corrections). Under a hard rule of no wrong commit on dev, that pool stays
+closed; it is the price of the rule, not a parser gap.

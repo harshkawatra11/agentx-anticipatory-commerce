@@ -6,7 +6,7 @@
 | Earliness (share of the request still to come at the commit) | 6.6% | 0.0% |
 | Best possible earliness (oracle) | 16.3% | 16.3% |
 | Searches per request | 1.00 | 1.53 |
-| Agent time per word (evaluate.py) | 0.17 ms mean, 0.51 ms p95 | |
+| Agent time per word (evaluate.py) | 0.18 ms mean, 0.51 ms p95 | |
 
 Score ceiling if every request were committed at its oracle word with one search: 49.8.
 

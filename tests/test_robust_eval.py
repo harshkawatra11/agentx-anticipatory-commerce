@@ -74,6 +74,20 @@ CASES = [
     ("Mehrin silvery dress large. correction, yellow", "size", "L"),
     ("Tanaro maroon XS budget pandrah sau one piece", "max_price", 1500),
     ("Tanaro maroon XS budget pandrah sau one piece", "category", "dresses"),
+    # 6 Dec gen4 report: unknown hyphenated words are read as their parts; known ones stay whole
+    ("Pacevo jet-black sneakers size 9", "colour", "black"),
+    ("Urbanyx olive jacket large-sized", "size", "L"),
+    ("Urbanyx olive jacket extra small-sized", "size", "XS"),
+    ("Urbanyx olive jacket double XL-sized", "size", "XXL"),
+    ("Urbanyx olive jacket S-sized", "size", "S"),
+    ("Loomsy navy t-shirt size M", "category", "t-shirts"),
+    ("Loomsy navy-blue tshirt M size", "colour", "navy"),
+    ("Loomsy navy tshirt L/XL", "size", "XL"),
+    ("Pacevo black sneakers size 9 2000-3000", "max_price", 3000),
+    ("Mehrin one-piece pink S", "category", "dresses"),
+    # a clear category word beats a weak one next to it, in either order
+    ("Pacevo navy 7 number shoe runners", "category", "running shoes"),
+    ("Pacevo navy runners shoe size 7", "category", "running shoes"),
     ("black Pacevo running shoes size 7, I need it in 3 days", "size", "7"),
     ("black Pacevo running shoes size 7, I live on floor 11", "size", "7"),
     # sizes

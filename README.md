@@ -99,7 +99,7 @@ flowchart LR
 | Earliness (share of the request still to come at the commit) | 6.6% | 0.0% |
 | Best possible earliness (oracle) | 16.3% | 16.3% |
 | Searches per request | 1.00 | 1.53 |
-| Agent time per word (evaluate.py) | 0.17 ms mean, 0.51 ms p95 | |
+| Agent time per word (evaluate.py) | 0.18 ms mean, 0.51 ms p95 | |
 
 Score ceiling if every request were committed at its oracle word with one search: 49.8.
 
@@ -441,6 +441,7 @@ The sweep tried 40 rules that also commit outside the zero-risk zone (the certif
 | not less than 1000, 1000 and above, above 3000, 2000 se zyada | a minimum: never a maximum, only a tie-break |
 | white, not black; anything but red; black nahi chahiye | black and red are excluded, never chosen |
 | size ९, under २००० (Devanagari digits) | 9, 2000 |
+| jet-black, XL-sized, extra small-sized, shoe runners | black, XL, XS, running shoes (an unknown hyphenated word is read as its parts) |
 
 In Hinglish requests the agent waits one more word after a resolved correction, and a budget heard at the very end of the input waits one word, because Hindi word order often puts the verb ("chahiye", "milega") after the value.
 

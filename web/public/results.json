@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-05 18:41",
+ "generated_at": "2026-12-05 18:57",
  "dev": {
   "best": {
    "summary": {
@@ -3655,16 +3655,16 @@
   ]
  },
  "notes": {
-  "runtime_s": 259.8
+  "runtime_s": 154.6
  },
  "latency_ms_per_word_in_process": {
-  "mean": 0.3129,
-  "p95": 0.6708,
-  "max": 2.0602,
+  "mean": 0.1779,
+  "p95": 0.5163,
+  "max": 5.9585,
   "words": 3987
  },
  "latency_ms_per_word": {
-  "mean": 0.17,
+  "mean": 0.18,
   "p95": 0.51,
   "source": "kit/evaluate.py on dev.jsonl (outputs/dev_summary.txt)"
  },
