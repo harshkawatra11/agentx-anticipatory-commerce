@@ -6,7 +6,7 @@
 | Earliness (share of the request still to come at the commit) | 6.6% | 0.0% |
 | Best possible earliness (oracle) | 16.3% | 16.3% |
 | Searches per request | 1.00 | 1.53 |
-| Agent time per word (evaluate.py) | 0.22 ms mean, 0.66 ms p95 | |
+| Agent time per word (evaluate.py) | 0.14 ms mean, 0.45 ms p95 | |
 
 Score ceiling if every request were committed at its oracle word with one search: 49.8.
 
@@ -28,16 +28,16 @@ Score ceiling if every request were committed at its oracle word with one search
 | Synthetic stress (tools/synth.py) | n | Score | Accuracy | Wrong commits | Eager policy wrong commits |
 |---|---|---|---|---|---|
 | phrasing from dev | 5,000 | 45.8 | 99.98% | 0 | 80 |
-| phrasing not in dev | 5,000 | 45.3 | 99.94% | 0 | 80 |
+| phrasing not in dev | 5,000 | 45.3 | 99.94% | 0 | 79 |
 | adversarial wording (ranges, minimums, negation, new markers) | 5,000 | 46.3 | 100.00% | 0 | 236 |
-| structures dev never has (second correction, correction after a closing cue) | 1,000 | 24.0 | 99.10% | 196 | 223 |
+| structures dev never has (second correction, correction after a closing cue) | 1,000 | 27.5 | 99.10% | 164 | 224 |
 
 | Synonyms removed from the lexicon | Mean accuracy | Wrong commits (worst of 3 seeds) | Mean earliness |
 |---|---|---|---|
 | 0% | 100.0% | 0 | 6.6% |
-| 10% | 99.7% | 0 | 6.0% |
-| 25% | 98.7% | 0 | 5.4% |
-| 50% | 97.9% | 0 | 4.4% |
+| 10% | 97.9% | 0 | 6.1% |
+| 25% | 97.7% | 0 | 5.3% |
+| 50% | 96.4% | 0 | 4.4% |
 
 | Correction risk when one product is left (dev, tools/risk_table.py) | Commits | Later made wrong | Risk |
 |---|---|---|---|
