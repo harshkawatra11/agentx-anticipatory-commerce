@@ -19,6 +19,7 @@
 [![Gnani](https://img.shields.io/badge/Gnani-Prisma_v3.0-5b8def?style=for-the-badge)](https://www.gnani.ai)
 
 [Submission](#the-submission-at-a-glance) &middot;
+[Run agent.py](#run-the-scored-agent-agentpy) &middot;
 [The problem](#the-problem) &middot;
 [The loop](#the-loop) &middot;
 [Results](#results) &middot;
@@ -52,6 +53,70 @@ Harsh Kawatra, Delhi Technological University (Team IdeaForge, solo).
 | Every number in this README | produced by scripts in [`tools/`](tools/) from the organisers' data; nothing is typed by hand |
 
 The hidden run needs only `agent.py`. It reads `catalogue.csv` through the kit's own `search.load_catalogue()` and never opens `dev.jsonl` or any other test file.
+
+## Run the scored agent (agent.py)
+
+**`agent.py` is the only file the organisers need.** It sits at the root of this repository. It holds the `Agent` class the kit expects (`start`, `observe`, `finish`), uses only the Python standard library (3.9 or later), and needs nothing installed.
+
+**1. Get the code.** Clone the repository, or unzip `agentx-anticipatory-commerce_code.zip` from the submission folder:
+
+```bash
+git clone https://github.com/harshkawatra11/agentx-anticipatory-commerce.git
+cd agentx-anticipatory-commerce
+```
+
+**2. Score it with the organisers' own scorer.** `kit/` holds the starter kit unmodified (checksums in `kit/CHECKSUMS.txt`). Run from inside `kit/`:
+
+```bash
+cd kit
+python evaluate.py --agent ../agent.py                        # the public dev set (kit/dev.jsonl)
+python evaluate.py --agent ../agent.py --data hidden.jsonl    # any other request file in the same format
+python evaluate.py --agent ../agent.py --log results.jsonl    # also write one line per request
+```
+
+Expected output on the dev set (the start of `outputs/dev_summary.txt`; latency depends on the machine):
+
+```
+agent               ../agent.py
+requests            300   (dev.jsonl)
+accuracy            1.000   (baseline 0.527)
+wrong commits       0 in 0 requests
+earliness           0.97 words before the end (6.5% of the request, best possible 16.3%)
+searches/request    1.00   (wasted 0.00)
+latency             0.18 ms/word, p95 0.51 ms
+SCORE               43.9   (baseline 20.0)
+```
+
+**On Windows**, keep the relative path `../agent.py` and run from inside `kit/`. `evaluate.py` splits the `--agent` argument on `:` (for `file.py:ClassName`), so an absolute path such as `C:/Users/you/agentx/agent.py` breaks it.
+
+**Where the catalogue comes from.** The agent reads `catalogue.csv` through the kit's own `search.load_catalogue()` (the kit folder is on the path when `evaluate.py` runs), builds its vocabulary and counting table once, and looks products up only through the counted `tools.search`. It never opens `dev.jsonl` or any other request file.
+
+**Settings (optional).** With no settings the agent runs the submitted rule; the numbers above use the defaults.
+
+| Environment variable | Default | Effect |
+|---|---|---|
+| `AGENTX_POLICY` | `best` | The commit rule. `strict` waits longer after a closing phrase (fewer wrong commits on late corrections, 41.3 on dev); `safe`, `eager`, `always` and `never` are reference rules |
+| `AGENTX_MAX_SEARCHES` | `4` | The most searches the agent makes per request (the stretch goal "a tunable limit on wasted searches") |
+
+```bash
+AGENTX_POLICY=strict python evaluate.py --agent ../agent.py      # bash
+$env:AGENTX_POLICY="strict"; python evaluate.py --agent ../agent.py   # PowerShell
+```
+
+**Calling it from your own harness** works the same way as in `evaluate.py`:
+
+```python
+import sys
+sys.path.insert(0, "kit")                 # so the agent finds search.py and catalogue.csv
+from evaluate import Tools
+from agent import Agent
+
+agent = Agent(Tools())
+agent.start("r1")
+for word in "black Pacevo running shoes size nine under four thousand please".split():
+    out = agent.observe(word)             # {"filters": ..., "confidence": ..., "commit": "P0063" once shown}
+print(agent.finish())                     # the final product id
+```
 
 ## The problem
 
