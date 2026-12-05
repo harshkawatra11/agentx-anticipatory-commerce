@@ -16,10 +16,10 @@ Correction risk: shoppers often correct themselves after the product is pinned (
 Indian speech: it reads budgets as people say them ("forty five hundred", "saadhe teen hazaar", "2000 to 3000"), treats "not less than 1000" as a minimum and "not black" as an exclusion, and follows corrections such as "oops", "nahi" and "matlab".
 
 3. Build summary
-The scored agent is one standard-library Python file, run unchanged by the organisers' scorer. Every product shown comes from a counted search, test data is never read, and no internal error can halt the run. A FastAPI service and Next.js demo replay requests word by word and take speech through ElevenLabs [4], Gnani [5] or the browser. 505 automated tests cover the repository.
+The scored agent is one standard-library Python file, run unchanged by the organisers' scorer. Every product shown comes from a counted search, test data is never read, and no internal error can halt the run. A FastAPI service and Next.js demo replay requests word by word and take speech through ElevenLabs [4], Gnani [5] or the browser. 507 automated tests cover the repository.
 
 4. Results
-Accuracy is 100% (baseline 52.7%) at one search per request (baseline 1.53); corrections score 46.5 and late constraints 46.1. On 15,000 synthetic requests, 5,000 of them traps built from ranges, minimum prices, negations and unfamiliar correction words, the agent made no wrong commit at 99.9% accuracy. Of 40 rules that commit sooner, none gained without a wrong commit, so the cautious rule is submitted.
+Accuracy is 100% (baseline 52.7%) at one search per request (baseline 1.53); corrections score 46.5 and late constraints 46.1. On 15,000 synthetic requests, 5,000 of them traps built from ranges, minimum prices, negations and unfamiliar correction words, the agent made no wrong commit at 100% accuracy. Of 40 rules that commit sooner, none gained without a wrong commit, so the cautious rule is submitted.
 
 5. Impact
 McKinsey expects AI agents to mediate $3 to $5 trillion of global retail by 2030 [2], yet conversational shopping in India is rarely used end to end [3]. Finding the product while the shopper is still talking, in mixed English and Hindi, spares them filters and search boxes.

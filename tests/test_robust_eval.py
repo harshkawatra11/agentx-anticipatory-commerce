@@ -56,6 +56,24 @@ CASES = [
     ("sliders oive green Urbanyx uk8 below 700", "colour", "olive"),
     ("bhaiya lrge fit navy not more than 500 t shirt Northweft", "size", "L"),
     ("Kudova green trainers size 8", "category", "sneakers"),
+    # 600-request retest (5 Dec): typo correction must not rewrite real words; general size and running rules
+    ("Mehrin frock at most 1500 pure white size M", "category", "dresses"),
+    ("Loomsy regular shirt size M 2000 max, no hang on, pure white", "category", "shirts"),
+    ("Wavlo gold watch to catch the eye", "category", "watches"),
+    ("Tanaro maroon kurta size M under 1500 to match the dresser", "category", "kurtas"),
+    ("Pacevo sneakers size 8, small change, navy colour", "size", "8"),
+    ("black Urbanyx windcheater in size medium correction less than 3200/-", "size", "M"),
+    ("Strydo running kicks size 9 navy", "category", "running shoes"),
+    ("Strydo shoes to run in size 9 navy", "category", "running shoes"),
+    ("Strydo navy runnig shoes UK eigt", "size", "8"),
+    ("Strydo navy runnig shoes UK eigt", "category", "running shoes"),
+    ("navy Strydo jogging shoes within seventy five hundred 7 UK", "size", "7"),
+    ("navy Strydo jogging shoes within seventy five hundred 7 UK", "max_price", 7500),
+    ("Urbanyx beige jacket small budget 5000", "size", "S"),
+    ("Mehrin white dress large budget 2000", "size", "L"),
+    ("Mehrin silvery dress large. correction, yellow", "size", "L"),
+    ("Tanaro maroon XS budget pandrah sau one piece", "max_price", 1500),
+    ("Tanaro maroon XS budget pandrah sau one piece", "category", "dresses"),
     ("black Pacevo running shoes size 7, I need it in 3 days", "size", "7"),
     ("black Pacevo running shoes size 7, I live on floor 11", "size", "7"),
     # sizes
@@ -82,6 +100,18 @@ class TestRegressions(unittest.TestCase):
         commits, final, outs, s = run_request(
             "navy Urbanyx jeans Rs 1900 or below thirty four waist. change of mind, 36 waist", shared_agent())
         self.assertEqual([c for c in commits if c[1] != final], [])
+
+
+class TestTypoSafety(unittest.TestCase):
+    def test_a_typo_guess_never_overrules_a_commit(self):
+        commits, final, outs, s = run_request("Loomsy regular shirt size M 2000 max, no hang on, pure white", shared_agent())
+        self.assertEqual([c for c in commits if c[1] != final], [])
+
+    def test_an_empty_corrected_reading_falls_back(self):
+        import search as kit_search
+        cat = {p["product_id"]: p["category"] for p in kit_search.load_catalogue()}
+        commits, final, outs, s = run_request("Mehrin pure white frock at most 1500", shared_agent())
+        self.assertEqual(cat[final], "dresses")
 
 
 class TestCommitWaits(unittest.TestCase):

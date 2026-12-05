@@ -98,7 +98,9 @@ def _kit_search_fn():
 # --------------------------------------------------------------------------------------------
 CATEGORY_SYNONYMS = {
     "running shoes": ["jogger shoes", "sports running shoes", "running shoes", "running shoe", "runners", "runner", "jogging shoes",
-                      "jogging shoe", "shoes for running", "running sneakers", "running sneaker", "running trainers",
+                      "jogging shoe", "shoes for running", "running kicks", "jogging kicks", "shoes to run in",
+                      "shoes to run", "shoes for jogging", "kicks for running", "sneakers for running",
+                      "sneakers for jogging", "running footwear", "running sneakers", "running sneaker", "running trainers",
                       "running trainer", "run shoes", "jogging sneakers", "sports shoes",
                       "sport shoes", "training shoes", "marathon shoes"],
     "sneakers": ["sneakers", "sneaker", "casual shoes", "casual shoe", "casual sneakers",
@@ -306,6 +308,7 @@ NOT_A_FILTER_BEFORE = {"room", "floor", "flat"}
 # "make" followed by these is a late constraint, never a correction.
 MAKE_FOLLOWERS_NOT_MARKER = {"sure"}
 MARKER_NEVER_BEFORE = {"wala", "waala"}
+BARE_SIZE_WORDS = {"small", "large", "medium", "big", "chhota", "chota", "bada", "badaa", "med"}
 HESITATIONS = {"um", "uh", "umm", "uhh", "hmm"}
 # Words that signal a change of mind even inside a phrase the marker list does not know
 # ("forget that", "let me rephrase", "go with"); used only to let a later value replace an earlier one.
@@ -344,6 +347,14 @@ ZONE_OPENERS = {"in", "but", "though", "although", "ideally", "preferably", "may
 CONTINUES = {"the", "a", "an", "my", "your", "his", "her", "their", "our", "for", "if", "to", "of", "at", "on",
              "as", "this", "that", "these", "those", "some", "any", "is", "are", "was", "be", "you", "have", "has",
              "need", "want", "so", "too", "very", "just", "ke", "ka", "ki", "liye", "mere", "meri", "apne", "it's"}
+# Ordinary English words one keystroke from a product word ("pure" / "purse", "safe" / "safed"):
+# never corrected.
+TYPO_STOP = set("""pure pures came late live safe seen seat side sides sort sorts spot spots port ports tree there
+thee rock rocks pans pats ants even older olden hood hoods hoes lack rack kick mall itch pith bottom phone fort
+rays shes sued peel ream cram slat sate tack lower owns round writ wist seven trouser sweater golden holder
+piece steel reel sell seal real sale sole soles sold shoe shot shut shirk hire hive rush rust bast best cast
+cart card cards bold bolt boot boots book books loot look loom loose lose loss mild mile mind mint mist
+""".split())
 FILLERS = {"um", "uh", "hmm", "er", "erm", "like", "matlab", "basically", "so", "ok", "okay", "hm",
            "uhh", "umm", "ah", "acha", "achha", "haan", "ha"}
 
@@ -418,12 +429,13 @@ class Token(object):
 
 
 def _one_edit(a, b):
-    """True when a and b differ by one insertion, deletion, substitution or adjacent swap."""
+    """True when a and b differ by one insertion, deletion or adjacent swap."""
     if a == b:
         return False
     if len(a) == len(b):
+        # an adjacent swap ("runnign"); a substitution is not a typo here ("catch" is not "watch")
         d = [i for i in range(len(a)) if a[i] != b[i]]
-        return len(d) == 1 or (len(d) == 2 and d[1] == d[0] + 1 and a[d[0]] == b[d[1]] and a[d[1]] == b[d[0]])
+        return len(d) == 2 and d[1] == d[0] + 1 and a[d[0]] == b[d[1]] and a[d[1]] == b[d[0]]
     if len(a) > len(b):
         a, b = b, a
     if len(b) - len(a) != 1:
@@ -620,6 +632,8 @@ class Parser(object):
             w = t.w
             if j > i and toks[j - 1].boundary:
                 break
+            if j > i and j + 1 < n and (w, toks[j + 1].w) in self.phrases:
+                break  # "pandrah sau | one piece": the number stops where a product phrase starts
             if has_digit_terminal and j > i:
                 break  # "4k aath number", "700 nau": a finished price is not followed by more digits
             if t.num is not None:
@@ -627,7 +641,7 @@ class Parser(object):
                     break  # "2000 1500" two numbers
                 if last_kind == "mult" and total > 0 and t.num >= 100:
                     break  # "2 grand 1300", "ek hazaar 600": a finished price, then another number
-                if last_kind == "mult" and total > 0 and j + 1 < n and toks[j + 1].w in SIZE_CUES_AFTER:
+                if last_kind == "mult" and (total > 0 or (cur or 0) > 0) and j + 1 < n and toks[j + 1].w in SIZE_CUES_AFTER:
                     break  # "two thousand 32 waist": the 32 is a size
                 if t.num_kind in ("k", "range"):
                     total += t.num
@@ -791,6 +805,7 @@ class Parser(object):
                 fixed = self._fix_typos(words, R)
                 if fixed is not None:
                     R = self._parse(fixed, final)
+                    R.typo_fixed = True
             return R
         finally:
             self._final = False
@@ -809,6 +824,9 @@ class Parser(object):
                 for w in key:
                     if len(w) >= 5 and w.isalpha():
                         t.setdefault(w, "size")
+            for w in list(EN_UNITS) + ["running", "jogging"]:
+                if len(w) >= 5:
+                    t.setdefault(w, "number" if w in EN_UNITS else "category")
             self._typo_targets = t
         toks = tokenize(words) if words and not isinstance(words[0], Token) else list(words)
         filled = {m.slot for m in R.mentions}
@@ -816,19 +834,26 @@ class Parser(object):
         out = []
         for idx, tk in enumerate(toks):
             w = tk.w
-            if len(w) >= 4 and w.isalpha() and w not in self.known_words and tk.num is None:
-                hits = {c for c in self._typo_targets if abs(len(c) - len(w)) <= 1 and _one_edit(w, c)}
-                if len(hits) > 1:
-                    hits = {c for c in hits if c[0] == w[0]} or hits  # "shrt": shirt, not tshrt
+            if len(w) >= 4 and w.isalpha() and w not in self.known_words and tk.num is None \
+                    and w not in TYPO_STOP:
+                hits = {c for c in self._typo_targets if c[0] == w[0] and abs(len(c) - len(w)) <= 1 and _one_edit(w, c)}
                 nxt = toks[idx + 1].w if idx + 1 < len(toks) else None
                 slots = {self._typo_targets[c] for c in hits}
                 joins = len(hits) == 1 and (next(iter(hits)), nxt) in self.phrases  # "oive green"
-                if len(hits) == 1 and (joins or not (slots & filled - {"category"})):
+                if len(hits) == 1 and (joins or not (slots & filled)):
                     c = hits.pop()
                     tk = Token(c + (tk.raw[-1] if tk.boundary else ""))
                     changed = True
             out.append(tk)
         return out if changed else None
+
+    def parse_plain(self, words):
+        """The final reading without typo correction."""
+        self._final = True
+        try:
+            return self._parse(words, True)
+        finally:
+            self._final = False
 
     def _parse(self, words, final):
         toks = tokenize(words) if words and not isinstance(words[0], Token) else list(words)
@@ -965,6 +990,11 @@ class Parser(object):
             matched = False
             for L in range(min(self.max_len, n - i), 0, -1):
                 key = tuple(x.w for x in toks[i:i + L])
+                if key in (("small",), ("large",), ("big",)) and i + 1 < n and not toks[i].boundary and not (i > 0 and toks[i - 1].w in ("size", "in", "sz")) and \
+                        toks[i + 1].w in ("change", "changes", "thing", "things", "issue", "request", "doubt",
+                                          "question", "favour", "favor", "problem", "detail", "note",
+                                          "update", "edit", "tweak"):
+                    continue  # "small change, navy colour": not a size
                 if key in (("cap",), ("caps",)) and ((i > 0 and toks[i - 1].w in ("price", "budget", "a", "spending"))
                                                      or (i + 1 < n and (toks[i + 1].w in ("of", "is", "at") or toks[i + 1].num is not None))):
                     continue  # "price cap 3500", "with a cap of 7500": a budget, not the caps category
@@ -1135,6 +1165,13 @@ class Parser(object):
                 between = {x.w for x in toks[prev.end:m.start]}
                 hinted = bool(between & CORRECTION_HINTS) or (prev.start > 0 and toks[prev.start - 1].w == "not") or \
                     (prev.start > 1 and toks[prev.start - 2].w == "not" and toks[prev.start - 1].w in SIZE_CUES_BEFORE)
+                bare_size = m.slot == "size" and m.end - m.start == 1 and toks[m.start].w in BARE_SIZE_WORDS and \
+                    not (m.start > 0 and toks[m.start - 1].w in ("size", "in", "fit")) and \
+                    not (m.end < len(toks) and toks[m.end].w in ("size", "fit"))
+                if not mk and not hinted and bare_size:
+                    # "...size M, nice and small please": a bare size word is description, not a change
+                    R.ambiguous.setdefault(m.slot, set()).update({prev.value, m.value})
+                    continue
                 if not mk and not hinted and m.tier == "B" and m.slot != "max_price" and (prev.tier == "A" or weak):
                     # "...black running shoes, I run a coffee shop": a doubtful word with no correction
                     # marker never replaces a clearly said value; the slot only stops certifying
@@ -1399,6 +1436,11 @@ class Agent(object):
             return self.committed["product_id"] if self.committed else None
         R = self.parser.parse(self.words, final=True)
         final = self._final_filters(R)
+        if getattr(R, "typo_fixed", False):
+            R0 = self.parser.parse_plain(self.words)
+            final0 = self._final_filters(R0)
+            if (self.committed is not None and self._matches(self.committed, final0)) or (not self._local_hits(final) and self._local_hits(final0)):
+                R, final = R0, final0  # a typo guess never overrules a commit or empties the search
         if self.committed is not None and self._matches(self.committed, final):
             return self.committed["product_id"]
         prod = self._final_search(R, final)
@@ -1588,6 +1630,10 @@ class Agent(object):
                 return False  # "for the weekend, | nahi yaar, M": a clause just ended
             if cfg.get("zone_openers") and w in ZONE_OPENERS:
                 return False  # "though in | navy", "ideally | XS": more filters are on the way
+            if cfg.get("zone_value_late") and R.safe_at >= 0 and                     any(m.end == R.n_tokens and m.start > R.safe_at for m in R.mentions):
+                return False  # a value inside a late clause ("and also Pacevo | brand")
+            if cfg.get("zone_value") and any(m.end == R.n_tokens for m in R.mentions):
+                return False  # "and also Pacevo | brand": a value just arrived; let the clause finish
             if cfg.get("zone_grammar") and w in CONTINUES:
                 return False  # "for the | weekend", "if you | have it": the phrase is not finished
             if w and tok[0].num is None and w not in self.parser.known_words:
@@ -1662,6 +1708,17 @@ class Agent(object):
             return False
         return True
 
+    def _local_hits(self, f):
+        """Products in the offline attribute table that pass these filters (no ids, no search)."""
+        cat, col, size, brand, cap = (f.get("category"), f.get("colour"), f.get("size"), f.get("brand"), f.get("max_price"))
+        n = 0
+        for (pc, pcol, ps, pb, price) in self.items:
+            if (cat and pc != cat) or (col and pcol != col) or (brand and pb != brand) or \
+                    (size and ps and ps != size) or (cap is not None and price > cap):
+                continue
+            n += 1
+        return n
+
     def _final_search(self, R, f):
         text = " ".join(str(w) for w in self.words)
         filters = {k: v for k, v in f.items() if v is not None}
@@ -1669,11 +1726,12 @@ class Agent(object):
                 "" in self.parser.sizes_by_cat.get(filters["category"], set()):
             filters.pop("size")
         # a stated minimum ("above 3000") is a tie-break, so look past the cheapest few hits
-        hits = self._search(text, filters, 50 if getattr(R, "min_price", None) else 10)
-        if hits is None:
-            return None
-        if hits:
-            return self._pick(self._prefer(hits, R), filters)
+        if self._local_hits(filters):
+            hits = self._search(text, filters, 50 if getattr(R, "min_price", None) else 10)
+            if hits is None:
+                return None
+            if hits:
+                return self._pick(self._prefer(hits, R), filters)
         # relaxation ladder: drop the least certain slots first
         latest = R.latest()
         tier_b = [s for s, m in latest.items() if m.tier != "A" and s in filters]
@@ -1683,7 +1741,9 @@ class Agent(object):
             if s not in relaxed:
                 continue
             relaxed.pop(s)
-            hits = self._search(text, relaxed, 10)
+            if not self._local_hits(relaxed):
+                continue  # the offline table says this would be empty: skip the search
+            hits = self._search(text, relaxed, 50 if getattr(R, "min_price", None) else 10)
             if hits is None:
                 return None
             if hits:

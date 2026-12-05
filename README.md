@@ -8,7 +8,7 @@
 [![Cloud Run](https://img.shields.io/badge/Agent_API-Cloud_Run_Mumbai_(asia--south1)-4285F4?style=for-the-badge&logo=googlecloud&logoColor=white)](https://agentx-api-71548078115.asia-south1.run.app/health)
 [![Score](https://img.shields.io/badge/dev_score-43.9_(baseline_20.0)-f5b544?style=for-the-badge)](#results)
 [![Wrong commits](https://img.shields.io/badge/wrong_commits-0_of_300-19b98c?style=for-the-badge)](#results)
-[![Tests](https://img.shields.io/badge/tests-505_passing-19b98c?style=for-the-badge&logo=pytest&logoColor=white)](#testing-and-evaluation)
+[![Tests](https://img.shields.io/badge/tests-507_passing-19b98c?style=for-the-badge&logo=pytest&logoColor=white)](#testing-and-evaluation)
 [![License](https://img.shields.io/badge/license-MIT-93691f?style=for-the-badge)](LICENSE)
 
 [![Python](https://img.shields.io/badge/agent-Python_3.9+_standard_library-3776AB?style=for-the-badge&logo=python&logoColor=white)](agent.py)
@@ -99,7 +99,7 @@ flowchart LR
 | Earliness (share of the request still to come at the commit) | 6.6% | 0.0% |
 | Best possible earliness (oracle) | 16.3% | 16.3% |
 | Searches per request | 1.00 | 1.53 |
-| Agent time per word (evaluate.py) | 0.17 ms mean, 0.50 ms p95 | |
+| Agent time per word (evaluate.py) | 0.17 ms mean, 0.51 ms p95 | |
 
 Score ceiling if every request were committed at its oracle word with one search: 49.8.
 
@@ -120,17 +120,17 @@ Score ceiling if every request were committed at its oracle word with one search
 
 | Synthetic stress (tools/synth.py) | n | Score | Accuracy | Wrong commits | Eager policy wrong commits |
 |---|---|---|---|---|---|
-| phrasing from dev | 5,000 | 45.4 | 99.98% | 0 | 80 |
-| phrasing not in dev | 5,000 | 44.9 | 99.94% | 0 | 79 |
+| phrasing from dev | 5,000 | 45.4 | 100.00% | 0 | 80 |
+| phrasing not in dev | 5,000 | 44.9 | 100.00% | 0 | 79 |
 | adversarial wording (ranges, minimums, negation, new markers) | 5,000 | 46.0 | 100.00% | 0 | 236 |
-| structures dev never has (second correction, correction after a closing cue) | 1,000 | 35.3 | 99.10% | 89 | 223 |
+| structures dev never has (second correction, correction after a closing cue) | 1,000 | 35.1 | 98.80% | 89 | 223 |
 
 | Synonyms removed from the lexicon | Mean accuracy | Wrong commits (worst of 3 seeds) | Mean earliness |
 |---|---|---|---|
 | 0% | 100.0% | 0 | 6.6% |
-| 10% | 99.0% | 0 | 6.2% |
-| 25% | 98.6% | 0 | 5.3% |
-| 50% | 94.8% | 0 | 4.5% |
+| 10% | 99.9% | 0 | 6.2% |
+| 25% | 99.7% | 0 | 5.6% |
+| 50% | 97.8% | 0 | 4.6% |
 
 | Correction risk when one product is left (dev, tools/risk_table.py) | Commits | Later made wrong | Risk |
 |---|---|---|---|
@@ -197,10 +197,10 @@ xychart-beta
 
 | External suite | 5 Dec | **6 Dec (`best`)** | 6 Dec (`strict`) |
 |---|---|---|---|
-| held-out phrasings, 4,000 | 98.8%, 310 wrong-commit requests | **99.9%, 258** | 99.9%, 129 |
-| mixed, 2,450 | 98.2%, 155 | **99.7%, 121** | 99.7%, 88 |
+| held-out phrasings, 4,000 | 98.8%, 310 wrong-commit requests | **99.9%, 259** | 99.9%, 129 |
+| mixed, 2,450 | 98.2%, 155 | **99.7%, 120** | 99.8%, 87 |
 | dev-like with one new phrase, 1,650 | 100%, 0 | **100%, 0** | 100%, 0 |
-| 19 edge batteries, 1,900 | 89.5%, 80 | **100%, 0** | 100%, 0 |
+| 19 edge batteries, 1,900 (two seeds) | 89.5%, 80 | **100%, 0** | 100%, 0 |
 
 The remaining wrong commits are all corrections after the request sounded finished, or second corrections; dev has none. `AGENTX_POLICY=strict` halves them at 2.6 points of dev earliness.
 
@@ -270,7 +270,7 @@ mindmap
         15,000 stress requests
       tools/sweep_policy.py
       tools/risk_table.py
-      417 unittest cases
+      419 unittest cases
       tools/robust_eval.py
         2,000 new requests
     Backend
@@ -302,7 +302,7 @@ mindmap
 |---|---|---|
 | Python standard library | The whole scored agent: tokeniser, parser, certificate, policy, crash shield | [`agent.py`](agent.py) |
 | Organisers' starter kit | Catalogue (1,074 products, 18 brands, 16 categories, 16 colours), 300 dev requests, the scorer and `search.py`, unmodified and checksummed | [`kit/`](kit/) |
-| `unittest` | 417 agent tests that need nothing installed, so they run on the kit's own Python | [`tests/`](tests/) |
+| `unittest` | 419 agent tests that need nothing installed, so they run on the kit's own Python | [`tests/`](tests/) |
 | Synthetic request generator | Stress banks built like dev over the real catalogue: seen wording, unseen wording, adversarial traps, unseen structures | [`tools/synth.py`](tools/synth.py) |
 | Policy sweep and risk table | Measure which commit rules stay at zero wrong commits, and the correction risk constants the agent stores | [`tools/sweep_policy.py`](tools/sweep_policy.py), [`tools/risk_table.py`](tools/risk_table.py) |
 | FastAPI, Pydantic v2, uvicorn | Trace API for the demo, the voice WebSocket, status and results endpoints | [`backend/app/main.py`](backend/app/main.py), [`backend/app/agent_bridge.py`](backend/app/agent_bridge.py) |
@@ -324,7 +324,7 @@ mindmap
 |---|---|---|---|
 | Scored agent | `agent.py` | none | The only file the organisers' run needs |
 | Organisers' kit | `kit/` | none | Catalogue, dev set, scorer, search; unmodified, with `CHECKSUMS.txt` |
-| Agent tests | `tests/` | none | 417 tests, standard library only |
+| Agent tests | `tests/` | none | 419 tests, standard library only |
 | Independent evaluation | `eval/` | none | 1,000 robust requests and 1,000 late corrections, built by `tools/robust_eval.py` |
 | Evidence tools | `tools/` | none | Stress generator, policy sweep, risk table, results and README tables, trace export |
 | Outputs | `outputs/` | none | Official scorer output on dev, `results.json`, policy choice |
@@ -514,11 +514,11 @@ Screenshots were taken from the live deployment on 30 Nov 2026.
 
 ## Testing and evaluation
 
-505 automated tests, all passing: 417 agent, 60 backend, 23 web unit and 5 browser tests.
+507 automated tests, all passing: 419 agent, 60 backend, 23 web unit and 5 browser tests.
 
 ```bash
 cd kit && python evaluate.py --agent ../agent.py --log ../outputs/dev_results.jsonl   # official scorer
-python -m unittest discover -s tests                                                   # 417 agent tests
+python -m unittest discover -s tests                                                   # 419 agent tests
 python tools/make_results.py && python tools/readme_tables.py                         # every table above
 cd backend && python -m ruff check app tests scripts && python -m pytest -q --cov=app  # 60 tests
 cd web && npm run lint && npm run typecheck && npm test && npm run build                # 23 tests
@@ -529,7 +529,7 @@ On Windows run `evaluate.py` from inside `kit/` with a relative `--agent` path: 
 
 | Evidence | What it covers |
 |---|---|
-| 417 agent tests (`tests/`) | 71 budget phrasings, 32 sizes, 47 category and 22 colour phrasings, every brand in six forms, 34 correction requests checked twice (final value, and no commit at the marker), 12 late constraints, the interface and type contract, 10,000 random requests that must never crash, search accounting, no reading of test data, Python 3.9 syntax, standard library only, p95 latency under 2 ms per word, the dev set end to end, 1,200 fresh synthetic requests, the crash shield, 74 edge cases found by probing and by hunting wrong commits over 20,000 adversarial requests, and 53 regressions from the independent evaluations and the external stress suite |
+| 419 agent tests (`tests/`) | 71 budget phrasings, 32 sizes, 47 category and 22 colour phrasings, every brand in six forms, 34 correction requests checked twice (final value, and no commit at the marker), 12 late constraints, the interface and type contract, 10,000 random requests that must never crash, search accounting, no reading of test data, Python 3.9 syntax, standard library only, p95 latency under 2 ms per word, the dev set end to end, 1,200 fresh synthetic requests, the crash shield, 74 edge cases found by probing and by hunting wrong commits over 20,000 adversarial requests, and the regressions from the independent evaluations, the external stress suite and its 600-request retest |
 | Independent evaluation (`tools/robust_eval.py`) | 2,000 requests written after Round 1 with no shared phrasing; see [the section above](#independent-evaluation-2000-new-requests) |
 | 15,000 synthetic requests (`tools/synth.py`) | 5,000 in dev's phrasing; 5,000 in phrasing dev never uses (new openers and closers, synonyms outside the lexicon, typos such as "snekers", "2 grand", "INR 1500", "scratch that"); 5,000 adversarial traps (ranges, minimum prices, negated values, Devanagari digits, fillers, unseen markers such as "my mistake", "hold on", "galat", and late corrections). Zero wrong commits in all three |
 | 1,000 requests with structures dev never has | A second correction, or a correction after a closing cue. Dev has none of these (0 of 300) and no rule that commits before the end can be safe against them, so this bank is reported and not tuned for |
@@ -543,7 +543,7 @@ On Windows run `evaluate.py` from inside `kit/` with a relative `--agent` path: 
 
 | Module | Tests | Live in production | Evidence on unseen input |
 |---|---|---|---|
-| Scored agent, dev set | 🟢 417 tests, official scorer in CI | 🟢 Cloud Run | 🟢 0 wrong commits on 15,000 synthetic requests |
+| Scored agent, dev set | 🟢 419 tests, official scorer in CI | 🟢 Cloud Run | 🟢 0 wrong commits on 15,000 synthetic requests |
 | Scored agent, structures dev never has | 🟢 reported in CI tables | 🟢 | 🟡 89 wrong commits on 1,000 double or late corrections; 211 on the late-correction bank (53 with `strict`) |
 | Voice, ElevenLabs | 🟢 backend tests with fakes | 🟢 live probe passed | 🟡 synthesised speech only |
 | Voice, Gnani | 🟢 backend tests with fakes | 🟢 live probe passed | 🟡 synthesised speech only |
@@ -675,7 +675,7 @@ Counting consistent products is a scan of 1,074 attribute rows today. For a mill
 ```
 agent.py              the scored agent (one file, standard library only)
 kit/                  the organisers' starter kit, unmodified, with checksums
-tests/                417 agent tests
+tests/                419 agent tests
 eval/                 robust1000.jsonl and late_corrections.jsonl (independent evaluation, 2,000 requests)
 tools/                robust_eval.py, synth.py, risk_table.py, sweep_policy.py, safe_cues.py, make_results.py, readme_tables.py, export_traces.py
 outputs/              dev_results.jsonl and dev_summary.txt (official scorer), results.json, policy_choice.json

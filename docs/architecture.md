@@ -36,7 +36,7 @@ patching `open`). Every id comes from a counted search (tested).
 accuracy 100% (baseline 52.7%), zero wrong commits in 300 requests, 1.00 search per request
 (baseline 1.53), corrections 46.5 and late constraints 46.1. On 15,000 synthetic requests (dev
 wording, unseen wording, and adversarial traps: ranges, minimum prices, negations, Devanagari digits,
-unseen correction words) zero wrong commits and 99.9% accuracy. Deleting half the synonyms lowers
+unseen correction words) zero wrong commits and 100% accuracy. Deleting half the synonyms lowers
 accuracy to about 98% and keeps wrong commits at zero. Zero wrong commits is a hard rule: a sweep of
 40 rules that commit earlier found none that gains without a wrong commit somewhere.
 
@@ -46,5 +46,5 @@ contain any internal error, keep the last commit and fall back to one search.
 **Around the agent.** FastAPI backend: `/api/trace` replays the agent word by word for the demo;
 `/ws/voice` relays 16 kHz audio to ElevenLabs Scribe v2 Realtime or Gnani Vachana, normalises
 Devanagari and misheard brand names, and releases a word to the agent only once it is stable.
-Next.js demo: live replay, typing and voice, benchmark and pipeline pages. Tests: 417 agent, 60
+Next.js demo: live replay, typing and voice, benchmark and pipeline pages. Tests: 419 agent, 60
 backend, 23 frontend, 5 browser end to end; CI on Python 3.9 and 3.12.

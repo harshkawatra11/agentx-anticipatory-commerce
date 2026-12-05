@@ -126,8 +126,8 @@ fixed, pinned by a test in `tests/test_robust_eval.py`, and the whole suite reru
 
 | External suite | 5 Dec code: accuracy, wrong-commit requests, score | 6 Dec `best` | 6 Dec `strict` |
 |---|---|---|---|
-| held, 4,000 | 98.8%, 310, 34.6 (30 Nov code: 91.8%, 310, 31.4) | **99.9%, 258, 36.4** | 99.9%, 129, 38.0 |
-| bank2, 2,450 | 98.2%, 155, 35.6 | **99.7%, 121, 37.6** | 99.7%, 88, 37.5 |
+| held, 4,000 | 98.8%, 310, 34.6 (30 Nov code: 91.8%, 310, 31.4) | **99.9%, 259, 36.4** | 99.9%, 129, 38.0 |
+| bank2, 2,450 | 98.2%, 155, 35.6 | **99.7%, 120, 37.6** | 99.8%, 87, 37.6 |
 | abl2, 1,650 (dev-like) | 100%, 0, 43.5 | **100%, 0, 43.5** | 100%, 0, 41.1 |
 | edge batteries, 1,900 | 89.5%, 80, 32.9 | **100%, 0, 41.0** | 100%, 0, 40.6 |
 
@@ -136,7 +136,7 @@ fixed, pinned by a test in `tests/test_robust_eval.py`, and the whole suite reru
 | dev (organisers' scorer) | 43.9, 0 wrong | 41.3, 0 wrong |
 | robust 1,000 | 42.3, 100%, 11 wrong (all traps) | 41.4, 100%, 0 wrong |
 | late corrections 1,000 | 20.7, 211 wrong | 35.3, 53 wrong |
-| synthetic seen / unseen / adversarial, 5,000 each | 45.4 / 44.9 / 46.0, 0 wrong | |
+| synthetic seen / unseen / adversarial, 5,000 each | 45.4 / 44.9 / 46.0, 100% accuracy, 0 wrong | |
 | synthetic structures dev never has, 1,000 | 35.3, 89 wrong (164 on 5 Dec) | |
 
 **Which rule is submitted.** Both make no wrong commit on dev, on the dev-like `abl2`, on the edge
@@ -144,3 +144,27 @@ batteries or on the three synthetic banks. They differ only on structures dev ha
 correction after the request sounded finished, or a second correction. `strict` removes about half
 of that risk and costs 2.6 points of dev earliness. The hidden set is described as the same kinds of
 requests as dev, so `best` stays the default and `strict` is one environment variable away.
+
+## 5 Dec 2026 (evening): the 600-request retest
+
+A retest of commit 14a40a8 on 600 requests, 220 of them in phrasing never shared, reported that the
+fixes had targeted phrases more than patterns (unseen phrasing 97.3% to 96.4%), and that the new
+typo correction rewrote ordinary words. Each finding was fixed by kind of mistake:
+
+| Finding | Fix (by kind) |
+|---|---|
+| Typo correction turned "pure" into "purse", "catch" and "match" into "watch", "dresser" into "dresses", and once overruled a correct commit | a correction is only an insertion, deletion or adjacent swap with the same first letter, never a substitution; ordinary English words one keystroke from a product word are never touched; it never fills a slot already stated; if the corrected reading finds nothing, or the commit fits the uncorrected reading, the uncorrected reading wins |
+| "small change, navy colour" overwrote the stated size | a bare size word ("small", "large") never replaces a stated size without a correction word first, and "small" before change, thing, issue or question is not a size |
+| "running kicks", "shoes to run in" read as sneakers | a running word next to a shoe word is running shoes |
+| "UK eigt", "runnig" missed | number words and "running" are typo targets |
+| 44 extra searches, mostly after an empty search | the offline attribute table decides which filter to relax before any search, so an empty search is never run |
+| Wrong commits on a value inside a late clause ("and also Pacevo [COMMIT] brand") | measured, not adopted: waiting one word after any value costs 0.87 on dev; after a value inside a late clause only, 0.46 on dev and 0.06 on the dev-like set, for held-out wrong-commit requests 258 to 225. Both are policy options (`zone_value`, `zone_value_late`) |
+
+Two bugs that predate this round turned up in the full rerun and were fixed: "seventy five hundred
+7 UK" was read as a 7,507 budget, and "pandrah sau one piece" took "one" into the price. With them,
+the three synthetic banks (15,000 requests) reach 100% accuracy with no wrong commit for the first time.
+A first version of the size rule also skipped "small budget 5000" and "size medium correction"; both
+were caught by the synthetic and robust banks before release and are pinned by tests.
+
+Final run of the external suite (second fresh battery seed included): held-out 99.9% with 259
+wrong-commit requests, bank2 99.7% with 120, abl2 and both battery seeds 100% with none.
