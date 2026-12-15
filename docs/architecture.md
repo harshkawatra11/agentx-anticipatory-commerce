@@ -7,7 +7,7 @@ commits only when the catalogue itself rules out every other product. Anything t
 settled counts as any value; the agent commits when one product fits every way the request could
 still finish and the request is past the point where shoppers correct themselves.
 
-**Per word (`observe`), 0.17 ms on average.**
+**Per word (`observe`), 0.18 ms on average.**
 
 1. *Tokenise* with punctuation kept as phrase boundaries; ₹, rs, 2k, 0.8k, 7,500 and 1,500/- become numbers.
 2. *Parse the whole request again*: longest-match lexicon (catalogue values, synonyms, Hindi colours and
@@ -46,5 +46,5 @@ contain any internal error, keep the last commit and fall back to one search.
 **Around the agent.** FastAPI backend: `/api/trace` replays the agent word by word for the demo;
 `/ws/voice` relays 16 kHz audio to ElevenLabs Scribe v2 Realtime or Gnani Vachana, normalises
 Devanagari and misheard brand names, and releases a word to the agent only once it is stable.
-Next.js demo: live replay, typing and voice, benchmark and pipeline pages. Tests: 419 agent, 60
-backend, 23 frontend, 5 browser end to end; CI on Python 3.9 and 3.12.
+Next.js demo: live replay, typing and voice, benchmark and pipeline pages. Tests: 420 agent, 61
+backend, 24 frontend, 6 browser end to end; CI on Python 3.9 and 3.12.

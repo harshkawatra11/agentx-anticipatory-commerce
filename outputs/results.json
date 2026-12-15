@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-05 18:57",
+ "generated_at": "2026-12-14 23:36",
  "dev": {
   "best": {
    "summary": {
@@ -3655,17 +3655,17 @@
   ]
  },
  "notes": {
-  "runtime_s": 154.6
+  "runtime_s": 272.7
  },
  "latency_ms_per_word_in_process": {
-  "mean": 0.1779,
-  "p95": 0.5163,
-  "max": 5.9585,
+  "mean": 0.2862,
+  "p95": 0.77,
+  "max": 2.1721,
   "words": 3987
  },
  "latency_ms_per_word": {
-  "mean": 0.18,
-  "p95": 0.51,
+  "mean": 0.3,
+  "p95": 0.78,
   "source": "kit/evaluate.py on dev.jsonl (outputs/dev_summary.txt)"
  },
  "stress": {
@@ -4139,83 +4139,83 @@
   {
    "share_removed": 0.1,
    "seed": 1,
-   "removed": 30,
-   "score": 43.6882,
+   "removed": 32,
+   "score": 43.747,
    "accuracy": 1.0,
    "wrong_commits": 0,
-   "early_share": 0.0615
+   "early_share": 0.0624
   },
   {
    "share_removed": 0.1,
    "seed": 2,
-   "removed": 30,
-   "score": 43.4485,
-   "accuracy": 0.9967,
+   "removed": 32,
+   "score": 43.7308,
+   "accuracy": 1.0,
    "wrong_commits": 0,
-   "early_share": 0.0597
+   "early_share": 0.0622
   },
   {
    "share_removed": 0.1,
    "seed": 3,
-   "removed": 30,
-   "score": 43.8694,
+   "removed": 32,
+   "score": 43.9294,
    "accuracy": 1.0,
    "wrong_commits": 0,
-   "early_share": 0.0645
+   "early_share": 0.0655
   },
   {
    "share_removed": 0.25,
    "seed": 1,
-   "removed": 77,
-   "score": 43.54,
-   "accuracy": 1.0,
-   "wrong_commits": 0,
-   "early_share": 0.059
-  },
-  {
-   "share_removed": 0.25,
-   "seed": 2,
-   "removed": 77,
-   "score": 42.7396,
-   "accuracy": 0.9933,
-   "wrong_commits": 0,
-   "early_share": 0.0501
-  },
-  {
-   "share_removed": 0.25,
-   "seed": 3,
-   "removed": 77,
-   "score": 43.3216,
-   "accuracy": 0.9967,
-   "wrong_commits": 0,
-   "early_share": 0.0576
-  },
-  {
-   "share_removed": 0.5,
-   "seed": 1,
-   "removed": 154,
-   "score": 42.3664,
-   "accuracy": 0.99,
-   "wrong_commits": 0,
-   "early_share": 0.0463
-  },
-  {
-   "share_removed": 0.5,
-   "seed": 2,
-   "removed": 154,
-   "score": 41.2349,
+   "removed": 80,
+   "score": 42.0277,
    "accuracy": 0.9667,
    "wrong_commits": 0,
-   "early_share": 0.043
+   "early_share": 0.0567
+  },
+  {
+   "share_removed": 0.25,
+   "seed": 2,
+   "removed": 80,
+   "score": 40.5948,
+   "accuracy": 0.9467,
+   "wrong_commits": 0,
+   "early_share": 0.0462
+  },
+  {
+   "share_removed": 0.25,
+   "seed": 3,
+   "removed": 80,
+   "score": 41.8159,
+   "accuracy": 0.9633,
+   "wrong_commits": 0,
+   "early_share": 0.0554
+  },
+  {
+   "share_removed": 0.5,
+   "seed": 1,
+   "removed": 160,
+   "score": 39.4395,
+   "accuracy": 0.9233,
+   "wrong_commits": 0,
+   "early_share": 0.0428
+  },
+  {
+   "share_removed": 0.5,
+   "seed": 2,
+   "removed": 160,
+   "score": 40.1085,
+   "accuracy": 0.9367,
+   "wrong_commits": 0,
+   "early_share": 0.045
   },
   {
    "share_removed": 0.5,
    "seed": 3,
-   "removed": 154,
-   "score": 41.9054,
-   "accuracy": 0.9767,
+   "removed": 160,
+   "score": 42.5157,
+   "accuracy": 0.99,
    "wrong_commits": 0,
-   "early_share": 0.0476
+   "early_share": 0.0488
   }
  ]
 }

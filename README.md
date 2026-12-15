@@ -2,13 +2,13 @@
 
 # Anticipatory Shopping Agent
 
-*Read the request one word at a time, find the product before the shopper finishes, and never show a wrong one.*
+*Read the request one word at a time, find the product before the shopper finishes, and show it once the catalogue leaves only one.*
 
 [![Live demo](https://img.shields.io/badge/Live_demo-agentx--anticipatory--commerce.vercel.app-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://agentx-anticipatory-commerce.vercel.app)
 [![Cloud Run](https://img.shields.io/badge/Agent_API-Cloud_Run_Mumbai_(asia--south1)-4285F4?style=for-the-badge&logo=googlecloud&logoColor=white)](https://agentx-api-71548078115.asia-south1.run.app/health)
 [![Score](https://img.shields.io/badge/dev_score-43.9_(baseline_20.0)-f5b544?style=for-the-badge)](#results)
 [![Wrong commits](https://img.shields.io/badge/wrong_commits-0_of_300-19b98c?style=for-the-badge)](#results)
-[![Tests](https://img.shields.io/badge/tests-507_passing-19b98c?style=for-the-badge&logo=pytest&logoColor=white)](#testing-and-evaluation)
+[![Tests](https://img.shields.io/badge/tests-511_passing-19b98c?style=for-the-badge&logo=pytest&logoColor=white)](#testing-and-evaluation)
 [![License](https://img.shields.io/badge/license-MIT-93691f?style=for-the-badge)](LICENSE)
 
 [![Python](https://img.shields.io/badge/agent-Python_3.9+_standard_library-3776AB?style=for-the-badge&logo=python&logoColor=white)](agent.py)
@@ -129,7 +129,7 @@ The organisers' formula makes this a question of trust, not of guessing well:
 | Final answer right | `0.4 + 0.6 × earliness` (earliness is the share of the request still to come at the commit) |
 | Every wrong commit along the way | `−1.0` |
 
-The earliest possible commit earns at most 0.6 extra, and one wrong commit costs 1.0. Committing early with a chance `p` of being right pays only when `(1 − p) < 0.6e / (1 + 0.6e)`. With a typical earliness `e` of 0.2 that means a risk below about 11%. **A guess that is right nine times in ten still loses points.** The skill being scored is knowing when an early answer can be trusted.
+The earliest possible commit earns at most 0.6 extra, and one wrong commit costs 1.0. Committing early with a chance `p` of being right pays only when `(1 − p) < 0.6e / (1 + 0.6e)`. With a typical earliness `e` of 0.2 that means a risk below about 10.7%. At an earliness of 0.15 an early commit pays only below 8.3% risk, so **a guess that is right nine times in ten loses points there.** The skill being scored is knowing when an early answer can be trusted.
 
 ## The loop
 
@@ -166,6 +166,8 @@ flowchart LR
 | Searches per request | 1.00 | 1.53 |
 | Agent time per word (evaluate.py) | 0.18 ms mean, 0.51 ms p95 | |
 
+The latency row was measured on mains power. On battery the same code reads 0.30 to 0.40 ms mean and 0.78 to 0.88 ms p95 on the same laptop, so `outputs/results.json` and the Benchmark page, which were regenerated on battery, show the higher figure. Both are under 1 ms per word.
+
 Score ceiling if every request were committed at its oracle word with one search: 49.8.
 
 | By tag | n | Accuracy | Wrong commits | Earliness | Score | Baseline score |
@@ -193,9 +195,9 @@ Score ceiling if every request were committed at its oracle word with one search
 | Synonyms removed from the lexicon | Mean accuracy | Wrong commits (worst of 3 seeds) | Mean earliness |
 |---|---|---|---|
 | 0% | 100.0% | 0 | 6.6% |
-| 10% | 99.9% | 0 | 6.2% |
-| 25% | 99.7% | 0 | 5.6% |
-| 50% | 97.8% | 0 | 4.6% |
+| 10% | 100.0% | 0 | 6.3% |
+| 25% | 95.9% | 0 | 5.3% |
+| 50% | 95.0% | 0 | 4.6% |
 
 | Correction risk when one product is left (dev, tools/risk_table.py) | Commits | Later made wrong | Risk |
 |---|---|---|---|
@@ -269,6 +271,19 @@ xychart-beta
 
 The remaining wrong commits are all corrections after the request sounded finished, or second corrections; dev has none. `AGENTX_POLICY=strict` halves them at 2.6 points of dev earliness.
 
+### Finals blind bank (600 requests)
+
+On 14 Dec 2026 a further bank of 600 requests was written by `tools/finals_eval.py` (seed 20261216, file `eval/finals_blind.jsonl`), independent of the earlier generators. The first run was made before any fix; the fixes were then made after reading its misses, so only the first run is a result on unseen requests. The baseline scores 22.2 at 56.3% accuracy.
+
+| Finals blind, 600 | Score | Accuracy | Wrong commits |
+|---|---:|---:|---:|
+| First run, `best` | 37.1 | 97.5% | 16 |
+| First run, `strict` | 37.7 | 97.5% | 12 |
+| After the fixes, `best` | 38.0 | 99.7% | 16 |
+| After the fixes, `strict` | 38.5 | 99.7% | 12 |
+
+All wrong commits are in the 60 trap requests (a correction after a closing phrase, two corrections, or a correction after a late constraint). Tables by tag are in [`docs/robust-eval.md`](docs/robust-eval.md).
+
 ## Architecture
 
 ```mermaid
@@ -306,9 +321,9 @@ Principles that hold across every part:
 
 - **The scored agent is the same file everywhere.** The backend imports `agent.py` as it is; the demo, the voice path and the official scorer all run identical code.
 - **The catalogue decides, never a model.** No language model sits in the scored path. A commit happens only when counting the catalogue leaves one product.
-- **Unknown means open, not wrong.** A word the agent does not understand leaves its slot open, which can delay a commit and cannot point it at a wrong product.
+- **Unknown means open.** A word the agent does not understand leaves its slot open, which can delay a commit. It is no guarantee: a correction the agent did not see coming can still make an early commit wrong (see [Known limitations](#known-limitations)).
 - **Every product id comes from a counted search.** The offline table the agent counts with holds attributes and prices, never ids.
-- **The demo never goes blank.** When the Cloud Run instance is asleep, replays come from stored traces exported by the same agent.
+- **The demo never goes blank.** When the Cloud Run instance is asleep, replays come from stored traces exported by the same agent. The Strict toggle is the exception: it has no stored traces and runs live only.
 
 ## A map of the stack
 
@@ -335,7 +350,7 @@ mindmap
         15,000 stress requests
       tools/sweep_policy.py
       tools/risk_table.py
-      419 unittest cases
+      420 unittest cases
       tools/robust_eval.py
         2,000 new requests
     Backend
@@ -367,7 +382,7 @@ mindmap
 |---|---|---|
 | Python standard library | The whole scored agent: tokeniser, parser, certificate, policy, crash shield | [`agent.py`](agent.py) |
 | Organisers' starter kit | Catalogue (1,074 products, 18 brands, 16 categories, 16 colours), 300 dev requests, the scorer and `search.py`, unmodified and checksummed | [`kit/`](kit/) |
-| `unittest` | 419 agent tests that need nothing installed, so they run on the kit's own Python | [`tests/`](tests/) |
+| `unittest` | 420 agent tests that need nothing installed, so they run on the kit's own Python | [`tests/`](tests/) |
 | Synthetic request generator | Stress banks built like dev over the real catalogue: seen wording, unseen wording, adversarial traps, unseen structures | [`tools/synth.py`](tools/synth.py) |
 | Policy sweep and risk table | Measure which commit rules stay at zero wrong commits, and the correction risk constants the agent stores | [`tools/sweep_policy.py`](tools/sweep_policy.py), [`tools/risk_table.py`](tools/risk_table.py) |
 | FastAPI, Pydantic v2, uvicorn | Trace API for the demo, the voice WebSocket, status and results endpoints | [`backend/app/main.py`](backend/app/main.py), [`backend/app/agent_bridge.py`](backend/app/agent_bridge.py) |
@@ -378,7 +393,7 @@ mindmap
 | Next.js 16, React 19, TypeScript 5 | Three pages: Live agent, Benchmark, How it works | [`web/src/app/`](web/src/app/) |
 | Tailwind CSS 4, framer-motion, lucide-react | Dark and light theme, word tape motion, icons | [`web/src/app/globals.css`](web/src/app/globals.css), [`web/src/components/`](web/src/components/) |
 | recharts | Catalogue narrowing chart, earliness histogram, vocabulary ablation chart | [`web/src/components/live/CandidateChart.tsx`](web/src/components/live/CandidateChart.tsx), [`web/src/components/bench/Benchmark.tsx`](web/src/components/bench/Benchmark.tsx) |
-| Vitest, Testing Library, Playwright | 23 unit tests and 5 browser tests | [`web/src/**/*.test.ts*`](web/src/), [`web/e2e/app.spec.ts`](web/e2e/app.spec.ts) |
+| Vitest, Testing Library, Playwright | 24 unit tests and 6 browser tests | [`web/src/**/*.test.ts*`](web/src/), [`web/e2e/app.spec.ts`](web/e2e/app.spec.ts) |
 | Google Cloud Run, Cloud Build, Artifact Registry, Secret Manager | The agent and voice API in Mumbai, scale to zero, keys never in the image | [`deploy/cloudrun.sh`](deploy/cloudrun.sh), [`deploy/cloudbuild.yaml`](deploy/cloudbuild.yaml), [`backend/Dockerfile`](backend/Dockerfile) |
 | Vercel | The web demo, deployed from `web/` | [`web/`](web/) |
 | GitHub Actions | Agent tests and the official scorer on Python 3.9 and 3.12, backend lint and tests, web lint, typecheck, tests and build | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) |
@@ -389,12 +404,12 @@ mindmap
 |---|---|---|---|
 | Scored agent | `agent.py` | none | The only file the organisers' run needs |
 | Organisers' kit | `kit/` | none | Catalogue, dev set, scorer, search; unmodified, with `CHECKSUMS.txt` |
-| Agent tests | `tests/` | none | 419 tests, standard library only |
-| Independent evaluation | `eval/` | none | 1,000 robust requests and 1,000 late corrections, built by `tools/robust_eval.py` |
+| Agent tests | `tests/` | none | 420 tests, standard library only |
+| Independent evaluation | `eval/` | none | 1,000 robust requests and 1,000 late corrections, built by `tools/robust_eval.py`; 600 finals blind requests, built by `tools/finals_eval.py` |
 | Evidence tools | `tools/` | none | Stress generator, policy sweep, risk table, results and README tables, trace export |
 | Outputs | `outputs/` | none | Official scorer output on dev, `results.json`, policy choice |
-| Backend | `backend/` | 8080 | FastAPI: trace API, voice WebSocket, provider clients; 60 tests |
-| Web demo | `web/` | 3000 | Next.js: Live agent, Benchmark, How it works; 23 unit and 5 browser tests |
+| Backend | `backend/` | 8080 | FastAPI: trace API, voice WebSocket, provider clients; 61 tests |
+| Web demo | `web/` | 3000 | Next.js: Live agent, Benchmark, How it works; 24 unit and 6 browser tests |
 | Docs | `docs/` | none | Abstract PDF, architecture note, voice, cost and scale, live voice probe, build log, screenshots |
 | Deploy | `deploy/`, `docker-compose.yml` | none | Cloud Run script and Cloud Build config; one-command local run |
 
@@ -558,7 +573,7 @@ Provider contracts, probe transcripts and sources are in [`docs/voice.md`](docs/
 
 | Page | Route | What it shows |
 |---|---|---|
-| Live agent | `/` | Replay any of the 300 dev requests word by word (filter by tag), type a request, or speak one. Words are coloured by the filter they fill; the filter panel shows each slot as not said, forming, settled, unsure or corrected; a chart shows the consistent products falling with the confidence line; the commit card shows the product, the word it was shown at and the final check. Policy toggle: Submitted, Zero-risk, Eager. Search limit slider. |
+| Live agent | `/` | Replay any of the 300 dev requests word by word (filter by tag), type a request, or speak one. Words are coloured by the filter they fill; the filter panel shows each slot as not said, forming, settled, unsure or corrected; a chart shows the consistent products falling with the confidence line; the commit card shows the product, the word it was shown at and the final check. Policy toggle: Submitted, Zero-risk, Eager, Strict (late corrections). Strict commits one word after the cue, to leave room for a late correction, and runs live only (no stored traces). Search limit slider. |
 | Benchmark | `/benchmark` | Every table in this README, read from `outputs/results.json`, plus the earliness histogram against the oracle and the vocabulary ablation chart |
 | How it works | `/how-it-works` | The pipeline and the decision arithmetic |
 
@@ -580,28 +595,28 @@ Screenshots were taken from the live deployment on 30 Nov 2026.
 
 ## Testing and evaluation
 
-507 automated tests, all passing: 419 agent, 60 backend, 23 web unit and 5 browser tests.
+511 automated tests, all passing: 420 agent, 61 backend, 24 web unit and 6 browser tests.
 
 ```bash
 cd kit && python evaluate.py --agent ../agent.py --log ../outputs/dev_results.jsonl   # official scorer
-python -m unittest discover -s tests                                                   # 419 agent tests
+python -m unittest discover -s tests                                                   # 420 agent tests
 python tools/make_results.py && python tools/readme_tables.py                         # every table above
-cd backend && python -m ruff check app tests scripts && python -m pytest -q --cov=app  # 60 tests
-cd web && npm run lint && npm run typecheck && npm test && npm run build                # 23 tests
-cd web && npx playwright test                                                          # 5 browser tests
+cd backend && python -m ruff check app tests scripts && python -m pytest -q --cov=app  # 61 tests
+cd web && npm run lint && npm run typecheck && npm test && npm run build                # 24 tests
+cd web && npx playwright test                                                          # 6 browser tests
 ```
 
 On Windows run `evaluate.py` from inside `kit/` with a relative `--agent` path: the kit splits that argument on `:`, so a `C:/...` path breaks it.
 
 | Evidence | What it covers |
 |---|---|
-| 419 agent tests (`tests/`) | 71 budget phrasings, 32 sizes, 47 category and 22 colour phrasings, every brand in six forms, 34 correction requests checked twice (final value, and no commit at the marker), 12 late constraints, the interface and type contract, 10,000 random requests that must never crash, search accounting, no reading of test data, Python 3.9 syntax, standard library only, p95 latency under 2 ms per word, the dev set end to end, 1,200 fresh synthetic requests, the crash shield, 74 edge cases found by probing and by hunting wrong commits over 20,000 adversarial requests, and the regressions from the independent evaluations, the external stress suite and its 600-request retest |
+| 420 agent tests (`tests/`) | 71 budget phrasings, 32 sizes, 47 category and 22 colour phrasings, every brand in six forms, 34 correction requests checked twice (final value, and no commit at the marker), 12 late constraints, the interface and type contract, 10,000 random requests that must never crash, search accounting, no reading of test data, Python 3.9 syntax, standard library only, p95 latency under 2 ms per word, the dev set end to end, 1,200 fresh synthetic requests, the crash shield, 74 edge cases found by probing and by hunting wrong commits over 20,000 adversarial requests, and the regressions from the independent evaluations, the external stress suite and its 600-request retest |
 | Independent evaluation (`tools/robust_eval.py`) | 2,000 requests written after Round 1 with no shared phrasing; see [the section above](#independent-evaluation-2000-new-requests) |
 | 15,000 synthetic requests (`tools/synth.py`) | 5,000 in dev's phrasing; 5,000 in phrasing dev never uses (new openers and closers, synonyms outside the lexicon, typos such as "snekers", "2 grand", "INR 1500", "scratch that"); 5,000 adversarial traps (ranges, minimum prices, negated values, Devanagari digits, fillers, unseen markers such as "my mistake", "hold on", "galat", and late corrections). Zero wrong commits in all three |
 | 1,000 requests with structures dev never has | A second correction, or a correction after a closing cue. Dev has none of these (0 of 300) and no rule that commits before the end can be safe against them, so this bank is reported and not tuned for |
 | Vocabulary ablation | With up to half the synonyms deleted, accuracy and earliness fall and wrong commits stay at zero |
 | Live voice probe | Two spoken requests through both recognisers into the agent; see [Voice](#voice-deep-dive) |
-| Latency | 0.17 ms mean and 0.50 ms p95 per word inside `evaluate.py` |
+| Latency | 0.18 ms mean and 0.51 ms p95 per word inside `evaluate.py` |
 
 ## System health heatmap
 
@@ -609,11 +624,11 @@ On Windows run `evaluate.py` from inside `kit/` with a relative `--agent` path: 
 
 | Module | Tests | Live in production | Evidence on unseen input |
 |---|---|---|---|
-| Scored agent, dev set | 🟢 419 tests, official scorer in CI | 🟢 Cloud Run | 🟢 0 wrong commits on 15,000 synthetic requests |
+| Scored agent, dev set | 🟢 420 tests, official scorer in CI | 🟢 Cloud Run | 🟢 0 wrong commits on 15,000 synthetic requests |
 | Scored agent, structures dev never has | 🟢 reported in CI tables | 🟢 | 🟡 89 wrong commits on 1,000 double or late corrections; 211 on the late-correction bank (53 with `strict`) |
 | Voice, ElevenLabs | 🟢 backend tests with fakes | 🟢 live probe passed | 🟡 synthesised speech only |
 | Voice, Gnani | 🟢 backend tests with fakes | 🟢 live probe passed | 🟡 synthesised speech only |
-| Web demo | 🟢 23 unit, 5 browser tests | 🟢 Vercel | 🟢 falls back to stored traces when the API sleeps |
+| Web demo | 🟢 24 unit, 6 browser tests | 🟢 Vercel | 🟢 falls back to stored traces when the API sleeps |
 | Deploy | 🟡 manual script for the backend | 🟢 | n/a |
 
 ## Deployed environments
@@ -696,7 +711,7 @@ The submitted video follows these steps on the live site.
 
 | Quantity | Value |
 |---|---|
-| Agent time per word | 0.17 ms mean, 0.50 ms p95 |
+| Agent time per word | 0.18 ms mean, 0.51 ms p95 |
 | Model or network calls in the scored path | none |
 | Store searches per request | 1.00, against the baseline's 1.53 |
 | Text requests on Cloud Run's published prices | under ₹60 per million |
@@ -741,12 +756,12 @@ Counting consistent products is a scan of 1,074 attribute rows today. For a mill
 ```
 agent.py              the scored agent (one file, standard library only)
 kit/                  the organisers' starter kit, unmodified, with checksums
-tests/                419 agent tests
-eval/                 robust1000.jsonl and late_corrections.jsonl (independent evaluation, 2,000 requests)
-tools/                robust_eval.py, synth.py, risk_table.py, sweep_policy.py, safe_cues.py, make_results.py, readme_tables.py, export_traces.py
+tests/                420 agent tests
+eval/                 robust1000.jsonl and late_corrections.jsonl (independent evaluation, 2,000 requests), finals_blind.jsonl (600)
+tools/                robust_eval.py, finals_eval.py, tag_table.py, synth.py, risk_table.py, sweep_policy.py, safe_cues.py, make_results.py, readme_tables.py, export_traces.py
 outputs/              dev_results.jsonl and dev_summary.txt (official scorer), results.json, policy_choice.json
-backend/              FastAPI: /api/trace, /ws/voice, provider clients, normaliser, stabiliser; 60 tests
-web/                  Next.js demo: live agent, benchmark, how it works; 23 unit and 5 browser tests
+backend/              FastAPI: /api/trace, /ws/voice, provider clients, normaliser, stabiliser; 61 tests
+web/                  Next.js demo: live agent, benchmark, how it works; 24 unit and 6 browser tests
 deploy/               Cloud Run script and Cloud Build config
 docs/                 robust-eval.md, abstract, architecture note, voice, cost and scale, live voice probe, build log, screenshots
 ```

@@ -57,6 +57,15 @@ def test_trace_unknown_policy_falls_back_to_best():
     assert t["policy"] == "best"
 
 
+def test_trace_strict_policy():
+    text = "black Pacevo running shoes size 9 under 4000 please. actually size 10"
+    t = client.post("/api/trace", json={"text": text, "policy": "strict"}).json()
+    assert t["policy"] == "strict"
+    assert len(t["steps"]) == len(text.split())
+    assert t["final"]["size"] == "10"
+    assert t["committed"] is None or t["committed"]["product"]["size"] == "10"
+
+
 def test_status_lists_best_policy_first():
     assert client.get("/api/status").json()["policies"][0] == "best"
 

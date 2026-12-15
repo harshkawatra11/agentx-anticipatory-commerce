@@ -6,8 +6,8 @@ are still open, and which could still change, and counts how many catalogue prod
 consistent with every way the sentence could still finish. It commits only when that count is
 exactly one, no correction is open, and the learned risk that a correction is still coming is
 lower than what an early commit would earn. Any slot the agent does not understand is treated as
-"could be anything", so a word missing from its vocabulary delays a commit and never causes a
-wrong one.
+"could be anything", so a word missing from its vocabulary delays a commit. A late correction
+can still make an early commit wrong.
 
 Rules of the kit that this file follows:
   * Python 3.9+, standard library only.
@@ -21,6 +21,7 @@ import csv
 import difflib
 import os
 import re
+import unicodedata
 from pathlib import Path
 
 __all__ = ["Agent", "Parser", "Reading", "load_catalogue_rows", "DEFAULT_PARAMS"]
@@ -104,7 +105,7 @@ CATEGORY_SYNONYMS = {
                       "running trainer", "run shoes", "jogging sneakers", "sports shoes",
                       "sport shoes", "training shoes", "marathon shoes"],
     "sneakers": ["sneakers", "sneaker", "casual shoes", "casual shoe", "casual sneakers",
-                 "casual sneaker", "kicks", "everyday shoes", "lifestyle shoes", "canvas shoes"],
+                 "casual sneaker", "kicks", "everyday shoes", "lifestyle shoes", "canvas shoes", "plimsolls", "plimsoll"],
     "sandals": ["slider", "slides sandals", "floater sandals", "sandals", "sandal", "slides", "slide", "floaters", "floater", "flip flops",
                 "flip flop", "flip-flops", "flip-flop", "flipflops", "slippers", "slipper", "sliders",
                 "chappals", "chappal", "chappal", "slip ons", "slip-ons"],
@@ -114,18 +115,20 @@ CATEGORY_SYNONYMS = {
                "button down", "button-down shirt"],
     "jeans": ["jeans pant", "jeans pants", "jeans", "jean", "denims", "denim", "pair of jeans", "pair of denims", "denim jeans",
               "denim pants"],
-    "dresses": ["dresses", "dress", "frock", "frocks", "gown", "gowns", "one piece", "one-piece"],
+    "dresses": ["dresses", "dress", "frock", "frocks", "gown", "gowns", "one piece", "one-piece",
+                "sundress", "sundresses", "maxi"],
     "kurtas": ["kurtas", "kurta", "kurti", "kurtis"],
     "hoodies": ["zip hoodie", "zip-up hoodie", "pullover hoodie", "hoodies", "hoodie", "hoody", "hooded sweatshirt", "hooded sweatshirts", "hoodie",
                 "sweatshirt", "sweatshirts", "hooded jacket", "hoodi", "hoodys"],
     "jackets": ["jackets", "jacket", "windcheater", "windcheaters", "bomber jacket", "bomber",
-                "puffer jacket", "denim jacket", "jean jacket", "jean jackets", "jeans jacket", "denim jackets"],
+                "puffer jacket", "denim jacket", "jean jacket", "jean jackets", "jeans jacket", "denim jackets",
+                "windbreaker", "windbreakers", "wind breaker", "wind breakers", "wind cheater", "wind cheaters"],
     "track pants": ["jogging pants", "track pants", "trackpants", "track pant", "trackpant", "joggers", "jogger",
                     "sweatpants", "sweat pants", "track bottoms", "track lowers", "lowers", "lower",
                     "jogger pants", "joggers pants", "trackies"],
     "backpacks": ["back pack", "back-pack", "travel backpack", "backpacks", "backpack", "bag pack", "bag packs", "bagpack", "bagpacks", "rucksack",
                   "rucksacks", "school bag", "college bag", "laptop bag", "laptop backpack", "bag",
-                  "bags", "daypack"],
+                  "bags", "daypack", "knapsack", "knapsacks"],
     "caps": ["sports cap", "cricket cap", "caps", "cap", "baseball cap", "baseball caps", "topi", "snapback", "peak cap"],
     "headphones": ["head phones", "head-phones", "over-ear headphones", "on-ear headphones", "headphones", "headphone", "headset", "headsets", "earphones", "earphone",
                    "earbuds", "ear buds", "buds", "over ear headphones", "wireless headphones",
@@ -138,7 +141,7 @@ CATEGORY_SYNONYMS = {
 CATEGORY_TIER_B = {"lower", "lowers", "purse", "cans", "bomber", "buds", "kicks", "frock", "frocks", "gown", "gowns",
                    "one piece", "one-piece", "slipper", "slippers", "sports shoes", "sport shoes",
                    "training shoes", "bag", "bags", "hooded jacket", "denim pants",
-                   "timepiece", "daypack"}
+                   "timepiece", "daypack", "maxi"}
 # A bare "shoes" or "pants" is ambiguous: Tier B guesses for the final answer.
 CATEGORY_AMBIGUOUS_B = {"shoes": "sneakers", "shoe": "sneakers", "pants": "track pants",
                         "trousers": "track pants", "footwear": "sneakers", "top": "t-shirts",
@@ -243,6 +246,10 @@ BUDGET_CUES = [
 ]
 BUDGET_CUES = [c for c in BUDGET_CUES if c not in (("between",), ("range",), ("price", "range"))]
 BUDGET_CUE_SET = {c for c in BUDGET_CUES}
+# Openings of an aside about something the shopper already owns; its words never fill a slot.
+# ("i", "have") counts only when "already" follows.
+OWNED_CUES = (("i", "already", "own"), ("i", "already", "have"), ("i", "already", "got"), ("i've", "already", "got"),
+              ("i", "own"), ("i", "have"))
 # Ranges: the upper end is the budget ("between 1000 and 2000", "2000 to 3000", "1500 se 2000 tak")
 RANGE_JOINERS = {"and", "to", "se", "till", "until", "-"}
 RANGE_LEADS = {"between", "from", "range", "ranging"}
@@ -352,7 +359,7 @@ CONTINUES = {"the", "a", "an", "my", "your", "his", "her", "their", "our", "for"
 TYPO_STOP = set("""pure pures came late live safe seen seat side sides sort sorts spot spots port ports tree there
 thee rock rocks pans pats ants even older olden hood hoods hoes lack rack kick mall itch pith bottom phone fort
 rays shes sued peel ream cram slat sate tack lower owns round writ wist seven trouser sweater golden holder
-piece steel reel sell seal real sale sole soles sold shoe shot shut shirk hire hive rush rust bast best cast
+piece steel reel sell seal real sale sole soles sold shoe shot shut shirk hire hive rush rust bast best cast gary navvy
 cart card cards bold bolt boot boots book books loot look loom loose lose loss mild mile mind mint mist
 """.split())
 FILLERS = {"um", "uh", "hmm", "er", "erm", "like", "matlab", "basically", "so", "ok", "okay", "hm",
@@ -369,11 +376,47 @@ _DEV_DIGITS = str.maketrans("\u0966\u0967\u0968\u0969\u096a\u096b\u096c\u096d\u0
                             "0123456789.")
 _RANGE_RE = re.compile(r"^(?:rs\.?|inr|\u20b9)?(\d+(?:\.\d+)?)(k)?[-\u2010\u2011/](\d+(?:\.\d+)?)(k)?$")
 
+# Common Devanagari shopping words, read as their Latin spelling (the same mapping as the voice
+# normaliser in backend/app/voice/normalise.py), so typed Hindi is understood too.
+_DEV_WORDS = {unicodedata.normalize("NFC", k): v for k, v in {
+    "\u091c\u0948\u0915\u0947\u091f": "jacket", "\u091c\u0942\u0924\u0947": "shoes", "\u091c\u0942\u0924\u093e": "shoes", "\u0936\u0930\u094d\u091f": "shirt", "\u091f\u0940\u0936\u0930\u094d\u091f": "tshirt",
+    "\u091f\u0940-\u0936\u0930\u094d\u091f": "tshirt", "\u091c\u0940\u0902\u0938": "jeans", "\u0915\u0941\u0930\u094d\u0924\u093e": "kurta", "\u0915\u0941\u0930\u094d\u0924\u0940": "kurti", "\u0939\u0941\u0921\u0940": "hoodie",
+    "\u0921\u094d\u0930\u0947\u0938": "dress", "\u091f\u094b\u092a\u0940": "cap", "\u0915\u0948\u092a": "cap", "\u0918\u0921\u093c\u0940": "watch", "\u092c\u091f\u0941\u0906": "wallet", "\u0935\u0949\u0932\u0947\u091f": "wallet",
+    "\u092c\u0948\u0917": "bag", "\u092c\u0948\u0915\u092a\u0948\u0915": "backpack", "\u091a\u092a\u094d\u092a\u0932": "chappal", "\u0938\u0948\u0902\u0921\u0932": "sandals", "\u0938\u094d\u0928\u0940\u0915\u0930\u094d\u0938": "sneakers",
+    "\u0939\u0947\u0921\u092b\u093c\u094b\u0928": "headphones", "\u0939\u0947\u0921\u092b\u094b\u0928": "headphones", "\u091f\u094d\u0930\u0948\u0915": "track", "\u092a\u0948\u0902\u091f": "pants", "\u091c\u0949\u0917\u0930\u094d\u0938": "joggers",
+    "\u0938\u093e\u0907\u091c\u093c": "size", "\u0938\u093e\u0907\u091c": "size", "\u0928\u0902\u092c\u0930": "number", "\u090f\u092e": "M", "\u090f\u0932": "L", "\u090f\u0938": "S", "\u090f\u0915\u094d\u0938\u090f\u0932": "XL",
+    "\u090f\u0915\u094d\u0938\u090f\u0938": "XS", "\u0921\u092c\u0932": "double", "\u0938\u094d\u092e\u0949\u0932": "small", "\u092e\u0940\u0921\u093f\u092f\u092e": "medium", "\u0932\u093e\u0930\u094d\u091c": "large",
+    "\u0915\u093e\u0932\u093e": "kaala", "\u0915\u093e\u0932\u0940": "kaali", "\u0932\u093e\u0932": "laal", "\u0938\u092b\u0947\u0926": "safed", "\u0938\u092b\u093c\u0947\u0926": "safed", "\u0928\u0940\u0932\u093e": "neela",
+    "\u0928\u0940\u0932\u0940": "neeli", "\u0939\u0930\u093e": "hara", "\u092a\u0940\u0932\u093e": "peela", "\u0917\u0941\u0932\u093e\u092c\u0940": "gulabi", "\u092d\u0942\u0930\u093e": "bhura", "\u0928\u0947\u0935\u0940": "navy",
+    "\u0917\u094d\u0930\u0947": "grey", "\u092e\u0930\u0942\u0928": "maroon", "\u092c\u0947\u091c": "beige", "\u0911\u0932\u093f\u0935": "olive",
+    "\u090f\u0915": "ek", "\u0926\u094b": "do", "\u0924\u0940\u0928": "teen", "\u091a\u093e\u0930": "chaar", "\u092a\u093e\u0902\u091a": "paanch", "\u092a\u093e\u0901\u091a": "paanch", "\u091b\u0939": "chhe",
+    "\u091b\u0903": "chhe", "\u0938\u093e\u0924": "saat", "\u0906\u0920": "aath", "\u0928\u094c": "nau", "\u0926\u0938": "das", "\u0917\u094d\u092f\u093e\u0930\u0939": "gyarah",
+    "\u092c\u093e\u0930\u0939": "barah", "\u092a\u0902\u0926\u094d\u0930\u0939": "pandrah", "\u0938\u094b\u0932\u0939": "solah", "\u0938\u0924\u094d\u0930\u0939": "satrah", "\u092c\u0940\u0938": "bees",
+    "\u0938\u094c": "sau", "\u0938\u093e\u0925\u0947": "saadhe", "\u0938\u093e\u0920\u0947": "saadhe", "\u0938\u093e\u0921\u093c\u0947": "saadhe", "\u0939\u091c\u093c\u093e\u0930": "hazaar", "\u0939\u091c\u093e\u0930": "hazaar",
+    "\u0938\u093e\u0922\u093c\u0947": "saadhe", "\u0938\u093e\u0922\u0947": "saadhe", "\u0921\u0947\u0922\u093c": "dedh", "\u0922\u093e\u0908": "dhai", "\u0938\u0935\u093e": "sava", "\u092a\u094c\u0928\u0947": "paune",
+    "\u0924\u0915": "tak", "\u0938\u0947": "se", "\u0915\u092e": "kam", "\u0915\u0947": "ke", "\u0905\u0902\u0926\u0930": "andar", "\u0928\u0940\u091a\u0947": "neeche",
+    "\u0930\u0941\u092a\u092f\u0947": "rupees", "\u0930\u0941\u092a\u090f": "rupees", "\u092c\u091c\u091f": "budget",
+    "\u092e\u0941\u091d\u0947": "mujhe", "\u091a\u093e\u0939\u093f\u090f": "chahiye", "\u092e\u0947\u0930\u0947": "mere", "\u0932\u093f\u090f": "liye", "\u0926\u093f\u0916\u093e\u0913": "dikhao", "\u0915\u093e": "ka",
+    "\u0915\u0940": "ki", "\u0935\u093e\u0932\u093e": "wala", "\u0914\u0930": "aur", "\u0928\u0939\u0940\u0902": "nahi", "\u092e\u0924\u0932\u092c": "matlab", "\u092c\u094d\u0930\u093e\u0902\u0921": "brand",
+    "\u092a\u094d\u0932\u0940\u091c\u093c": "please", "\u092a\u094d\u0932\u0940\u091c": "please", "\u092e\u0947\u0902": "mein", "\u0939\u0948": "hai", "\u0915\u094d\u092f\u093e": "kya", "\u092e\u093f\u0932\u0947\u0917\u093e": "milega",
+}.items()}
+_DEV_RE = re.compile(r"[\u0900-\u097f]")
+_EDGE_RE = re.compile(r"^([\"'(\[]*)(.*?)([.,!?;:\u0964\"')\]]*)$", re.S)
+
+
+def _latin(raw):
+    """A known Devanagari word becomes its Latin spelling, punctuation kept."""
+    lead, core, tail = _EDGE_RE.match(raw.strip()).groups()
+    word = _DEV_WORDS.get(unicodedata.normalize("NFC", core))
+    return raw if word is None else lead + word + tail.replace("\u0964", ".")
+
 
 class Token(object):
     __slots__ = ("raw", "w", "boundary", "num", "num_kind", "currency", "upper", "lo")
 
     def __init__(self, raw):
+        if _DEV_RE.search(raw):
+            raw = _latin(raw)
         self.raw = raw
         s = raw.strip().translate(_DEV_DIGITS)  # Devanagari digits and danda
         self.boundary = bool(s) and s[-1] in _BOUNDARY_CHARS
@@ -461,6 +504,13 @@ def tokenize(words):
         if gm:  # "11UK", "36UK"
             out.append(Token(gm.group(1)))
             out.append(Token(gm.group(2) + gm.group(3)))
+            continue
+        # "under5400", "within2k": a budget cue and a price written together
+        gm = re.match(r"^(under|below|within|upto|max|budget|sub)((?:rs\.?|₹)?(?:\d{1,3}(?:,\d{2,3})+|\d{3,}|\d+(?:\.\d+)?k)(?:/-)?[,.!?;:]?)$",
+                      raw.strip(), re.I)
+        if gm:
+            out.append(Token(gm.group(1)))
+            out.append(Token(gm.group(2)))
             continue
         if not raw.strip():
             continue
@@ -827,6 +877,10 @@ class Parser(object):
             for w in list(EN_UNITS) + ["running", "jogging"]:
                 if len(w) >= 5:
                     t.setdefault(w, "number" if w in EN_UNITS else "category")
+            self._short_typo_targets = [w for w in ("blue", "grey", "gray", "navy", "pink", "gold")
+                                        if (w,) in self.phrases]
+            for w in self._short_typo_targets:
+                t.setdefault(w, "colour")
             self._typo_targets = t
         toks = tokenize(words) if words and not isinstance(words[0], Token) else list(words)
         filled = {m.slot for m in R.mentions}
@@ -837,6 +891,11 @@ class Parser(object):
             if len(w) >= 4 and w.isalpha() and w not in self.known_words and tk.num is None \
                     and w not in TYPO_STOP:
                 hits = {c for c in self._typo_targets if c[0] == w[0] and abs(len(c) - len(w)) <= 1 and _one_edit(w, c)}
+                # four-letter colour words ("grye", "nvay", "bllue"): only swapped or doubled
+                # letters, since adding or dropping any other letter too often spells a real word
+                hits |= {c for c in self._short_typo_targets if c[0] == w[0] and _one_edit(w, c)
+                         and (len(w) == len(c) or (len(w) == len(c) + 1 and
+                              any(w[k] == w[k + 1] and w[:k] + w[k + 1:] == c for k in range(len(c)))))}
                 nxt = toks[idx + 1].w if idx + 1 < len(toks) else None
                 slots = {self._typo_targets[c] for c in hits}
                 joins = len(hits) == 1 and (next(iter(hits)), nxt) in self.phrases  # "oive green"
@@ -1113,6 +1172,9 @@ class Parser(object):
                 R.closing = True
 
         mentions.sort(key=lambda m: (m.start, m.end))
+        aside = self._asides(toks, mentions)
+        if aside:
+            mentions = [m for idx, m in enumerate(mentions) if idx not in aside]
         # Negated values ("not black", "anything but red", "black nahi chahiye") never set their
         # slot; they are remembered as excluded. A bare "no" before a value whose slot already has
         # an earlier value is read as an unmarked change instead ("black no white").
@@ -1232,6 +1294,38 @@ class Parser(object):
                     R.ambiguous.setdefault(slot, set()).update(other | {m.value})
         R.resolved = latest
         return R
+
+    def _asides(self, toks, mentions):
+        """Indices of mentions that describe what the shopper already has, not what they want:
+        "I own a black bag already", "my blue car is parked outside"."""
+        out = set()
+        n = len(toks)
+        for k in range(n):
+            cue = next((c for c in OWNED_CUES if tuple(x.w for x in toks[k:k + len(c)]) == c), None)
+            if cue is None:
+                continue
+            end = start = k + len(cue)
+            # the owned thing: up to the next punctuation, its product word, or four words
+            while end < min(n, start + 4) and not toks[end - 1].boundary:
+                end += 1
+                if any(m.slot == "category" and m.end == end and m.start >= start for m in mentions):
+                    break
+            if cue == ("i", "have") and not any(t.w == "already" for t in toks[start:end + 1]):
+                continue  # "I have a size 9 foot" is about the request
+            out.update(i for i, m in enumerate(mentions)
+                       if m.slot != "max_price" and start <= m.start < end)
+        for i, m in enumerate(mentions):
+            # "my blue car is ...": a colour on the shopper's own thing that is not a product
+            if m.slot != "colour" or m.start == 0 or toks[m.start - 1].w != "my" or m.end >= n \
+                    or toks[m.end - 1].boundary:
+                continue
+            thing = toks[m.end].w
+            if not thing.isalpha() or thing in self.known_words:
+                continue
+            if any(o.slot == "colour" and o.end < m.start for o in mentions) or \
+                    (m.end + 1 < n and toks[m.end + 1].w in ("is", "are", "was")):
+                out.add(i)
+        return out
 
     def brand_prefixes(self):
         if not hasattr(self, "_bp"):

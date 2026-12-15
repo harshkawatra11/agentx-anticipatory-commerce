@@ -97,6 +97,41 @@ CASES = [
     # refusals said last
     ("grey Tanaro jeans size 32, black nahi", "colour", "grey"),
     ("pink Northweft shirt size S under 1500, no black please", "colour", "pink"),
+    # finals blind bank (14 Dec): more garment words
+    ("Pacevo black plimsoll size 8", "category", "sneakers"),
+    ("Mehrin red sundresses size M", "category", "dresses"),
+    ("Mehrin maxi in red size M", "category", "dresses"),
+    ("Northweft olive wind cheater size M", "category", "jackets"),
+    ("Loomsy grey knapsack under 2000", "category", "backpacks"),
+    ("black hoodie size M maxi 1500", "category", "hoodies"),
+    # a budget cue glued to its price
+    ("Strydo black running shoes size 9 within4500", "max_price", 4500),
+    ("black Pacevo running shoes size 9 below2,500", "max_price", 2500),
+    ("black Pacevo running shoes size 9 max3k", "max_price", 3000),
+    # swapped or doubled letters in four-letter colour words; real words and stated colours stay
+    ("Pacevo gery t-shirts size M", "colour", "grey"),
+    ("Pacevo nayv t-shirts size M", "colour", "navy"),
+    ("Pacevo pinnk t-shirts size M", "colour", "pink"),
+    ("Pacevo blue t-shirts size M grye", "colour", "blue"),
+    ("Pacevo t-shirts size M for my friend gary", "colour", None),
+    ("Pacevo t-shirts size M, the sky blues", "max_price", None),
+    # an aside about what the shopper already has never fills a slot
+    ("Northweft navy shirt size M, I have a black jacket already", "colour", "navy"),
+    ("Northweft navy shirt size M, I have a black jacket already", "category", "shirts"),
+    ("white sneakers size 8 I already own red sandals", "colour", "white"),
+    ("white sneakers size 8 I already own red sandals", "category", "sneakers"),
+    ("I own a brown wallet, show me Loomsy caps", "category", "caps"),
+    ("olive Zentrail track pants size L, my red scooter is outside", "colour", "olive"),
+    ("I have a size 9 foot, black Pacevo running shoes", "size", "9"),
+    ("show me my navy Pacevo running shoes size 9", "colour", "navy"),
+    # typed Devanagari shopping words, as the voice normaliser spells them
+    ("black Pacevo running shoes size 9 साढ़े 3,000 तक", "max_price", 3500),
+    ("लाल कुर्ता साइज़ एल ढाई हज़ार से कम", "max_price", 2500),
+    ("लाल कुर्ता साइज़ एल ढाई हज़ार से कम", "size", "L"),
+    ("Tanaro hoodie पौने दो हजार तक", "max_price", 1750),
+    ("Pacevo grey जूते साइज़ ९ सवा दो हज़ार तक", "max_price", 2250),
+    ("नीली टी-शर्ट साइज़ एम डेढ़ हज़ार तक।", "category", "t-shirts"),
+    ("सफेद shirt पंद्रह सौ तक", "max_price", 1500),
 ]
 
 
@@ -126,6 +161,16 @@ class TestTypoSafety(unittest.TestCase):
         cat = {p["product_id"]: p["category"] for p in kit_search.load_catalogue()}
         commits, final, outs, s = run_request("Mehrin pure white frock at most 1500", shared_agent())
         self.assertEqual(cat[final], "dresses")
+
+
+class TestAsidesAndHindi(unittest.TestCase):
+    def test_no_wrong_commit_around_an_aside_or_typed_hindi(self):
+        for text in ("Northweft navy shirts size S under 1300, I have a black bag already",
+                     "grey Zentrail track pants size XXL, my blue car is parked outside",
+                     "मुझे काला Urbanyx जैकेट एम साइज़ साढ़े तीन हज़ार तक"):
+            with self.subTest(text=text):
+                commits, final, outs, s = run_request(text, shared_agent())
+                self.assertEqual([c for c in commits if c[1] != final], [])
 
 
 class TestCommitWaits(unittest.TestCase):

@@ -7,7 +7,7 @@ const STEPS = [
   { n: "2", title: "Parse", body: "The whole request so far is re-read on every word: longest-match phrases for category, colour and brand; a number grammar for English, Indian English and Hindi budgets (forty five hundred, saadhe teen hazaar, pandrah sau se kam); size cues (size 9, UK 10, 32 waist, das number, XL)." },
   { n: "3", title: "Track corrections", body: "Markers such as oops, sorry, I mean, make that, or rather, nahi and matlab open a correction window. The next value of the same slot replaces the old one. A value that changes with no marker is kept as unsure." },
   { n: "4", title: "Keep what could still change open", body: "A phrase that may still grow (two thousand…, running…, casual…) or a word that may start a correction leaves its slot open. An open or unknown slot counts as any value." },
-  { n: "5", title: "Count the catalogue", body: "An offline table of attributes and prices (no product ids) counts the products consistent with every way the sentence could still finish. Unknown words can only keep this count high, never point it at the wrong product." },
+  { n: "5", title: "Count the catalogue", body: "An offline table of attributes and prices (no product ids) counts the products consistent with every way the sentence could still finish. Unknown words keep this count high, which can delay a commit." },
   { n: "6", title: "Decide", body: "Confidence is one over that count, times one minus the measured chance that a correction is still coming. The agent commits when confidence is 100%: one product left, and a closing or late-constraint cue already heard or a correction already resolved." },
   { n: "7", title: "Search once", body: "At commit time one counted search with the settled filters returns the product id. Nothing else touches product ids, so every id the shopper sees comes from a search the harness counts." },
   { n: "8", title: "Check the full request", body: "finish() re-reads the complete request. If the committed product still matches every filter it is returned with no new search; otherwise one search on the full reading, relaxing the least certain filters first if nothing matches." },
@@ -19,7 +19,7 @@ export default function Page() {
       <div>
         <h1 className="text-[22px] font-semibold tracking-tight">The agent commits only when the catalogue rules out every other product</h1>
         <p className="mt-1 max-w-[860px] text-[13px] text-muted">
-          A wrong commit costs 1.0 points and the earliest possible commit earns at most 0.6, so a guess that is right nine times in ten still loses. The agent treats every filter the shopper has not settled as any value and commits only when the catalogue leaves one product under every reading still possible.
+          A wrong commit costs 1.0 points and the earliest possible commit earns at most 0.6, so at 0.15 earliness an early commit pays only when the risk of being wrong is below 8.3%. The agent treats every filter the shopper has not settled as any value and commits only when the catalogue leaves one product under every reading still possible.
         </p>
       </div>
       <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">

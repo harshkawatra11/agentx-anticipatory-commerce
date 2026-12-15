@@ -74,7 +74,14 @@ export function LiveAgent() {
       setUpto(t.steps.length);
       setBackendUp(true);
     } catch (e) {
-      if ((e as Error).name !== "AbortError") setBackendUp(false);
+      if ((e as Error).name !== "AbortError") {
+        setBackendUp(false);
+        // Strict has no stored traces, so do not leave another policy's result on screen
+        if (policy === "strict") {
+          setTrace(null);
+          setUpto(0);
+        }
+      }
     }
   }, [policy, maxSearches]);
 
@@ -84,15 +91,19 @@ export function LiveAgent() {
     let t: Trace | null = null;
     await Promise.resolve();
     setPlaying(false);
-    if (req && backendUp !== false) {
+    // Strict runs live only, so it retries the service even after an earlier failure
+    if (req && (backendUp !== false || policy === "strict")) {
       try {
         t = await fetchTrace(req.text.split(" "), policy, maxSearches);
         setUsedStatic(false);
+        setBackendUp(true);
       } catch {
         setBackendUp(false);
       }
     }
-    if (!t) {
+    if (!t && policy === "strict") {
+      setUsedStatic(false);
+    } else if (!t) {
       t = await fetchStaticTrace(id, policy);
       setUsedStatic(true);
     }
@@ -193,7 +204,11 @@ export function LiveAgent() {
             { value: "best", label: "Submitted", title: "The submitted rule: zero wrong commits on dev and on every stress bank built like dev" },
             { value: "safe", label: "Zero-risk", title: "Commit only past a closing or late-constraint cue, or a resolved correction" },
             { value: "eager", label: "Eager", title: "Also commit while filters are still unnamed: earlier, with a small measured risk" },
+            { value: "strict", label: "Strict (late corrections)", title: "The submitted rule, but commit one word after the cue, to leave room for a late correction. Runs live only" },
           ]} />
+        {policy === "strict" && backendUp === false && (
+          <span role="status"><Chip tone="warn">Strict runs live only</Chip></span>
+        )}
         <label className="flex items-center gap-2 rounded-[10px] border border-border bg-surface-2 px-2.5 py-1 text-[12px] text-muted">
           Search limit
           <input type="range" min={1} max={6} value={maxSearches} onChange={(e) => setMaxSearches(Number(e.target.value))} aria-label="Search limit per request" />

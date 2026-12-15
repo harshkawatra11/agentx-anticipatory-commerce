@@ -20,6 +20,7 @@ export async function fetchTrace(words: string[], policy: Policy = "best", maxSe
 /** A precomputed trace of a dev request (built by tools/export_traces.py), used when the
  *  backend is asleep or offline so replays always work. */
 export async function fetchStaticTrace(id: string, policy: Policy = "best"): Promise<Trace | null> {
+  if (policy === "strict") return null; // no stored traces: another policy's trace must not stand in
   const r = await fetch(`/traces/${policy}/${id}.json`);
   return r.ok ? r.json() : null;
 }

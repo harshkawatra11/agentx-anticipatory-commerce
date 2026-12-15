@@ -43,8 +43,10 @@ Speech is the only paid component, and it is optional: typed requests cost almos
   practice. The commit still needs exactly one store search.
 * **Vocabulary.** Category, colour and brand words are built from the catalogue at start-up;
   synonyms are a table. A new brand needs no code change. A word the agent does not know leaves its
-  slot open, which delays a commit and never causes a wrong one (`outputs/results.json` →
-  `lexicon_ablation`).
+  slot open, which can delay a commit. With half the synonyms removed (3 seeds, dev set) there was no
+  wrong commit and final accuracy fell to 95.0% (`outputs/results.json` → `lexicon_ablation`). Wrong
+  commits do occur when a shopper corrects late: 211 on the 1,000-request late-correction bank, 53
+  with `strict`.
 * **Concurrency.** The agent holds per-request state only between `start()` and `finish()`; the
   backend keeps one instance per policy behind a lock, and Cloud Run scales instances horizontally.
 * **Latency budget.** A spoken word lasts about 300 to 400 ms. The agent's decision takes well under
@@ -58,5 +60,5 @@ $3 to $5 trillion globally by 2030
 Bain describes conversational commerce in India as nascent and rarely used end to end today
 ([How India Shops Online 2026](https://www.bain.com/insights/how-india-shops-online-2026/)), while
 Amazon, Flipkart and Myntra all run shopping assistants. An assistant that shows the right product
-while the shopper is still speaking, and never shows a wrong one, is the part of that experience
+while the shopper is still speaking, with no wrong commit on the 300 dev requests, is the part of that experience
 this repository addresses.

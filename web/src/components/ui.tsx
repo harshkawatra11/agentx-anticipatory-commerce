@@ -67,7 +67,7 @@ export function Seg<T extends string>({ value, options, onChange, label }: {
   value: T; options: { value: T; label: string; title?: string }[]; onChange: (v: T) => void; label: string;
 }) {
   return (
-    <div role="radiogroup" aria-label={label} className="inline-flex rounded-[10px] border border-border bg-surface-2 p-0.5">
+    <div role="radiogroup" aria-label={label} className="inline-flex max-w-full flex-wrap rounded-[10px] border border-border bg-surface-2 p-0.5">
       {options.map((o) => (
         <button
           key={o.value}

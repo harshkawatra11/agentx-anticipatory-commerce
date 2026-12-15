@@ -186,3 +186,121 @@ moment ("commit at one product left") scores 42.4 with 21 wrong commits, and com
 a filter is still unnamed (`eager`) scores 46.7 with 6. Both are measured in `tools/risk_table.py`
 (6.4% and 25.9% later corrections). Under a hard rule of no wrong commit on dev, that pool stays
 closed; it is the price of the rule, not a parser gap.
+
+## Finals blind bank (14 Dec 2026), first run before any fix
+
+600 requests from `tools/finals_eval.py` (seed 20261216), independent of `tools/synth.py` and `tools/robust_eval.py`.
+A gold label is kept only when exactly one catalogue row fits it. `agent.py` is the code at 73e6a05, scored with the
+organisers' `evaluate.py`. The baseline scores 22.2 at 56.3% accuracy; the best possible earliness is 14.4%.
+
+```bash
+python -X utf8 tools/finals_eval.py
+cd kit && python -X utf8 evaluate.py --agent ../agent.py --data ../eval/finals_blind.jsonl --log ../outputs/finals_first_run.jsonl
+```
+
+| Policy | Score | Accuracy | Wrong commits | Of them, outside the traps | Earliness | Searches |
+|---|---:|---:|---:|---:|---:|---:|
+| best | 37.1 | 97.5% | 16 | 0 | 1.4% | 1.03 |
+| strict | 37.7 | 97.5% | 12 | 0 | 1.2% | 1.02 |
+
+| Tag | n | best accuracy | best wrong commits | best score | strict accuracy | strict wrong commits | strict score |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| all | 600 | 97.5% | 16 | 37.1 | 97.5% | 12 | 37.7 |
+| plain | 150 | 100.0% | 0 | 40.0 | 100.0% | 0 | 40.0 |
+| correction | 90 | 100.0% | 0 | 43.0 | 100.0% | 0 | 42.8 |
+| unseen_marker | 93 | 98.9% | 9 | 30.0 | 98.9% | 8 | 31.1 |
+| seen_marker | 79 | 98.7% | 9 | 31.4 | 98.7% | 5 | 36.2 |
+| late_constraint | 60 | 100.0% | 0 | 42.8 | 100.0% | 0 | 42.1 |
+| code_mixed | 60 | 100.0% | 0 | 40.3 | 100.0% | 0 | 40.3 |
+| jury | 60 | 90.0% | 0 | 36.1 | 90.0% | 0 | 36.1 |
+| typo | 60 | 90.0% | 0 | 36.1 | 90.0% | 0 | 36.1 |
+| glued | 32 | 93.8% | 0 | 37.5 | 93.8% | 0 | 37.5 |
+| hyphen | 18 | 100.0% | 0 | 40.2 | 100.0% | 0 | 40.2 |
+| numbers | 60 | 100.0% | 0 | 40.3 | 100.0% | 0 | 40.0 |
+| rupee_space | 6 | 100.0% | 0 | 40.0 | 100.0% | 0 | 40.0 |
+| decimal_k | 6 | 100.0% | 0 | 40.0 | 100.0% | 0 | 40.0 |
+| n_hundred | 6 | 100.0% | 0 | 40.0 | 100.0% | 0 | 40.0 |
+| half_thousand | 6 | 100.0% | 0 | 42.8 | 100.0% | 0 | 40.0 |
+| below_k | 6 | 100.0% | 0 | 40.0 | 100.0% | 0 | 40.0 |
+| slash | 6 | 100.0% | 0 | 40.0 | 100.0% | 0 | 40.0 |
+| around | 6 | 100.0% | 0 | 40.0 | 100.0% | 0 | 40.0 |
+| range_to | 6 | 100.0% | 0 | 40.0 | 100.0% | 0 | 40.0 |
+| range_dash | 6 | 100.0% | 0 | 40.0 | 100.0% | 0 | 40.0 |
+| minimum | 6 | 100.0% | 0 | 40.0 | 100.0% | 0 | 40.0 |
+| trap_after_closer | 20 | 100.0% | 2 | 29.8 | 100.0% | 0 | 40.0 |
+| trap_double_correction | 20 | 100.0% | 3 | 24.7 | 100.0% | 1 | 34.9 |
+| trap_late_correction | 20 | 100.0% | 11 | -14.6 | 100.0% | 11 | -14.8 |
+| distractor | 30 | 90.0% | 0 | 36.3 | 90.0% | 0 | 36.1 |
+| lookalike | 20 | 85.0% | 0 | 34.5 | 85.0% | 0 | 34.1 |
+| refusal | 10 | 100.0% | 0 | 40.0 | 100.0% | 0 | 40.0 |
+| edge | 30 | 80.0% | 0 | 32.0 | 80.0% | 0 | 32.0 |
+| brand_first | 30 | 80.0% | 0 | 32.0 | 80.0% | 0 | 32.0 |
+| new_synonym | 30 | 80.0% | 0 | 32.0 | 80.0% | 0 | 32.0 |
+
+The 15 wrong final answers outside the traps are listed in `outputs/finals_misses.md`.
+
+## Finals gate, 15 Dec
+
+Run on the `agent.py` that carries the finals-blind fixes (sha256 starts `462d839a25`). Every pass condition holds.
+
+| Run | Pass condition | Result | Verdict |
+|---|---|---|---|
+| dev | score at least 43.9, accuracy 1.000, 0 wrong commits, no "BELOW BASELINE" | 43.9, 1.000, 0 wrong, earliness 6.5% of 16.3% | PASS |
+| dev strict | at least 41.3, 0 wrong | 41.3, 1.000, 0 wrong | PASS |
+| dev eager | recorded only | 46.7, 1.000, 6 wrong | recorded |
+| finals blind 600, best | accuracy at least the first run (97.5%), 0 non-trap wrong commits | 99.7%, score 38.0, 16 wrong, all in traps | PASS |
+| finals blind 600, strict | same | 99.7%, score 38.5, 12 wrong, all in traps | PASS |
+| robust 1,000 | accuracy 100%, at most 11 wrong | 100%, 11 wrong (all traps), 42.3; strict 100%, 0 wrong, 41.4 | PASS |
+| late corrections 1,000 | accuracy 100%, at most 211 wrong | 100%, 211 wrong, 20.7; strict 100%, 53 wrong, 35.3 | PASS |
+| synthetic seen, unseen, adversarial (5,000 each) | 100% accuracy, 0 wrong | 100%, 0 wrong on all three; 45.4, 44.9, 46.0 | PASS |
+| external held 4,000 | accuracy at least 99.9% | 99.9%, 259 wrong-commit requests, 36.4; strict 129, 38.0 | PASS |
+| external mixed 2,450 | accuracy at least 99.7% | 99.7%, 120 wrong-commit requests, 37.6; strict 99.8%, 87, 37.6 | PASS |
+| external dev-like 1,650 | accuracy 100% | 100%, 0 wrong, 43.5; strict 100%, 0 wrong, 41.1 | PASS |
+| edge batteries, seed 13 (1,900) | 100%, 0 wrong | 100%, 0 wrong, 41.1; strict 100%, 0 wrong, 40.6 | PASS |
+| agent tests | all pass, at least 420 | 420 passed | PASS |
+| make_results, readme_tables, export_traces | run clean | ran clean, 900 traces | PASS |
+
+Also run: backend tests 61 passed, web unit tests 24 passed, 6 browser tests listed (not rerun at this gate).
+
+Two numbers moved and neither is a pass condition:
+
+- **Time per word** reads 0.30 ms mean and 0.78 ms p95, against 0.18 and 0.51 before. The laptop was on battery for this run, and the committed `agent.py` (73e6a05) measured 0.26 to 0.31 ms on the same machine within the same hour, so the change comes from the machine. Rerun on mains power before quoting a latency.
+- **Lexicon ablation** (3 seeds) reads 100.0%, 95.9% and 95.0% accuracy with 10%, 25% and 50% of synonyms removed, against 99.9%, 99.7% and 97.8%. The new words changed which synonyms each seed removes. Over 20 seeds the old and new code average 99.4% and 99.3%, 97.9% and 97.9%, 96.6% and 95.3%, with 0 wrong commits in every run.
+
+### Finals blind after the fixes, by tag
+
+These fixes were made after reading the first-run misses, so this bank is no longer blind. The first-run table above is the unseen result.
+
+| Tag | n | best accuracy | best wrong commits | best score | strict accuracy | strict wrong commits | strict score |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| all | 600 | 99.7% | 16 | 38.0 | 99.7% | 12 | 38.5 |
+| plain | 150 | 100.0% | 0 | 40.0 | 100.0% | 0 | 40.0 |
+| correction | 90 | 100.0% | 0 | 43.0 | 100.0% | 0 | 42.8 |
+| unseen_marker | 93 | 98.9% | 9 | 30.0 | 98.9% | 8 | 31.1 |
+| seen_marker | 79 | 98.7% | 9 | 31.4 | 98.7% | 5 | 36.2 |
+| late_constraint | 60 | 100.0% | 0 | 42.8 | 100.0% | 0 | 42.1 |
+| code_mixed | 60 | 100.0% | 0 | 40.3 | 100.0% | 0 | 40.3 |
+| jury | 60 | 96.7% | 0 | 38.7 | 96.7% | 0 | 38.7 |
+| typo | 60 | 96.7% | 0 | 38.7 | 96.7% | 0 | 38.7 |
+| glued | 32 | 96.9% | 0 | 38.8 | 96.9% | 0 | 38.8 |
+| hyphen | 18 | 100.0% | 0 | 40.2 | 100.0% | 0 | 40.2 |
+| numbers | 60 | 100.0% | 0 | 40.3 | 100.0% | 0 | 40.0 |
+| rupee_space | 6 | 100.0% | 0 | 40.0 | 100.0% | 0 | 40.0 |
+| decimal_k | 6 | 100.0% | 0 | 40.0 | 100.0% | 0 | 40.0 |
+| n_hundred | 6 | 100.0% | 0 | 40.0 | 100.0% | 0 | 40.0 |
+| half_thousand | 6 | 100.0% | 0 | 42.8 | 100.0% | 0 | 40.0 |
+| below_k | 6 | 100.0% | 0 | 40.0 | 100.0% | 0 | 40.0 |
+| slash | 6 | 100.0% | 0 | 40.0 | 100.0% | 0 | 40.0 |
+| around | 6 | 100.0% | 0 | 40.0 | 100.0% | 0 | 40.0 |
+| range_to | 6 | 100.0% | 0 | 40.0 | 100.0% | 0 | 40.0 |
+| range_dash | 6 | 100.0% | 0 | 40.0 | 100.0% | 0 | 40.0 |
+| minimum | 6 | 100.0% | 0 | 40.0 | 100.0% | 0 | 40.0 |
+| trap_after_closer | 20 | 100.0% | 2 | 29.8 | 100.0% | 0 | 40.0 |
+| trap_double_correction | 20 | 100.0% | 3 | 24.7 | 100.0% | 1 | 34.9 |
+| trap_late_correction | 20 | 100.0% | 11 | -14.6 | 100.0% | 11 | -14.8 |
+| distractor | 30 | 100.0% | 0 | 40.3 | 100.0% | 0 | 40.1 |
+| lookalike | 20 | 100.0% | 0 | 40.5 | 100.0% | 0 | 40.1 |
+| refusal | 10 | 100.0% | 0 | 40.0 | 100.0% | 0 | 40.0 |
+| edge | 30 | 100.0% | 0 | 40.0 | 100.0% | 0 | 40.0 |
+| brand_first | 30 | 100.0% | 0 | 40.0 | 100.0% | 0 | 40.0 |
+| new_synonym | 30 | 100.0% | 0 | 40.0 | 100.0% | 0 | 40.0 |

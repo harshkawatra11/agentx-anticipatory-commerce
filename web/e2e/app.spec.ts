@@ -29,6 +29,22 @@ test("a typed request is read word by word and committed", async ({ page }) => {
   await expect(page.getByText("sandals").first()).toBeVisible();
 });
 
+test("Strict follows a late size change without a wrong commit", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("radio", { name: "Type a request" }).click();
+  await page.getByRole("radio", { name: "Strict (late corrections)" }).click();
+  const reply = page.waitForResponse((r) => r.url().endsWith("/api/trace") && r.request().method() === "POST");
+  await page.getByRole("textbox").fill("black Pacevo running shoes size 9 under 4000 please. actually size 10 ");
+  const trace = await (await reply).json();
+  expect(trace.policy).toBe("strict");
+  expect(trace.final.size).toBe("10");
+  if (trace.committed) expect(trace.committed.product.size).toBe("10");
+
+  const card = page.locator("section").filter({ hasText: "Product shown to the shopper" });
+  await expect(card.getByText("size 10")).toBeVisible();
+  await expect(card.getByText("size 9")).toHaveCount(0);
+});
+
 test("the voice panel offers three providers and both languages", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("radio", { name: "Speak" }).click();

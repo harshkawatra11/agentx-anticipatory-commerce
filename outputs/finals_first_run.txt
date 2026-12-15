@@ -1,0 +1,46 @@
+agent               ../agent.py
+requests            600   (finals_blind.jsonl)
+accuracy            0.975   (baseline 0.563)
+wrong commits       16 in 16 requests
+earliness           0.23 words before the end (1.4% of the request, best possible 14.4%)
+searches/request    1.03   (wasted 0.03)
+latency             0.26 ms/word, p95 0.51 ms
+SCORE               37.1   (baseline 22.2)
+
+by tag              n    accuracy  wrong  earliness  score
+  around               6    1.000      0      0.0%    40.0
+  below_k              6    1.000      0      0.0%    40.0
+  brand_first         30    0.800      0      0.0%    32.0
+  code_mixed          60    1.000      0      0.5%    40.3
+  correction          90    1.000      0      5.0%    43.0
+  decimal_k            6    1.000      0      0.0%    40.0
+  distractor          30    0.900      0      0.6%    36.3
+  edge                30    0.800      0      0.0%    32.0
+  glued               32    0.938      0      0.0%    37.5
+  half_thousand        6    1.000      0      4.6%    42.8
+  hyphen              18    1.000      0      0.4%    40.2
+  jury                60    0.900      0      0.1%    36.1
+  late_constraint     60    1.000      0      4.6%    42.8
+  lookalike           20    0.850      0      0.9%    34.5
+  minimum              6    1.000      0      0.0%    40.0
+  n_hundred            6    1.000      0      0.0%    40.0
+  new_synonym         30    0.800      0      0.0%    32.0
+  numbers             60    1.000      0      0.5%    40.3
+  plain              150    1.000      0      0.0%    40.0
+  range_dash           6    1.000      0      0.0%    40.0
+  range_to             6    1.000      0      0.0%    40.0
+  refusal             10    1.000      0      0.0%    40.0
+  rupee_space          6    1.000      0      0.0%    40.0
+  seen_marker         79    0.987      9      5.8%    31.4
+  slash                6    1.000      0      0.0%    40.0
+  trap_after_closer   20    1.000      2      0.0%    29.8
+  trap_double_correction   20    1.000      3      0.0%    24.7
+  trap_late_correction   20    1.000     11      2.5%   -14.6
+  typo                60    0.900      0      0.1%    36.1
+  unseen_marker       93    0.989      9      0.5%    30.0
+  plain              150    1.000      0      0.0%    40.0
+
+filters you reported at the last word, vs the gold ones (600 requests):
+  category 0.94  colour 0.97  size 0.99  brand 0.97  max_price 0.95
+
+per-request results: ../outputs/finals_first_run.jsonl
