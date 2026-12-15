@@ -11,7 +11,7 @@ import unittest
 import agent as A
 from helpers import ROOT, Tools, run_request, shared_agent
 
-STDLIB_OK = {"csv", "difflib", "os", "re", "pathlib", "search", "json", "math", "sys"}
+STDLIB_OK = {"csv", "difflib", "os", "re", "pathlib", "search", "json", "math", "sys", "unicodedata"}
 
 
 class TestInterface(unittest.TestCase):
